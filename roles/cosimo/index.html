@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>COSIMO / 科西莫（Rhett）台词试听本｜LBC39</title>
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --card: #ffffff;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --border: #e5e7eb;
+    --accent: #1d4ed8;
+    --accent-soft: #eff6ff;
+    --cue-bg: #f8fafc;
+    --cue-border: #94a3b8;
+    --note-bg: #fffbeb;
+    --note-border: #f59e0b;
+    --follow-bg: #f3f4f6;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Roboto", "Noto Sans CJK SC", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  }
+  .toolbar-inner {
+    max-width: 920px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .toolbar-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .title-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .back-link {
+    font-size: 12px;
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .title-wrap h1 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+  }
+  .title-wrap p {
+    margin: 0;
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .global-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .concat-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    padding: 8px 10px;
+    border-radius: 8px;
+  }
+  .concat-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #1e3a8a;
+  }
+  .concat-bar audio {
+    flex: 1 1 220px;
+    min-width: 200px;
+    height: 36px;
+  }
+  .nav-row {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .nav-pill {
+    flex: 0 0 auto;
+    text-decoration: none;
+    color: var(--text);
+    background: #f3f4f6;
+    border: 1px solid var(--border);
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  .nav-pill:hover {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .ctrl-btn {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--text);
+    border-radius: 8px;
+    min-height: 36px;
+    padding: 5px 10px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .ctrl-btn.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+  .ctrl-btn.warn-active {
+    background: #b45309;
+    color: #fff;
+    border-color: #b45309;
+  }
+  .container {
+    max-width: 920px;
+    margin: 14px auto 64px;
+    padding: 0 12px;
+  }
+  .scene {
+    margin-bottom: 26px;
+    scroll-margin-top: 195px;
+  }
+  .scene-header {
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid #cbd5e1;
+  }
+  .scene-header h2 {
+    margin: 0;
+    font-size: 18px;
+  }
+  .scene-loc {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .block {
+    padding: 10px 12px;
+    border-radius: 8px;
+    margin-bottom: 9px;
+    font-size: 14px;
+  }
+  .block-note {
+    background: var(--note-bg);
+    border-left: 4px solid var(--note-border);
+    color: #78350f;
+  }
+  .block-cue {
+    background: var(--cue-bg);
+    border-left: 4px solid var(--cue-border);
+    color: #334155;
+  }
+  .block-followup {
+    background: var(--follow-bg);
+    color: #4b5563;
+    font-size: 13px;
+  }
+  .cosimo-card {
+    background: var(--card);
+    border: 2px solid var(--accent);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin: 12px 0;
+    box-shadow: 0 2px 6px rgba(29, 78, 216, 0.08);
+  }
+  .cosimo-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  .cosimo-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  .badge {
+    font-size: 12px;
+    padding: 2px 8px;
+    border-radius: 5px;
+  }
+  .badge-idx {
+    background: var(--accent);
+    color: #fff;
+    font-weight: 600;
+  }
+  .badge-stage {
+    background: #fef3c7;
+    color: #92400e;
+  }
+  .badge-tech {
+    background: #f1f5f9;
+    color: #475569;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  .cosimo-en {
+    font-size: 17px;
+    font-weight: 600;
+    color: #111827;
+    margin: 6px 0;
+    padding: 8px 10px;
+    border-radius: 6px;
+    background: #f8fafc;
+    cursor: pointer;
+    transition: filter 0.15s ease;
+  }
+  body.masked .cosimo-en:not(.unmasked) {
+    filter: blur(7px);
+    user-select: none;
+  }
+  .cosimo-zh {
+    font-size: 14px;
+    color: #4b5563;
+    margin-bottom: 10px;
+  }
+  .cosimo-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--border);
+  }
+  .cosimo-controls audio {
+    flex: 1 1 240px;
+    min-width: 220px;
+    height: 38px;
+  }
+</style>
+</head>
+<body>
+<header class="toolbar">
+  <div class="toolbar-inner">
+    <div class="toolbar-top">
+      <div class="title-wrap">
+        <a class="back-link" href="../../index.html">← 返回角色列表</a>
+        <h1>COSIMO / 科西莫（Rhett）台词试听本</h1>
+        <p>MiniMax speech-2.8-hd（English_Explanatory_Man）｜共 25 句 · 串联 6 分 50 秒</p>
+      </div>
+      <div class="global-actions">
+        <button type="button" class="ctrl-btn rate-btn" onclick="setGlobalRate(0.75, this)">0.75x</button>
+        <button type="button" class="ctrl-btn rate-btn" onclick="setGlobalRate(0.85, this)">0.85x</button>
+        <button type="button" class="ctrl-btn rate-btn active" onclick="setGlobalRate(1.0, this)">1.0x</button>
+        <button type="button" class="ctrl-btn rate-btn" onclick="setGlobalRate(1.15, this)">1.15x</button>
+        <button type="button" class="ctrl-btn" id="maskToggleBtn" onclick="toggleGlobalMask(this)">背词遮罩：关</button>
+      </div>
+    </div>
+    <div class="concat-bar">
+      <span class="concat-label">全剧 25 句串联版（句间 2.0s）：</span>
+      <audio controls preload="metadata" src="audio/00_Cosimo_MiniMax_full.mp3"></audio>
+    </div>
+    <nav class="nav-row"><a class="nav-pill" href="#S01">S01 · 第一场</a>
+<a class="nav-pill" href="#S02">S02 · 第二场</a>
+<a class="nav-pill" href="#S03">S03 · 第三场</a>
+<a class="nav-pill" href="#S04">S04 · 第四场</a>
+<a class="nav-pill" href="#S05">S05 · 第五场</a>
+<a class="nav-pill" href="#S06">S06 · 第六场</a>
+<a class="nav-pill" href="#S07">S07 · 第七场</a>
+<a class="nav-pill" href="#S08">S08 · 第八场</a></nav>
+  </div>
+</header>
+
+<main class="container">
+  
+<section class="scene" id="S01">
+  <div class="scene-header">
+    <h2>第一场 — 到达与平行准备（约7.5–9分钟）</h2>
+    <div class="scene-loc">场景地点：〔内〕民宿客厅、厨房 ／ 〔外〕民宿庭院与大门</div>
+  </div>
+  <div class="block block-note">⚡ 镜头/走位提示：【内 · 民宿客厅 · 傍晚】比安卡坐在沙发旁拉外套拉链，耳边夹着电话；科西莫对着镜子整理西装，手里提着红酒和提拉米苏盒。</div><div class="block block-cue">📢 接词 Cue — Bianca / 比安卡（Issy） （温暖、专业地接着电话）：&quot;Tell you what—flip the box over and read the dosage chart on the back. Yes, it goes strictly by body weight, not age. Take half a tablet, crush it gently with the back of a spoon, and hide it inside her kibble—or wrap it in a tiny bit of turkey if she’s being stubborn. Compare it with the weight column on the package... hey, stop it!&quot;（听我说，把药盒翻过来看看背面的剂量表。对，严格按体重算，不是按年龄。掰半片拿勺背轻轻压碎，藏在狗粮里——要是她耍赖不吃，就裹一小块火鸡肉。对着包装上的体重那栏核对一下……哎，别闹了！）</div>
+<div class="cosimo-card" id="line-1" data-line="1">
+  <div class="cosimo-meta">
+    <div class="cosimo-badges">
+      <span class="badge badge-idx">#01 · S01 第 1 句</span>
+      <span class="badge badge-stage">（转过身，眨眨眼）</span>
+    </div>
+    <div class="cosimo-badges">
+      <span class="badge badge-tech">surprised | 1.00x | 7.2s</span>
+    </div>
+  </div>
+  <div class="cosimo-en" title="点击可单独显示/隐藏该句英文" onclick="toggleSingleMask(this)">Wait—stop what? I’m literally standing three meters away fixing my collar. Who are you yelling at right now?</div>
+  <div class="cosimo-zh">↳ 等等，别闹什么？我明明站在三米外整领子呢。你在冲谁喊呢？</div>
+  <div class="cosimo-controls">
+    <audio controls preload="none" src="audio/01_S01_L01_Waitstop_what_Im_literally.mp3"></audio>
+    <button type="button" class="ctrl-btn loop-btn" onclick="toggleLoop(this)">单句循环：关</button>
+  </div>
+</div><div class="block block-followup">👀 下句衔接：Bianca / 比安卡（Issy） 接话 → 「不是说你啦宝贝！是我客户的狗在往厨房台面上扑，想偷叼药瓶呢。（转回电话）不好意思，不是说您！对，我自己也养了只...」</div><div class="block block-cue">📢 接词 Cue — Bianca / 比安卡（Issy） （捂住话筒，笑着）：&quot;Not you, babe! My client’s dog is jumping on the kitchen counter trying to steal the pill bottle. （转回电话） No, sorry, Mrs. Conti—no, not our Carlotta—I wasn’t talking to you! Yes, I have a Labrador myself—get down! Oh, Labs are wonderful. Very affectionate with kids, and especially friendly with adults. Just keep her hydrated tonight and bring her by the clinic at ten tomorrow!&quot;（不是说你啦宝贝！是我客户的狗在往厨房台面上扑，想偷叼药瓶呢。（转回电话）不好意思，不是说您！对，我自己也养了只拉布拉多——下去！拉布拉多特别粘人，对小孩温柔，对大人尤其热情。今晚多喂点水，明天上午十点带她来诊所复查吧！）</div>
+<div class="cosimo-card" id="line-2" data-line="2">
+  <div class="cosimo-meta">
+    <div class="cosimo-badges">
+      <span class="badge badge-idx">#02 · S01 第 2 句</span>
+      <span class="badge badge-stage">（帮她整理围巾，举起酒瓶）</span>
+    </div>
+    <div class="cosimo-badges">
+      <span class="badge badge-tech">happy | 1.00x | 16.4s</span>
+    </div>
+  </div>
+  <div class="cosimo-en" title="点击可单独显示/隐藏该句英文" onclick="toggleSingleMask(this)">You’re ridiculous when you talk to dogs. Honestly, you use a gentler voice with a Golden Retriever than you do with me when I forget to take out the recycling. Hey, check this out—is a biodynamic red okay for tonight, or should we grab something else?</div>
+  <div class="cosimo-zh">↳ 你跟狗说话的样子真够搞笑的。说真的，你跟金毛说话的语气都比我忘倒垃圾时温柔多了。哎你看，这瓶生物动力红酒今晚带去合适吗，还是再换一瓶？</div>
+  <div class="cosimo-controls">
+    <audio controls preload="none" src="audio/02_S01_L02_Youre_ridiculous_when_you.mp3"></audio>
+    <button type="button" class="ctrl-btn loop-btn" onclick="toggleLoop(this)">单句循环：关</button>
+  </div>
+</div><div class="block block-followup">👀 下句衔接：Bianca / 比安卡（Issy） 接话 → 「十五欧元一瓶呢，最好够格！等等，“生物动力”到底啥意思啊科西莫？葡萄采摘前还得听莫扎特吗？你要是担心伊娃看不上...」</div><div class="block block-cue">📢 接词 Cue — Bianca / 比安卡（Issy） （接过酒瓶，看着价格标签）：&quot;For fifteen euros, it had better be decent! Wait—what does &#x27;biodynamic&#x27; even mean, Cosimo? Did the grapes listen to Mozart before harvest? If you’re worried Eva won’t like it, we can pull over at the wine shop on the corner and grab a safe Barolo.&quot;（十五欧元一瓶呢，最好够格！等等，“生物动力”到底啥意思啊科西莫？葡萄采摘前还得听莫扎特吗？你要是担心伊娃看不上，咱们路过街角酒铺可以停一下，换瓶稳妥点的巴罗洛。）</div>
+<div class="cosimo-card" id="line-3" data-line="3">
+  <div class="cosimo-meta">
+    <div class="cosimo-badges">
+      <span class="badge badge-idx">#03 · S01 第 3 句</span>
+      <span class="badge badge-stage">（装模作样地叹气，把酒瓶转了一圈）</span>
+    </div>
+    <div class="cosimo-badges">
+      <span class="badge badge-tech">neutral | 1.00x | 18.9s</span>
+    </div>
+  </div>
+  <div class="cosimo-en" title="点击可单独显示/隐藏该句英文" onclick="toggleSingleMask(this)">It’s dinner with old friends, Bianca, not a sommelier exam. And &#x27;biodynamic&#x27; means organic plus good storytelling—which, by the way, is how eighty percent of luxury brands charge triple. Seriously, why are you always so nervous around Eva?</div>
+  <div class="cosimo-zh">↳ 就是老朋友吃顿饭嘛比安卡，又不是考品酒师资格证。再说了，“生物动力”就是有机外加会讲故事——顺便一提，八成奢侈品牌翻三倍卖钱靠的都是这招。说真的，你干嘛每次一见伊娃就紧张？</div>
+  <div class="cosimo-controls">
+    <audio controls preload="none" src="audio/03_S01_L03_Its_dinner_with_old.mp3"></audio>
+    <button type="button" class="ctrl-btn loop-btn" onclick="toggleLoop(this)">单句循环：关</button>
+  </div>
+</div><div class="block block-followup">👀 下句衔接：Bianca / 比安卡（Issy） 接话 → 「因为伊娃超级挑剔啊！而且在你们这帮相识二十年的老友里，我还是“新来的老婆”。自从她迷上那些讲“高级品味策展”的...」</div><div class="block block-cue">📢 接词 Cue — Bianca / 比安卡（Issy） （压低声音，帮他拂平西装肩头）：&quot;Because Eva is a total nitpicker! And I’m still the &#x27;new wife&#x27; in your twenty-year friend group. Ever since she started reading those Silicon Valley newsletters about &#x27;curated taste,&#x27; she grades everything—the wine, the playlist, the lighting, even how you slice sourdough bread. Wait—（指着他的手） what on earth are you doing?&quot;（因为伊娃超级挑剔啊！而且在你们这帮相识二十年的老友里，我还是“新来的老婆”。自从她迷上那些讲“高级品味策展”的硅谷专栏，她连红酒、歌单、灯光，甚至切酸面包的角度都要打分。等等——（指着他的手）你到底在干嘛？）</div>
+<div class="cosimo-card" id="line-4" data-line="4">
+  <div class="cosimo-meta">
+    <div class="cosimo-badges">
+      <span class="badge badge-idx">#04 · S01 第 4 句</span>
+      <span class="badge badge-stage">（咧嘴笑着，小心撕掉瓶身上的15欧元价签）</span>
+    </div>
+    <div class="cosimo-badges">
+      <span class="badge badge-tech">happy | 1.05x | 22.2s</span>
+    </div>
+  </div>
+  <div class="cosimo-en" title="点击可单独显示/隐藏该句英文" onclick="toggleSingleMask(this)">Taking off the price tag! Watch the magic—if I leave it on, she’ll immediately think I’m cheap. If I peel it off cleanly, it looks like a rare small-batch find from a tiny vineyard in Tuscany. Effortlessly expensive! Oh, wait—did you bring cash for the sticker? Just kidding, I’ll stick it right under the cork!</div>
+  <div class="cosimo-zh">↳ 撕价格标签呢！看我变魔术——贴着吧，她准嫌我抠门太便宜；撕干净吧，看着就像从托斯卡纳小酒庄淘来的小众孤品，松弛又高级！哎对了，你带现金给标签结账没？开玩笑的，我把它粘瓶塞底下！</div>
+  <div class="cosimo-controls">
+    <audio controls preload="none" src="audio/04_S01_L04_Taking_off_the_price.mp3"></audio>
+    <button type="button" class="ctrl-btn loop-btn" onclick="toggleLoop(this)">单句循环：关</button>
+  </div>
+</div><div class="block block-followup">👀 下句衔接：Bianca / 比安卡（Issy） 接话 → 「真拿你没办法。哎，你手机又震了——从你穿外套到现在都第三回了。又是投资人吗？别告诉我周五晚上你还在改融资 PP...」</div><div class="block block-note">⚡ 互动反应提示：Bianca / 比安卡（Issy） （笑出声，手机在科西莫兜里突然震了一下） — “真拿你没办法。哎，你手机又震了——从你穿外套到现在都第三回了。又是投资人吗？别告诉我周五晚上你还在改融资 PPT。”</div><div class="block block-cue">📢 接词 Cue — Bianca / 比安卡（Issy） （笑出声，手机在科西莫兜里突然震了一下）：&quot;You’re hopeless. Hey, your phone just buzzed again—that’s the third time since you put on your jacket. Is that another investor? Don’t tell me you’re tweaking pitch decks on a Friday night.&quot;（真拿你没办法。哎，你手机又震了——从你穿外套到现在都第三回了。又是投资人吗？别告诉我周五晚上你还在改融资 PPT。）</div>
+<div class="cosimo-card" id="line-5" data-line="5">
+  <div class="cosimo-meta">
+    <div class="cosimo-badges">
+      <span class="badge badge-idx">#05 · S01 第 5 句</span>
+      <span class="badge badge-stage">（飞快按灭屏幕塞回口袋，笑容自然）</span>
+    </div>
+    <div class="cosimo-badges">
+      <span class="badge badge-tech">happy | 1.04x | 14.8s</span>
+    </div>
+  </div>
+  <div class="cosimo-en" title="点击可单独显示/隐藏该句英文" onclick="toggleSingleMask(this)">Just an intern from the coworking space confirming Monday’s slides. Relax, I told everyone I’m completely offline tonight—it’s date night with my wife and my best friends. Grab the tiramisu and let’s go before Eva deducts points for tardiness!</div>
+  <div class="cosimo-zh">↳ 就联合办公区一实习生，确认周一那版幻灯片。放心，我跟大家都说好了今晚彻底下线——今晚属于我太太和最好的老朋友们。拿上提拉米苏，快走吧，省得迟到被伊娃扣分！</div>
+  <div class="cosimo-controls">
+    <audio controls preload="none" src="audio/05_S01_L05_Just_an_intern_from.mp3"></audio>
+    <button type="button" class="ctrl-btn loop-btn" onclick="toggleLoop(this)">单句循环：关</button>
+  </div>
+</div><div class="block block-followup">👀 下句衔接：Bianca / 比安卡（Issy） 接话 → 「行吧，魅力先生。」</div><div class="block block-note">⚡ 镜头/走位提示：民宿大门打开，罗科和伊娃迎出来与大家拥抱寒暄，科西莫和比安卡也从客厅走来汇合。</div>
+</section>
+<section class="scene" id="S02">
+  <div class="scene-header">
+    <h2>第二场 — “追寻品味”与摆下黑匣子（约8–9.5分钟）</h2>
+    <div class="scene-loc">场景地点：〔内〕民宿餐厅（主桌）</div>
+  </div>
+  <div class="block block-note">⚡ 镜头/走位提示：【内 · 民宿餐厅主桌】七人围坐烛光餐桌旁传菜倒酒。罗科端上热气腾腾的煎茄饼，科西莫得意地倒着撕掉标签的红酒；每人餐盘前放着一张精致桌卡，印着：“追寻品味 · 零 AI 废料区”。</div><div class="block block-note">⚡ 互动反应提示：Eva / 伊娃（Caroline） （举杯轻啜一口科西莫带来的红酒，微微点头） — “嗯——科西莫，我得承认，这瓶红酒真有个性。带着泥土香，不做作，没有廉价橡木片味。你到底在哪儿淘到这个酒庄的？”</div><div class="block block-note">⚡ 互动反应提示：Bianca / 比安卡（Issy） （强忍笑意，在桌下轻轻碰了碰科西莫的膝盖） — “哦，科西莫挑酒有一套特别……亲力亲为的策展手法。宝贝，跟她讲讲瓶塞的事呀。”</div><div class="block block-cue">📢 接词 Cue — Bianca / 比安卡（Issy） （强忍笑意，在桌下轻轻碰了碰科西莫的膝盖）：&quot;Oh, Cosimo has a very... delicate hands-on method for curating wine. Tell her about the cork, babe.&quot;（哦，科西莫挑酒有一套特别……亲力亲为的策展手法。宝贝，跟她讲讲瓶塞的事呀。）</div>
+<div class="cosimo-card" id="line-6" data-line="6">
+  <div class="cosimo-meta">
+    <div class="cosimo-badges">
+      <span class="badge badge-idx">#06 · S02 第 1 句</span>
+      <span class="badge badge-stage">（眨眨眼赶紧转移话题，拿起桌卡坏笑）</span>
+    </div>
+    <div class="cosimo-badges">
+      <span class="badge badge-tech">happy | 1.05x | 14.4s</span>
+    </div>
+  </div>
+  <div class="cosimo-en" title="点击可单独显示/隐藏该句英文" onclick="toggleSingleMask(this)">Trade secret! Anyway, look at these cards: &#x27;In Pursuit of Taste — Zero Slop Zone.&#x27; Okay, Eva, confess: did you stay up until midnight designing these on Canva, or did you hire a Silicon Valley branding agency?</div>
+  <div class="cosimo-zh">↳ 商业机密！行了，瞧瞧这些桌卡：“追寻品味——零废料区。”伊娃坦白吧，这是你熬到半夜自己拿软件排的，还是请硅谷品牌顾问设计的？</div>
+  <div class="cosimo-controls">
+    <audio controls preload="none" src="audio/06_S02_L01_Trade_secret_Anyway_look.mp3"></audio>
+    <button type="button" class="ctrl-btn loop-btn" onclick="toggleLoop(this)">单句循环：关</button>
+  </div>
+</div><div class="block block-followup">👀 下句衔接：Eva / 伊娃（Caroline） 接话 → 「笑吧笑吧科西莫。我看了篇报道，旧金山有个年轻 AI 工程师受够了毫无灵魂的科技酒会，干脆在家里办小众五道菜晚宴...」</div><div class="block block-cue">📢 接词 Cue — Leo / 里奥（Mark） （冷笑，带着权威口吻，慢条斯理切着面包）：&quot;Peppe. &#x27;Slop&#x27; is that endless geyser of uncannily generic AI-made media flooding our feeds—LinkedIn essays, marketing copy, slides, even the food photos. It plates a dish to perfection—every sauce swirl, every microgreen garnish—styled like an influencer’s post. It looks flawless for three seconds, then you take one bite and realize there’s zero nutrition and zero soul underneath. Cookie-cutter taste isn’t taste at all—you can’t clone judgment like a template. （意味深长地瞥了科西莫一眼） Unlike half the startup pitch decks Cosimo emails me at midnight asking for &#x27;quick legal sign-off.&#x27;&quot;（佩佩。“slop”指的就是网上泛滥成灾的批量 AI 水货——领英长文、营销文案、PPT，连美食照都是。它能把一道菜摆盘到极致——每一道酱汁拉花、每一片嫩芽点缀全像网红精修图。乍看完美三秒，咬一口才发现底下毫无营养也毫无灵魂。流水线套出来的根本算不上品味——真正的判断力没法像模板一样克隆。（意味深长地瞥了科西莫一眼）不像科西莫半夜老给我发那些套模板的创业 PPT，还让我“顺手把个合规关”。）</div>
+<div class="cosimo-card" id="line-7" data-line="7">
+  <div class="cosimo-meta">
+    <div class="cosimo-badges">
+      <span class="badge badge-idx">#07 · S02 第 2 句</span>
+      <span class="badge badge-stage">（好脾气地叫屈，朝里奥举杯）</span>
+    </div>
+    <div class="cosimo-badges">
+      <span class="badge badge-tech">neutral | 1.02x | 36.8s</span>
+    </div>
+  </div>
+  <div class="cosimo-en" title="点击可单独显示/隐藏该句英文" onclick="toggleSingleMask(this)">Hey, my decks get busy investors into the room! Nobody reads a forty-page legal memo anymore, Leo—they want speed, narrative, and momentum. Look, you lawyers and surgeons are just panicking because the old career playbook is dead. For fifty years, the golden rule was narrow tunnel vision: being a doctor wasn’t enough—you had to be a cardiologist, then an interventional cardiac surgeon. Go deeper and deeper until you’re the only person in the zip code who knows one tiny valve. Sound familiar, Rocco?</div>
+  <div class="cosimo-zh">↳ 喂，我那 PPT 能把忙得脚不沾地的投资人约进会议室！现在没人看四十页的法律备忘录了里奥——大家要的是速度、故事和势头。说白了，你们律师和医生就是怕旧铁饭碗碎了。过去五十年，黄金法则就是死磕单一赛道：当医生不够，得专攻心脏科，还得专攻介入心外科，越挖越窄，直到全区只有你懂那一个瓣膜。是不是很耳熟啊罗科？</div>
+  <div class="cosimo-controls">
+    <audio controls preload="none" src="audio/07_S02_L02_Hey_my_decks_get.mp3"></audio>
+    <button type="button" class="ctrl-btn loop-btn" onclick="toggleLoop(this)">单句循环：关</button>
+  </div>
+</div><div class="block block-followup">👀 下句衔接：Rocco / 罗科（Vapor） 接话 → 「我认领。没错，我花了十五年练手艺，好不在手术台上把人整毁容——说来也巧，病人躺上手术台时，还是更偏爱死磕面部神...」</div><div class="block block-note">⚡ 互动反应提示：Rocco / 罗科（Vapor） （举起酒杯，冷幽默地看着科西莫） — “我认领。没错，我花了十五年练手艺，好不在手术台上把人整毁容——说来也巧，病人躺上手术台时，还是更偏爱死磕面部神经的医生，而不是“会讲故事的人”。抱歉我当年没去辅修增长黑客，不像某些搞金融的突然看了几篇零售博客，就管自己叫 AI 战略顾问了！”</div><div class="block block-cue">📢 接词 Cue — Carlotta / 卡洛塔（Dwhite） （轻轻晃着酒杯，终于忍不住开口）：&quot;You know what’s funny listening to all four of you? You keep talking about work as if taste and judgment only exist in boardrooms and operating rooms. When I used to design book covers by hand, spending three hours debating the warmth of a single shade of cream paper wasn’t &#x27;inefficiency&#x27;—it was how you showed the reader somebody actually cared. Now clients ask why I can’t generate forty options in ten seconds.&quot;（听你们四个聊半天真有意思，好像品味和判断力只存在于董事会和手术室一样。我以前手工做书籍装帧设计时，花三小时纠结一种米白色纸张的暖度，那不叫“低效”——那是告诉读者，背后真的有一个活人在乎这件事。可现在客户张嘴就问我，为什么不能十秒钟生成四十版方案。）</div>
+<div class="cosimo-card" id="line-8" data-line="8">
+  <div class="cosimo-meta">
+    <div class="cosimo-badges">
+      <span class="badge badge-idx">#08 · S02 第 3 句</span>
+      <span class="badge badge-stage">（摊开双手，笑着替自己辩护）</span>
+    </div>
+    <div class="cosimo-badges">
+      <span class="badge badge-tech">neutral | 1.03x | 14.6s</span>
+    </div>
+  </div>
+  <div class="cosimo-en" title="点击可单独显示/隐藏该句英文" onclick="toggleSingleMask(this)">Because forty fast drafts let you test what lands in the real market, Carlotta! Look, I’m not saying machines have a soul—I’m saying if you refuse to use the fastest engine on the road, don’t act surprised when somebody passes you.</div>
+  <div class="cosimo-zh">↳ 因为四十版快稿能帮你立刻测出市场买不买账啊卡洛塔！听着，我又不是说机器有灵魂——我是说，如果路上最快的引擎摆在眼前你偏不用，被别人超车时就别装惊讶。</div>
+  <div class="cosimo-controls">
+    <audio controls preload="none" src="audio/08_S02_L03_Because_forty_fast_drafts.mp3"></audio>
+    <button type="button" class="ctrl-btn loop-btn" onclick="toggleLoop(this)">单句循环：关</button>
+  </div>
+</div><div class="block block-followup">👀 下句衔接：Rocco / 罗科（Vapor） 接话 → 「这话听着真像一个刚把十五欧价签从红酒瓶上撕下来粘在瓶塞底下，还管这叫“讲故事”的人说的。」</div><div class="block block-note">⚡ 互动反应提示：Rocco / 罗科（Vapor） （慢悠悠夹了一块茄饼，顺手把桌边粘着15欧元价签的软木塞轻推到科西莫面前，眼神带着笑意） — “这话听着真像一个刚把十五欧价签从红酒瓶上撕下来粘在瓶塞底下，还管这叫“讲故事”的人说的。”</div><div class="block block-note">⚡ 互动反应提示：Bianca / 比安卡（Issy） （毫不含糊地看着罗科和科西莫） — “琪亚拉干得漂亮！要是迭戈没背着她跟二十二岁小姑娘鬼混，哪会有那条短信被抓包？总不能怪妻子看了自家浴室里亮起来的屏幕吧。”</div><div class="block block-cue">📢 接词 Cue — Bianca / 比安卡（Issy） （毫不含糊地看着罗科和科西莫）：&quot;Good for Chiara! If Diego hadn’t been sleeping with a twenty-two-year-old behind her back, there wouldn’t have been a text to catch! You can’t blame a wife for reading a screen that lights up in her own bathroom.&quot;（琪亚拉干得漂亮！要是迭戈没背着她跟二十二岁小姑娘鬼混，哪会有那条短信被抓包？总不能怪妻子看了自家浴室里亮起来的屏幕吧。）</div>
+<div class="cosimo-card" id="line-9" data-line="9">
+  <div class="cosimo-meta">
+    <div class="cosimo-badges">
+      <span class="badge badge-idx">#09 · S02 第 4 句</span>
+      <span class="badge badge-stage">（半开玩笑，微微冒汗，下意识摸了摸西装口袋里的手机）</span>
+    </div>
+    <div class="cosimo-badges">
+      <span class="badge badge-tech">surprised | 1.04x | 12.9s</span>
+    </div>
+  </div>
+  <div class="cosimo-en" title="点击可单独显示/隐藏该句英文" onclick="toggleSingleMask(this)">Whoa, nobody’s defending Diego! I’m just saying—you have to be careful with these things! People take one half-sentence out of context and suddenly it’s World War Three. Look at what’s sitting inside here.</div>
+  <div class="cosimo-zh">↳ 哇，没人替迭戈辩护！我只是说这玩意儿确实得小心！有时候半句话断章取义，转眼就能打成第三次世界大战。你看这里面装着多少东西。</div>
+  <div class="cosimo-controls">
+    <audio controls preload="none" src="audio/09_S02_L04_Whoa_nobodys_defending_Diego.mp3"></audio>
+    <button type="button" class="ctrl-btn loop-btn" onclick="toggleLoop(this)">单句循环：关</button>
+  </div>
+</div><div class="block block-followup">👀 下句衔接：Eva / 伊娃（Caroline） 接话 → 「说得太对了！这波 AI 潮真正扎心的地方，是当机器连礼貌、精致甚至温情都能伪造出来时，它逼着我们面对究竟什么才...」</div><div class="block block-cue">📢 接词 Cue — Eva / 伊娃（Caroline） （眼前一亮，轻拍桌面，笑容带着危险的兴致）：&quot;Wait a second. Hold everything. Why don’t we actually play that game tonight? Seriously! Think about it—it’s a total lunar eclipse outside, a rare night when nothing has to follow the usual polite script. Let’s put all seven phones right here in the center of the table. Until dinner is over, every call goes on speaker, and every text, email, or voice note gets shared out loud. No secrets, no curated masks among lifelong friends. What do you say?&quot;（等等。先别动。咱们今晚干脆真玩一把怎么样？说真的！想想看——窗外正好是月全食，难得有这么一个不用按客套剧本走的夜晚。七个人的手机全摆在桌子正中间，直到散席，所有来电开免提，所有短信、邮件、语音当众念。老朋友之间零秘密、不戴面具。怎么样？）</div>
+<div class="cosimo-card" id="line-10" data-line="10">
+  <div class="cosimo-meta">
+    <div class="cosimo-badges">
+      <span class="badge badge-idx">#10 · S02 第 5 句</span>
+      <span class="badge badge-stage">（紧张干笑，双手连摆）</span>
+    </div>
+    <div class="cosimo-badges">
+      <span class="badge badge-tech">surprised | 1.08x | 12.7s</span>
+    </div>
+  </div>
+  <div class="cosimo-en" title="点击可单独显示/隐藏该句英文" onclick="toggleSingleMask(this)">Are you completely out of your mind, Eva?! Pass! Hard pass! We have great wine, Rocco’s incredible pasta is about to come out—why on earth would seven sane adults sabotage a lovely dinner?</div>
+  <div class="cosimo-zh">↳ 你彻底疯了吧伊娃？！我不玩！坚决不玩！美酒在手，罗科的拿手意面马上出锅——七个神智正常的成年人干嘛非要在好好一顿饭上自爆？</div>
+  <div class="cosimo-controls">
+    <audio controls preload="none" src="audio/10_S02_L05_Are_you_completely_out.mp3"></audio>
+    <button type="button" class="ctrl-btn loop-btn" onclick="toggleLoop(this)">单句循环：关</button>
+  </div>
+</div><div class="block block-followup">👀 下句衔接：Bianca / 比安卡（Issy） 接话 → 「你慌这么快干嘛科西莫？伊娃话都没说完你就跳起来了。难道你背着我藏了什么见不得人的事？」</div><div class="block block-note">⚡ 互动反应提示：Bianca / 比安卡（Issy） （紧盯着科西莫的脸，笑容渐渐淡下来） — “你慌这么快干嘛科西莫？伊娃话都没说完你就跳起来了。难道你背着我藏了什么见不得人的事？”</div><div class="block block-cue">📢 接词 Cue — Bianca / 比安卡（Issy） （紧盯着科西莫的脸，笑容渐渐淡下来）：&quot;Why are you panicking so fast, Cosimo? You didn’t even let her finish the sentence. Do you have something to hide from me?&quot;（你慌这么快干嘛科西莫？伊娃话都没说完你就跳起来了。难道你背着我藏了什么见不得人的事？）</div>
+<div class="cosimo-card" id="line-11" data-line="11">
+  <div class="cosimo-meta">
+    <div class="cosimo-badges">
+      <span class="badge badge-idx">#11 · S02 第 6 句</span>
+      <span class="badge badge-stage">（急忙圆场，伸手握住比安卡的手）</span>
+    </div>
+    <div class="cosimo-badges">
+      <span class="badge badge-tech">fearful | 1.05x | 15.8s</span>
+    </div>
+  </div>
+  <div class="cosimo-en" title="点击可单独显示/隐藏该句英文" onclick="toggleSingleMask(this)">Me? Nothing! Babe, we’ve been married three months—you literally know my bank PIN and my embarrassing high school nickname! I just believe healthy boundaries matter! Even among friends, privacy isn’t a crime!</div>
+  <div class="cosimo-zh">↳ 我？哪能啊！宝贝，咱俩刚结婚三个月——你连我银行卡密码和高中糗外号都知道！我就是觉得保持健康隐私边界挺重要的！哪怕是老朋友，留点隐私也不犯法吧！</div>
+  <div class="cosimo-controls">
+    <audio controls preload="none" src="audio/11_S02_L06_Me_Nothing_Babe_weve.mp3"></audio>
+    <button type="button" class="ctrl-btn loop-btn" onclick="toggleLoop(this)">单句循环：关</button>
+  </div>
+</div><div class="block block-followup">👀 下句衔接：Carlotta / 卡洛塔（Dwhite） 接话 → 「真巧啊，怎么每次突然开始科普“健康隐私边界”的都是男的。你呢，坦荡先生？里奥，还敢玩吗？」</div><div class="block block-note">⚡ 镜头/走位提示：一阵沉寂。伊娃率先把手机正面朝上放进桌心；卡洛塔盯着里奥也放上去；比安卡坦然放下，科西莫吞了口唾沫硬着头皮照做；里奥和佩佩惊慌交换一个眼神后放下；最后罗科轻叹一声，把手机压在最外侧。</div>
+</section>
+<section class="scene" id="S03">
+  <div class="scene-header">
+    <h2>第三场 — 厨房换机与索菲亚来电（约5.5–6.5分钟）</h2>
+    <div class="scene-loc">场景地点：〔内〕餐厅 → 厨房 ／ 阳台门口</div>
+  </div>
+  <div class="block block-cue">📢 接词 Cue — Eva / 伊娃（Caroline） （坚定地双手交叠放在桌沿）：&quot;Everything. No loopholes, no &#x27;work-only&#x27; exemptions. Every incoming call goes straight on speaker, every message gets read out loud word for word, and nobody walks into the hallway to &#x27;check the signal.&#x27; If it lights up, it belongs to the table.&quot;（全算。不留漏洞，也没有“纯工作豁免”。所有来电直接开免提，所有消息逐字大声念出来，谁也不许借口“找信号”躲去走廊。只要屏幕亮了，就属于这张餐桌。）</div>
+<div class="cosimo-card" id="line-12" data-line="12">
+  <div class="cosimo-meta">
+    <div class="cosimo-badges">
+      <span class="badge badge-idx">#12 · S03 第 1 句</span>
+      <span class="badge badge-stage">（干笑着举起一只手）</span>
+    </div>
+    <div class="cosimo-badges">
+      <span class="badge badge-tech">neutral | 1.02x | 10.8s</span>
+    </div>
+  </div>
+  <div class="cosimo-en" title="点击可单独显示/隐藏该句英文" onclick="toggleSingleMask(this)">Wait—what about spam? If a telemarketer calls trying to sell me solar panels or crypto, do we have to put him on speaker and offer him tiramisu too?</div>
+  <div class="cosimo-zh">↳ 等等——那骚扰电话呢？要是推销员打来卖太阳能板或者虚拟币，咱们还得给他开免提、请他吃提拉米苏吗？</div>
+  <div class="cosimo-controls">
+    <audio controls preload="none" src="audio/12_S03_L01_Waitwhat_about_spam_If.mp3"></audio>
+    <button type="button" class="ctrl-btn loop-btn" onclick="toggleLoop(this)">单句循环：关</button>
+  </div>
+</div><div class="block block-followup">👀 下句衔接：Bianca / 比安卡（Issy） 接话 → 「推销员尤其得开免提啊宝贝。人家至少坦诚自己图你点啥。」</div><div class="block block-note">⚡ 互动反应提示：Bianca / 比安卡（Issy） （笑眼弯弯地看了科西莫一眼） — “推销员尤其得开免提啊宝贝。人家至少坦诚自己图你点啥。”</div><div class="block block-cue">📢 接词 Cue — Peppe / 佩佩（Barry） （突然来了兴致，轻点面前手机的屏幕）：&quot;Wait a minute—if everything inside these little black boxes counts, then that includes the AI living inside them too. （一顿，意识到自己太兴奋） Look—every phone now comes with a voice assistant that listens, summarizes, and serves up a flawless answer to anything you ask. Watch this.&quot;（等一下——既然这些小黑匣子里的东西全算，那住在里面的 AI 也得算上吧。（一顿，意识到自己太兴奋）看——现在每部手机都自带语音助手，能听、能总结，不管你问什么它都能端出一份完美答案。瞧好了。）</div>
+<div class="cosimo-card" id="line-13" data-line="13">
+  <div class="cosimo-meta">
+    <div class="cosimo-badges">
+      <span class="badge badge-idx">#13 · S03 第 2 句</span>
+      <span class="badge badge-stage">（咧嘴笑着凑近，眼里闪着恶作剧的光）</span>
+    </div>
+    <div class="cosimo-badges">
+      <span class="badge badge-tech">happy | 1.05x | 10.3s</span>
+    </div>
+  </div>
+  <div class="cosimo-en" title="点击可单独显示/隐藏该句英文" onclick="toggleSingleMask(this)">Oh, I love this! Go on—ask it what &#x27;great taste&#x27; means. Let’s hear a trillion-dollar machine judge Eva’s five-course dinner party.</div>
+  <div class="cosimo-zh">↳ 哟，我喜欢这主意！快问——问问它什么叫“好品味”。让价值万亿美元的机器来点评一下伊娃的五道菜晚宴。</div>
+  <div class="cosimo-controls">
+    <audio controls preload="none" src="audio/13_S03_L02_Oh_I_love_this.mp3"></audio>
+    <button type="button" class="ctrl-btn loop-btn" onclick="toggleLoop(this)">单句循环：关</button>
+  </div>
+</div><div class="block block-followup">👀 下句衔接：【随后发生】♪ 音乐骤停 ①：佩佩按下麦克风的瞬间，《Sofia》归零，只剩 AI 合成语音填满寂静：完美，而空洞。</div><div class="block block-note">⚡ 互动反应提示：Leo / 里奥（Mark） （嗤笑一声，似笑非笑地瞥了一眼科西莫） — “瞧见没——摆盘完美，像网红精修图，裹着一身职场人事部的官话，底下却半口真东西都没有。耳熟吗科西莫？”</div>
+</section>
+<section class="scene" id="S04">
+  <div class="scene-header">
+    <h2>第四场 — 初次震荡：前任、养老院与耳环（约5.5–6.5分钟）</h2>
+    <div class="scene-loc">场景地点：〔内〕民宿餐厅与走廊</div>
+  </div>
+  <div class="block block-note">⚡ 镜头/走位提示：突然间，桌心三台手机——罗科、科西莫和靠近佩佩那台黑手机（里奥的真手机！）——同时“叮”地响起相同的群聊提示音。而靠近里奥那台同款黑手机（佩佩的真手机！）纹丝不动。</div><div class="block block-cue">📢 接词 Cue — 【现场动作/提示】突然间，桌心三台手机——罗科、科西莫和靠近佩佩那台黑手机（里奥的真手机！）——同时“叮”地响起相同的群聊提示音。而靠近里奥那台同款黑手机（佩佩的真手机！）纹丝不动。</div>
+<div class="cosimo-card" id="line-14" data-line="14">
+  <div class="cosimo-meta">
+    <div class="cosimo-badges">
+      <span class="badge badge-idx">#14 · S04 第 1 句</span>
+      <span class="badge badge-stage">（笑着瞥了眼屏幕，如释重负地打破沉重气氛）</span>
+    </div>
+    <div class="cosimo-badges">
+      <span class="badge badge-tech">happy | 1.03x | 14.7s</span>
+    </div>
+  </div>
+  <div class="cosimo-en" title="点击可单独显示/隐藏该句英文" onclick="toggleSingleMask(this)">Ah, thank God—safe territory! Giulio just confirmed five-a-side football tomorrow night at eight at the riverside turf. He says if we don’t bring a full squad he’s making us pay for the whole pitch. Are we in?</div>
+  <div class="cosimo-zh">↳ 哈哈谢天谢地——安全区！朱利奥刚在群里确认明晚八点在河畔球场踢五人制足球。他说要是凑不齐人，就让我们几个包揽全场场地费。都去吧？</div>
+  <div class="cosimo-controls">
+    <audio controls preload="none" src="audio/14_S04_L01_Ah_thank_Godsafe_territory.mp3"></audio>
+    <button type="button" class="ctrl-btn loop-btn" onclick="toggleLoop(this)">单句循环：关</button>
+  </div>
+</div><div class="block block-followup">👀 下句衔接：Rocco / 罗科（Vapor） 接话 → 「我去。看天气预报明天雨也停了，站了三小时手术台，正好活动活动膝盖。」</div><div class="block block-cue">📢 接词 Cue — Peppe / 佩佩（Barry） （低头盯着面前亮起的里奥手机，锁屏预览赫然写着“朱利奥：里奥，记得带备用球！”——笑容慢慢僵住；他压住失落没拆穿里奥，安静抬头望向三人）：&quot;Wait... you guys are playing five-a-side tomorrow night? At the riverside turf? Why did nobody tell me?&quot;（等等……你们明晚踢五人制？在河畔球场？怎么没人告诉我？）</div>
+<div class="cosimo-card" id="line-15" data-line="15">
+  <div class="cosimo-meta">
+    <div class="cosimo-badges">
+      <span class="badge badge-idx">#15 · S04 第 2 句</span>
+      <span class="badge badge-stage">（纳闷地看了一眼佩佩面前刚亮起的手机）</span>
+    </div>
+    <div class="cosimo-badges">
+      <span class="badge badge-tech">surprised | 1.02x | 5.7s</span>
+    </div>
+  </div>
+  <div class="cosimo-en" title="点击可单独显示/隐藏该句英文" onclick="toggleSingleMask(this)">What are you talking about, Peppe? Your phone literally just buzzed right in front of you! The screen’s still lit up!</div>
+  <div class="cosimo-zh">↳ 你说啥呢佩佩？你面前那台手机刚才明明叮了一声啊！屏幕现在还亮着呢！</div>
+  <div class="cosimo-controls">
+    <audio controls preload="none" src="audio/15_S04_L02_What_are_you_talking.mp3"></audio>
+    <button type="button" class="ctrl-btn loop-btn" onclick="toggleLoop(this)">单句循环：关</button>
+  </div>
+</div><div class="block block-followup">👀 下句衔接：Peppe / 佩佩（Barry） 接话 → 「没有——那只是刚才那个健身软件又推了一条器材广告。（目光平静地直视罗科、科西莫和里奥）我的球友群整整两个月一声...」</div><div class="block block-note">⚡ 互动反应提示：Bianca / 比安卡（Issy） （心疼地看着佩佩，转头轻轻拍了拍科西莫的手背） — “说真的科西莫——你平时老吹嘘你们这帮大学哥们儿多讲义气。往群聊里多加一个名字能有多难？”</div><div class="block block-cue">📢 接词 Cue — Bianca / 比安卡（Issy） （心疼地看着佩佩，转头轻轻拍了拍科西莫的手背）：&quot;Seriously, Cosimo—you’re always bragging about how loyal this group is since college. How hard is it to add one name to a group chat?&quot;（说真的科西莫——你平时老吹嘘你们这帮大学哥们儿多讲义气。往群聊里多加一个名字能有多难？）</div>
+<div class="cosimo-card" id="line-16" data-line="16">
+  <div class="cosimo-meta">
+    <div class="cosimo-badges">
+      <span class="badge badge-idx">#16 · S04 第 3 句</span>
+      <span class="badge badge-stage">（局促地清了清嗓子，连忙举起酒瓶给佩佩倒酒）</span>
+    </div>
+    <div class="cosimo-badges">
+      <span class="badge badge-tech">neutral | 1.02x | 12.6s</span>
+    </div>
+  </div>
+  <div class="cosimo-en" title="点击可单独显示/隐藏该句英文" onclick="toggleSingleMask(this)">Alright, alright, we messed up, Peppe! I’m adding you back to the chat the second we pick up our phones after dinner. Tomorrow night, eight o’clock—first round of beers is on me, deal?</div>
+  <div class="cosimo-zh">↳ 行行行，是我们不对，佩佩！吃完饭一拿回手机我立马把你拉回群里。明晚八点——第一轮啤酒算我的，成交吗？</div>
+  <div class="cosimo-controls">
+    <audio controls preload="none" src="audio/16_S04_L03_Alright_alright_we_messed.mp3"></audio>
+    <button type="button" class="ctrl-btn loop-btn" onclick="toggleLoop(this)">单句循环：关</button>
+  </div>
+</div><div class="block block-followup">👀 下句衔接：Peppe / 佩佩（Barry） 接话 → 「行啊科西莫。看我膝盖明天的状态吧。」</div><div class="block block-note">⚡ 镜头/走位提示：尴尬还没散去，比安卡的手机震动响起，来电显示：伊万诺（前任）。科西莫瞬间坐直绷紧，手里的餐巾差点捏变形。</div><div class="block block-cue">📢 接词 Cue — 【现场动作/提示】尴尬还没散去，比安卡的手机震动响起，来电显示：伊万诺（前任）。科西莫瞬间坐直绷紧，手里的餐巾差点捏变形。</div>
+<div class="cosimo-card" id="line-17" data-line="17">
+  <div class="cosimo-meta">
+    <div class="cosimo-badges">
+      <span class="badge badge-idx">#17 · S04 第 4 句</span>
+      <span class="badge badge-stage">（僵硬地笑，语气酸溜溜的）</span>
+    </div>
+    <div class="cosimo-badges">
+      <span class="badge badge-tech">surprised | 0.98x | 9.3s</span>
+    </div>
+  </div>
+  <div class="cosimo-en" title="点击可单独显示/隐藏该句英文" onclick="toggleSingleMask(this)">Ivano? Wait—your ex-boyfriend Ivano? The architect you dated for four years is calling you at nine-thirty on a Friday night?</div>
+  <div class="cosimo-zh">↳ 伊万诺？等等——你前男友伊万诺？那个跟你谈了四年的建筑师，周五晚上九点半给你打电话？</div>
+  <div class="cosimo-controls">
+    <audio controls preload="none" src="audio/17_S04_L04_Ivano_Waityour_exboyfriend_Ivano.mp3"></audio>
+    <button type="button" class="ctrl-btn loop-btn" onclick="toggleLoop(this)">单句循环：关</button>
+  </div>
+</div><div class="block block-followup">👀 下句衔接：Bianca / 比安卡（Issy） 接话 → 「放轻松科西莫——眉头皱这么紧小心拉伤肌肉。喂伊万诺，这么晚有什么事吗？」</div><div class="block block-note">⚡ 互动反应提示：Bianca / 比安卡（Issy） （淡定按下免提，甚至没躲科西莫的眼神） — “放轻松科西莫——眉头皱这么紧小心拉伤肌肉。喂伊万诺，这么晚有什么事吗？”</div><div class="block block-note">⚡ 互动反应提示：Bianca / 比安卡（Issy） （利落挂断，平静地朝科西莫一笑，眼神清亮） — “没事就太好了伊万诺，替我抱抱阿姨，保重。（挂断电话，转向全桌）看见没？手机里的过往不全是案发现场。有时候前任就只是个家里小狗生病的好人。”</div><div class="block block-cue">📢 接词 Cue — Bianca / 比安卡（Issy） （利落挂断，平静地朝科西莫一笑，眼神清亮）：&quot;So glad to hear it, Ivano. Give your mom a hug for me. Take care. （挂断电话，转向全桌） See? Not every ghost in an inbox is a crime scene. Sometimes an ex is just a decent human being with a sick dog.&quot;（没事就太好了伊万诺，替我抱抱阿姨，保重。（挂断电话，转向全桌）看见没？手机里的过往不全是案发现场。有时候前任就只是个家里小狗生病的好人。）</div>
+<div class="cosimo-card" id="line-18" data-line="18">
+  <div class="cosimo-meta">
+    <div class="cosimo-badges">
+      <span class="badge badge-idx">#18 · S04 第 5 句</span>
+      <span class="badge badge-stage">（尴尬地摸了摸鼻子，赔笑）</span>
+    </div>
+    <div class="cosimo-badges">
+      <span class="badge badge-tech">neutral | 0.98x | 8.4s</span>
+    </div>
+  </div>
+  <div class="cosimo-en" title="点击可单独显示/隐藏该句英文" onclick="toggleSingleMask(this)">Fair point. Sorry, babe—newlywed jealousy, you know? I’m officially retiring from being paranoid.</div>
+  <div class="cosimo-zh">↳ 说得在理。抱歉宝贝——新婚醋意嘛你懂的？我正式宣布从此不再疑神疑鬼。</div>
+  <div class="cosimo-controls">
+    <audio controls preload="none" src="audio/18_S04_L05_Fair_point_Sorry_babenewlywed.mp3"></audio>
+    <button type="button" class="ctrl-btn loop-btn" onclick="toggleLoop(this)">单句循环：关</button>
+  </div>
+</div><div class="block block-followup">👀 下句衔接：Leo / 里奥（Mark） 接话 → 「漂亮比安卡，真大气。心里坦荡的人，透明起来一点都不费劲。」</div><div class="block block-note">⚡ 镜头/走位提示：伊娃手指下意识摸向空空的耳垂；科西莫差点被红酒呛住，死死盯着叉子；罗科目光缓缓从伊娃移到科西莫脸上，察觉到空气中骤然凝结的电流。</div><div class="block block-note">⚡ 互动反应提示：Bianca / 比安卡（Issy） （微微皱眉，似有所悟，转头看向身边的科西莫） — “等一下……科西莫，你刚才在车上不是还说，伊娃最适合戴金圆耳环——比珍珠好看得多吗？”</div><div class="block block-cue">📢 接词 Cue — Bianca / 比安卡（Issy） （微微皱眉，似有所悟，转头看向身边的科西莫）：&quot;Wait a second... Cosimo, didn’t you say in the car on the way over that Eva always looks best in gold hoops—way better than pearls?&quot;（等一下……科西莫，你刚才在车上不是还说，伊娃最适合戴金圆耳环——比珍珠好看得多吗？）</div>
+<div class="cosimo-card" id="line-19" data-line="19">
+  <div class="cosimo-meta">
+    <div class="cosimo-badges">
+      <span class="badge badge-idx">#19 · S04 第 6 句</span>
+      <span class="badge badge-stage">（冒汗，慌乱摆手，笑声大得发虚）</span>
+    </div>
+    <div class="cosimo-badges">
+      <span class="badge badge-tech">fearful | 1.08x | 15.9s</span>
+    </div>
+  </div>
+  <div class="cosimo-en" title="点击可单独显示/隐藏该句英文" onclick="toggleSingleMask(this)">What?! No! I never said Eva specifically! I meant women in general look great in gold hoops—it’s a classic Italian look! Hey—Rocco, before it melts, pass that tiramisu!</div>
+  <div class="cosimo-zh">↳ 啥？！没有！我没特指伊娃！我是说女生戴金圆耳环都好看——经典意式风嘛！哎罗科，趁还没化，快递一下提拉米苏！</div>
+  <div class="cosimo-controls">
+    <audio controls preload="none" src="audio/19_S04_L06_What_No_I_never.mp3"></audio>
+    <button type="button" class="ctrl-btn loop-btn" onclick="toggleLoop(this)">单句循环：关</button>
+  </div>
+</div>
+</section>
+<section class="scene" id="S05">
+  <div class="scene-header">
+    <h2>第五场 — 中局失控：十点警报与 AI 捷径（约4.5–5.5分钟）</h2>
+    <div class="scene-loc">场景地点：〔内〕民宿餐厅 → 客厅沙发区</div>
+  </div>
+  <div class="block block-cue">📢 接词 Cue — Leo / 里奥（Mark） （瞪大眼，在桌下狠狠踢了佩佩一脚，手忙脚乱地比划）：&quot;Wait—Carlotta, stop! Breathe! Listen to the tone of that voice—it’s obviously a... a spam bot! A wrong number! A phishing scam! Why on earth would a real woman on planet Earth tell me &#x27;if your friends are talking over you, take a breath for me&#x27;? Nobody talks over me! Open your eyes and look at my face—do I look like a &#x27;ten p.m. handsome&#x27; target to you?!&quot;（等等卡洛塔你停下！冷静！你听听那声音的腔调——这明显是……是骚扰机器人！发错号了！电信诈骗！地球上哪有真人女的跟我说“如果朋友们抢你话，替我深呼吸”？谁敢抢我话啊！你睁大眼睛看看我这张脸，我看着像“十点整帅哥”的目标吗？！）</div>
+<div class="cosimo-card" id="line-20" data-line="20">
+  <div class="cosimo-meta">
+    <div class="cosimo-badges">
+      <span class="badge badge-idx">#20 · S05 第 1 句</span>
+      <span class="badge badge-stage">（暗喜火终于烧离自己，紧张又起哄地探身）</span>
+    </div>
+    <div class="cosimo-badges">
+      <span class="badge badge-tech">surprised | 1.06x | 18.3s</span>
+    </div>
+  </div>
+  <div class="cosimo-en" title="点击可单独显示/隐藏该句英文" onclick="toggleSingleMask(this)">Whoa, hold on—a phishing bot that just happens to know you’re sitting at dinner with friends at ten p.m.?! And sends a glowing pink heart?! Come on, Leo, don’t stall—unlock it and open the message thread! You were just clapping for transparency five minutes ago—rules are rules!</div>
+  <div class="cosimo-zh">↳ 哇等一下——哪个诈骗机器人刚好知道你晚上十点正跟朋友吃晚饭啊？！还带粉色爱心特效？！别拖延了里奥，解锁点开聊天记录！五分钟前你还在给透明坦荡鼓掌呢——愿赌服输！</div>
+  <div class="cosimo-controls">
+    <audio controls preload="none" src="audio/20_S05_L01_Whoa_hold_ona_phishing.mp3"></audio>
+    <button type="button" class="ctrl-btn loop-btn" onclick="toggleLoop(this)">单句循环：关</button>
+  </div>
+</div><div class="block block-followup">👀 下句衔接：Peppe / 佩佩（Barry） 接话 → 「哎不是——说真的科西莫你先闭嘴！你们太小看现在 AI 营销推送有多吓人了！说不定里奥前阵子工作压力大，手滑点进...」</div><div class="block block-note">⚡ 镜头/走位提示：全场死寂如雷击。科西莫整张脸瞬间血色褪尽；比安卡僵在椅子上，嘴唇发白。罗科没有吼叫，也没有摔杯子，只是慢慢叠好亚麻餐巾工整放在盘边，平静而极具压迫感地直视伊娃。</div>
+</section>
+<section class="scene" id="S06">
+  <div class="scene-header">
+    <h2>第六场 — 双重引爆：AI 蒸馏裁员与玛丽卡来电（约4.5–5分钟）</h2>
+    <div class="scene-loc">场景地点：〔内〕民宿餐厅 → 走廊与厨房门口</div>
+  </div>
+  <div class="block block-cue">📢 接词 Cue — 【现场动作/提示】嘟——电话干脆利落地挂断。餐桌上鸦雀无声，里奥死死盯着渐渐暗下去的黑屏，仿佛整个人一瞬间被抽空了脊梁。</div>
+<div class="cosimo-card" id="line-21" data-line="21">
+  <div class="cosimo-meta">
+    <div class="cosimo-badges">
+      <span class="badge badge-idx">#21 · S06 第 1 句</span>
+      <span class="badge badge-stage">（低声，收起了所有油滑，真心感到毛骨悚然）</span>
+    </div>
+    <div class="cosimo-badges">
+      <span class="badge badge-tech">fearful | 0.92x | 15.6s</span>
+    </div>
+  </div>
+  <div class="cosimo-en" title="点击可单独显示/隐藏该句英文" onclick="toggleSingleMask(this)">Jesus, Leo... they literally had you download your entire brain onto paper, distilled ten years of your life into their AI, thanked you for neat formatting, and fired you with your own work?</div>
+  <div class="cosimo-zh">↳ 天哪里奥……他们真就让你把毕生脑力全写进文档，把你十年心血蒸馏喂给 AI，夸你排版工整，再拿你自己的作品把你踢出局？</div>
+  <div class="cosimo-controls">
+    <audio controls preload="none" src="audio/21_S06_L01_Jesus_Leo_they_literally.mp3"></audio>
+    <button type="button" class="ctrl-btn loop-btn" onclick="toggleLoop(this)">单句循环：关</button>
+  </div>
+</div><div class="block block-followup">👀 下句衔接：Leo / 里奥（Mark） 接话 → 「整整半年！整整半年的熬夜加班！他们管这叫“律所核心知识标准化沉淀”！叫“为里奥打造职业遗产”！我十年啃下来的合...」</div><div class="block block-note">⚡ 镜头/走位提示：还没等两人喘口气，桌面上科西莫的手机突然剧烈震动，在木桌上嗡嗡滑出半寸。来电显示：玛丽卡（工作）。</div><div class="block block-note">⚡ 互动反应提示：Bianca / 比安卡（Issy） （冷若冰霜，抢在科西莫扑过来之前利落抓起手机） — “坐回去，科西莫。别再往前挪半步。玛丽卡是谁？为什么周五晚上十点二十给你打电话？”</div><div class="block block-cue">📢 接词 Cue — Bianca / 比安卡（Issy） （冷若冰霜，抢在科西莫扑过来之前利落抓起手机）：&quot;Sit back down, Cosimo. Don’t move another inch. Who is Marika? And why is she calling you at ten-twenty on a Friday night?&quot;（坐回去，科西莫。别再往前挪半步。玛丽卡是谁？为什么周五晚上十点二十给你打电话？）</div>
+<div class="cosimo-card" id="line-22" data-line="22">
+  <div class="cosimo-meta">
+    <div class="cosimo-badges">
+      <span class="badge badge-idx">#22 · S06 第 2 句</span>
+      <span class="badge badge-stage">（猛地跳起，椅子咣当一声倒在身后，彻底慌了）</span>
+    </div>
+    <div class="cosimo-badges">
+      <span class="badge badge-tech">fearful | 1.08x | 15.0s</span>
+    </div>
+  </div>
+  <div class="cosimo-en" title="点击可单独显示/隐藏该句英文" onclick="toggleSingleMask(this)">Bianca, please, put that down! Don’t ruin our night over nothing! I told you earlier in the living room—she’s just an anxious intern from the coworking space! She’s probably panicking about Monday’s AI pitch deck for the venture fund!</div>
+  <div class="cosimo-zh">↳ 比安卡求你了，放下手机！别为这点屁事毁了咱们俩的夜晚！我在客厅就跟你说过——她就是联合办公区一个容易焦虑的实习生！八成是为了周一给风投看的 AI 融资 PPT 急糊涂了！</div>
+  <div class="cosimo-controls">
+    <audio controls preload="none" src="audio/22_S06_L02_Bianca_please_put_that.mp3"></audio>
+    <button type="button" class="ctrl-btn loop-btn" onclick="toggleLoop(this)">单句循环：关</button>
+  </div>
+</div><div class="block block-followup">👀 下句衔接：Bianca / 比安卡（Issy） 接话 → 「太好了。那你肯定不介意让你太太——还有戴着你送的金圆耳环的那位好闺蜜——一起听听你的融资项目。（拇指利落按下免...」</div><div class="block block-note">⚡ 互动反应提示：Marika / 玛丽卡（Yellow） （免提传出两秒急促的喘息和哭腔，见通话接通却没人说话，以为科西莫在躲着听） — “科西莫？科西莫，你在听吗？求你别挂——我从七点就一直给你发消息！我知道你在吃晚饭，可我正坐在卫生间地板上，手抖得停不下来……我按你说的去药店买了验孕棒。我测了两根，科西莫。全是阳性。两条清清楚楚的红杠。你上周二答应过我你会处理好一切的——求你了，告诉我咱们现在怎么办！”</div><div class="block block-note">⚡ 镜头/走位提示：令人窒息的死寂。比安卡没有尖叫，只是慢慢挂断电话，把手机工整放到走廊边柜上。她深吸一口气，镇定走回科西莫面前，冰冷的目光缓缓扫过脸色灰白的科西莫，又停在低下头的伊娃脸上，随即抬手干脆利落地甩了科西莫一记响彻全屋的耳光。</div><div class="block block-cue">📢 接词 Cue — 【现场动作/提示】令人窒息的死寂。比安卡没有尖叫，只是慢慢挂断电话，把手机工整放到走廊边柜上。她深吸一口气，镇定走回科西莫面前，冰冷的目光缓缓扫过脸色灰白的科西莫，又停在低下头的伊娃脸上，随即抬手干脆利落地甩了科西莫一记响彻全屋的耳光。</div>
+<div class="cosimo-card" id="line-23" data-line="23">
+  <div class="cosimo-meta">
+    <div class="cosimo-badges">
+      <span class="badge badge-idx">#23 · S06 第 3 句</span>
+      <span class="badge badge-stage">（捂着瞬间通红的脸颊，语无伦次地伸手想拉她）</span>
+    </div>
+    <div class="cosimo-badges">
+      <span class="badge badge-tech">fearful | 1.12x | 5.3s</span>
+    </div>
+  </div>
+  <div class="cosimo-en" title="点击可单独显示/隐藏该句英文" onclick="toggleSingleMask(this)">Bianca—wait, listen to me, I can explain, it was a mistake, it meant nothing—</div>
+  <div class="cosimo-zh">↳ 比安卡——等等，听我解释，那是一时糊涂，根本不作数——</div>
+  <div class="cosimo-controls">
+    <audio controls preload="none" src="audio/23_S06_L03_Biancawait_listen_to_me.mp3"></audio>
+    <button type="button" class="ctrl-btn loop-btn" onclick="toggleLoop(this)">单句循环：关</button>
+  </div>
+</div><div class="block block-followup">👀 下句衔接：Bianca / 比安卡（Issy） 接话 → 「别碰我！九十天，科西莫——咱俩结婚才九十天！你当着我的面给我兜售童话，转头背着我把一个吓坏了的女孩搞怀孕，还给...」</div>
+</section>
+<section class="scene" id="S07">
+  <div class="scene-header">
+    <h2>第七场 — 坦白时刻：AI 虚拟女友与真实共情（约4.5–5.5分钟）</h2>
+    <div class="scene-loc">场景地点：〔内〕民宿餐厅（暗红月食微光）</div>
+  </div>
+  <div class="block block-cue">📢 接词 Cue — Carlotta / 卡洛塔（Dwhite） （噙着泪眨眼，突然把所有碎片拼到了一起，不可置信地看向佩佩）：&quot;Wait a second... you two swapped phones in the kitchen. So that ten p.m. voice memo—&#x27;take a slow breath for me, handsome, miss your voice already&#x27;—that wasn’t Leo’s phone. That was Peppe’s phone all along?&quot;（等一下……你们俩在厨房偷换了手机。所以晚上十点那条语音——“替我深呼吸一口，帅哥，已经开始想听你声音了”——根本不是里奥的手机。从头到尾都是佩佩的手机？）</div>
+<div class="cosimo-card" id="line-24" data-line="24">
+  <div class="cosimo-meta">
+    <div class="cosimo-badges">
+      <span class="badge badge-idx">#24 · S07 第 1 句</span>
+      <span class="badge badge-stage">（捂着红肿的脸颊，像溺水的人拼命抓一根稻草转移焦点，挤出难看的笑）</span>
+    </div>
+    <div class="cosimo-badges">
+      <span class="badge badge-tech">happy | 1.05x | 19.2s</span>
+    </div>
+  </div>
+  <div class="cosimo-en" title="点击可单独显示/隐藏该句英文" onclick="toggleSingleMask(this)">Well, well, well! Look at quiet, harmless little Peppe! Turns out the shy gym teacher was hiding the biggest romance of all! Come on, man—who is this mysterious &#x27;Lucilla&#x27; sending you silky bedtime love notes every night? Why didn’t you bring her tonight—too shy, or is she married?</div>
+  <div class="cosimo-zh">↳ 哎哟喂！看看咱们平时最老实无害的小佩佩！合着害羞的体育老师藏着全桌最劲爆的艳遇啊！快说吧兄弟——每天晚上十点准时给你发肉麻晚安情话的神秘“露西拉”到底是哪路神仙？今晚干嘛不带她来——太害羞，还是人家有家室啊？</div>
+  <div class="cosimo-controls">
+    <audio controls preload="none" src="audio/24_S07_L01_Well_well_well_Look.mp3"></audio>
+    <button type="button" class="ctrl-btn loop-btn" onclick="toggleLoop(this)">单句循环：关</button>
+  </div>
+</div><div class="block block-followup">👀 下句衔接：Peppe / 佩佩（Barry） 接话 → 「闭嘴吧科西莫。坐下，今晚别想拿我当笑料替你挡枪。（长停顿；他拿起手机，平静地解锁屏幕，调亮亮度，缓缓转过来面向...」</div><div class="block block-note">⚡ 互动反应提示：Peppe / 佩佩（Barry） （缓缓起身，椅子没有发出一点声响，他沉静的尊严瞬间冻住了科西莫的讥笑） — “闭嘴吧科西莫。坐下，今晚别想拿我当笑料替你挡枪。（长停顿；他拿起手机，平静地解锁屏幕，调亮亮度，缓缓转过来面向全桌）大家看清楚吧。露西拉根本没烧到三十九度，也没为今晚挑什么丝巾。她来不了是因为……她不是真人。她是个 AI 伴侣软件，我的虚拟女友。”</div><div class="block block-note">⚡ 互动反应提示：Bianca / 比安卡（Issy） （倚在门口轻声开口，眼眶发红，目光越过低头的科西莫直视伊娃） — “至少佩佩那个假人，从没直视着我的眼睛假装自己是真心的。”</div><div class="block block-note">⚡ 镜头/走位提示：昏暗的餐厅重归沉寂。里奥伸手越过桌面轻触卡洛塔的手背，她犹豫两秒，眼泪滑落，指尖轻轻停在他手旁。对面，伊娃独自坐在翻扣的桌卡旁；罗科静静望向暗处；科西莫低头掩面；比安卡无声转回走廊。</div>
+</section>
+<section class="scene" id="S08">
+  <div class="scene-header">
+    <h2>第八场 — 平行时空：脆弱的陌生人（约1.5–2.5分钟）</h2>
+    <div class="scene-loc">场景地点：〔内〕民宿前厅玄关 → 〔外〕民宿庭院</div>
+  </div>
+  <div class="block block-cue">📢 接词 Cue — 【现场动作/提示】【平行时空回拨转场】清脆钟声响起，窗外月食圆盘迅速复明，暗红微光平滑恢复成温暖明亮的晚宴灯光。画面切回前厅玄关：七个人正笑着穿外套、互相拥抱告别，仿佛今晚那个手机黑匣子游戏从未发生过。</div>
+<div class="cosimo-card" id="line-25" data-line="25">
+  <div class="cosimo-meta">
+    <div class="cosimo-badges">
+      <span class="badge badge-idx">#25 · S08 第 1 句</span>
+      <span class="badge badge-stage">（喜笑颜开，亲密地搂住比安卡的肩膀）</span>
+    </div>
+    <div class="cosimo-badges">
+      <span class="badge badge-tech">happy | 1.02x | 15.0s</span>
+    </div>
+  </div>
+  <div class="cosimo-en" title="点击可单独显示/隐藏该句英文" onclick="toggleSingleMask(this)">Best pasta and eggplant patties in town, Rocco—seriously, quit surgery and open a bistro! Next month, dinner’s at our place, and I swear on my life: zero AI talk, zero pitch decks, and zero tech debates!</div>
+  <div class="cosimo-zh">↳ 全城最好吃的意面和煎茄饼，罗科——说真的，别做手术了开家小酒馆吧！下个月晚宴来我家，我拿性命发誓：零 AI 话题、零融资 PPT、零科技辩论！</div>
+  <div class="cosimo-controls">
+    <audio controls preload="none" src="audio/25_S08_L01_Best_pasta_and_eggplant.mp3"></audio>
+    <button type="button" class="ctrl-btn loop-btn" onclick="toggleLoop(this)">单句循环：关</button>
+  </div>
+</div><div class="block block-followup">👀 下句衔接：Bianca / 比安卡（Issy） 接话 → 「太谢谢你们俩今晚的盛情款待了！伊娃，那张“追寻品味”的小桌卡太可爱啦——我要留着当书签！还有罗科，记得替我向索...」</div><div class="block block-note">⚡ 互动反应提示：Bianca / 比安卡（Issy） （灿烂微笑，挽着科西莫的手臂，浑然不知一切） — “太谢谢你们俩今晚的盛情款待了！伊娃，那张“追寻品味”的小桌卡太可爱啦——我要留着当书签！还有罗科，记得替我向索菲亚问好！”</div><div class="block block-note">⚡ 镜头/走位提示：【外 · 民宿夜色庭院】镜头从背后缓缓跟拍众人在清冷满月下走向各自的车旁：科西莫左手牵着比安卡，右手偷偷低头滑开玛丽卡发来的短信，脸色瞬间煞白，吓得赶紧按灭屏幕塞回兜里；里奥脸上的从容笑容在拉开车门前半秒骤然隐去，默默划掉屏幕上 HR 发来的裁员提醒邮件；佩佩独自在院门口停下脚步，点亮手机里发光的 AI 虚拟女友对话界面，轻轻叹了一口气，转身步入夜色。</div>
+</section>
+</main>
+
+<script>
+  let currentRate = 1.0;
+
+  function pauseAllExcept(activeAudio) {
+    document.querySelectorAll('audio').forEach((el) => {
+      if (el !== activeAudio && !el.paused) {
+        el.pause();
+      }
+    });
+  }
+
+  document.querySelectorAll('audio').forEach((el) => {
+    el.addEventListener('play', () => {
+      el.playbackRate = currentRate;
+      pauseAllExcept(el);
+    });
+  });
+
+  function setGlobalRate(rate, btn) {
+    currentRate = rate;
+    document.querySelectorAll('.rate-btn').forEach((b) => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('audio').forEach((el) => {
+      el.playbackRate = rate;
+    });
+  }
+
+  function toggleGlobalMask(btn) {
+    const masked = document.body.classList.toggle('masked');
+    document.querySelectorAll('.cosimo-en').forEach((el) => el.classList.remove('unmasked'));
+    btn.textContent = masked ? '背词遮罩：开（点英文偷看）' : '背词遮罩：关';
+    btn.classList.toggle('warn-active', masked);
+  }
+
+  function toggleSingleMask(el) {
+    if (!document.body.classList.contains('masked')) return;
+    el.classList.toggle('unmasked');
+  }
+
+  function toggleLoop(btn) {
+    const card = btn.closest('.cosimo-card');
+    const audioEl = card.querySelector('audio');
+    audioEl.loop = !audioEl.loop;
+    btn.classList.toggle('active', audioEl.loop);
+    btn.textContent = audioEl.loop ? '单句循环：开' : '单句循环：关';
+  }
+</script>
+</body>
+</html>

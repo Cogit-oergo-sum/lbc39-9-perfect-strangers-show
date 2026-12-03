@@ -1,0 +1,76 @@
+[
+  {
+    "id": "cosimo",
+    "character": "COSIMO / 科西莫",
+    "actor": "Rhett",
+    "tier": "线下 · 中级档 #3",
+    "status": "ready",
+    "path": "roles/cosimo/",
+    "lines": 25,
+    "engine": "MiniMax speech-2.8-hd (English_Explanatory_Man)",
+    "duration_sec": 409.79
+  },
+  {
+    "id": "rocco",
+    "character": "ROCCO / 罗科",
+    "actor": "Vapor",
+    "tier": "线下 · 流利档 #1",
+    "status": "pending",
+    "path": null,
+    "lines": null
+  },
+  {
+    "id": "eva",
+    "character": "EVA / 伊娃",
+    "actor": "Caroline",
+    "tier": "线下 · 流利档 #2",
+    "status": "pending",
+    "path": null,
+    "lines": null
+  },
+  {
+    "id": "leo",
+    "character": "LEO / 里奥",
+    "actor": "Mark",
+    "tier": "线下 · 流利档 #3",
+    "status": "pending",
+    "path": null,
+    "lines": null
+  },
+  {
+    "id": "peppe",
+    "character": "PEPPE / 佩佩",
+    "actor": "Barry",
+    "tier": "线下 · 中级档 #1",
+    "status": "pending",
+    "path": null,
+    "lines": null
+  },
+  {
+    "id": "bianca",
+    "character": "BIANCA / 比安卡",
+    "actor": "Issy",
+    "tier": "线下 · 中级档 #2",
+    "status": "pending",
+    "path": null,
+    "lines": null
+  },
+  {
+    "id": "carlotta",
+    "character": "CARLOTTA / 卡洛塔",
+    "actor": "Dwhite",
+    "tier": "线下 · 中级档 #4",
+    "status": "pending",
+    "path": null,
+    "lines": null
+  },
+  {
+    "id": "sofia-marika",
+    "character": "SOFIA & MARIKA / 索菲亚与玛丽卡",
+    "actor": "Yellow",
+    "tier": "线下",
+    "status": "pending",
+    "path": null,
+    "lines": null
+  }
+]
