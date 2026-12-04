@@ -356,8 +356,9 @@
         <thead>
           <tr>
             <th style="width:48px;">完成</th>
-            <th style="width:128px;">拍次 / Beat</th>
-            <th style="width:165px;">排期时段 &amp; 句数</th>
+            <th style="width:118px;">拍次 / Beat</th>
+            <th style="width:155px;">排期时段 &amp; 句数</th>
+            <th style="width:190px;">参与演员（叫人清单）</th>
             <th>核心场景、道具与 4 机位拍摄细节</th>
             <th style="width:94px;">台词跳转</th>
           </tr>
@@ -416,6 +417,25 @@ function render() {
     const cnt = b.end - b.start + 1;
     tdSlot.innerHTML = '<div>' + b.schedule_slot + '</div><code>L' + pad3(b.start) + '–L' + pad3(b.end) + '</code> (' + cnt + '句)';
 
+    const tdCast = document.createElement("td");
+    const castBadges = document.createElement("div");
+    castBadges.style.display = "flex";
+    castBadges.style.flexWrap = "wrap";
+    castBadges.style.gap = "4px";
+    (b.cast || []).forEach((c) => {
+      const sp = document.createElement("span");
+      sp.className = c.indexOf("全员") >= 0 ? "tag" : "tag tag-warn";
+      sp.textContent = c;
+      castBadges.appendChild(sp);
+    });
+    const castNote = document.createElement("div");
+    castNote.style.fontSize = "11px";
+    castNote.style.color = "#4b5563";
+    castNote.style.marginTop = "4px";
+    castNote.textContent = b.cast_note || "";
+    tdCast.appendChild(castBadges);
+    tdCast.appendChild(castNote);
+
     const tdDesc = document.createElement("td");
     const titleEl = document.createElement("div");
     titleEl.innerHTML = "<strong>" + b.title + "</strong> — " + b.location_action;
@@ -452,6 +472,7 @@ function render() {
     tr.appendChild(tdChk);
     tr.appendChild(tdId);
     tr.appendChild(tdSlot);
+    tr.appendChild(tdCast);
     tr.appendChild(tdDesc);
     tr.appendChild(tdJump);
     body.appendChild(tr);

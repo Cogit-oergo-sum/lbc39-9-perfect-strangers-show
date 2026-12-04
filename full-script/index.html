@@ -3211,6 +3211,12 @@
     modalTitle.textContent = b.title;
     modalBody.innerHTML = "";
 
+    const t0 = document.createElement("div");
+    t0.className = "beat-sec-title";
+    t0.textContent = "零、本段参与演员（现场叫人）";
+    const d0 = document.createElement("div");
+    d0.innerHTML = "<strong>" + (b.cast || []).join("、") + "</strong>" + (b.cast_note ? "<div style='color:#4b5563;font-size:12px;margin-top:2px;'>" + b.cast_note + "</div>" : "");
+
     const t1 = document.createElement("div");
     t1.className = "beat-sec-title";
     t1.textContent = "一、核心场景与核心动作";
@@ -3248,6 +3254,8 @@
     foot.appendChild(jump);
     foot.appendChild(c2);
 
+    modalBody.appendChild(t0);
+    modalBody.appendChild(d0);
     modalBody.appendChild(t1);
     modalBody.appendChild(d1);
     modalBody.appendChild(t2);
@@ -3286,9 +3294,16 @@
         slot.className = "beat-slot";
         slot.textContent = "🕒 " + b.schedule_slot;
 
+        const castEl = document.createElement("span");
+        castEl.className = "beat-slot";
+        castEl.style.background = "#fef3c7";
+        castEl.style.color = "#92400e";
+        castEl.textContent = "👥 " + (b.cast || []).join(" · ");
+
         main.appendChild(pill);
         main.appendChild(title);
         main.appendChild(slot);
+        main.appendChild(castEl);
 
         const actions = document.createElement("div");
         actions.className = "beat-actions";

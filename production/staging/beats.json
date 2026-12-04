@@ -18,7 +18,12 @@
         "Cam4 (Action 4)：厨房门框高位全景安全机位",
         "Audio-Master：藏于厨房灶台/吧台阴影处 0.5m，垫折叠软布"
       ],
-      "props_audio_ui": "道具：木勺、意面酱锅、避孕套小袋（L016 塞回围裙兜）。连戏铁律：伊娃从本场起全程不戴任何耳环。拍完本 Beat 立即拷盘到现场 Mac 跑 batch_rough_cut.py 验片。"
+      "props_audio_ui": "道具：木勺、意面酱锅、避孕套小袋（L016 塞回围裙兜）。连戏铁律：伊娃从本场起全程不戴任何耳环。拍完本 Beat 立即拷盘到现场 Mac 跑 batch_rough_cut.py 验片。",
+      "cast": [
+        "Caroline(EVA)",
+        "Vapor(ROCCO)"
+      ],
+      "cast_note": "主讲：Caroline、Vapor"
     },
     {
       "beat": "S01_B03",
@@ -36,7 +41,12 @@
         "Cam4 (Action 4)：厨房与吧台通道全景",
         "Audio-Master：吧台 0.5m 垫软布"
       ],
-      "props_audio_ui": "UI#1 索菲亚语音留言（L024，现场留出气口，后期贴入干声＋弹窗）；门铃声后期贴入，由 Leon 现场口播提示位置，两人顺势转向玄关。"
+      "props_audio_ui": "UI#1 索菲亚语音留言（L024，现场留出气口，后期贴入干声＋弹窗）；门铃声后期贴入，由 Leon 现场口播提示位置，两人顺势转向玄关。",
+      "cast": [
+        "Caroline(EVA)",
+        "Vapor(ROCCO)"
+      ],
+      "cast_note": "主讲：Caroline、Vapor｜场外对词：Sofia 语音（Leon 提示）"
     },
     {
       "beat": "S01_B01",
@@ -53,7 +63,12 @@
         "Cam3 (副手机)：特写科西莫撕 €15 酒标粘瓶塞底（L008）＋ 口袋手机震动按灭（L009–L010）",
         "Audio-Master：藏于沙发边几垫软布"
       ],
-      "props_audio_ui": "空间隔离铁律：画面严禁带入餐厅主桌、吊灯或玄关。道具：带 €15 价签红酒、提拉米苏盒、静音道具手机。L011 挽胳膊带门走出。"
+      "props_audio_ui": "空间隔离铁律：画面严禁带入餐厅主桌、吊灯或玄关。道具：带 €15 价签红酒、提拉米苏盒、静音道具手机。L011 挽胳膊带门走出。",
+      "cast": [
+        "Issy(BIANCA)",
+        "Rhett(COSIMO)"
+      ],
+      "cast_note": "主讲：Issy、Rhett（独立空间，勿喊其他人）"
     },
     {
       "beat": "S03_B04",
@@ -70,7 +85,12 @@
         "Cam3 (副手机)：两部同款磨砂黑壳手机并排特写（展示角落同划痕）＋ 塞兜动作",
         "Audio-Master：必须放在厨房台面距两人 0.5m 内收低声急语（本场停用 Cam4 全景）"
       ],
-      "props_audio_ui": "硬道具：两部同款磨砂黑壳且带同位置划痕的手机。L091 伊娃需在门外真声喊入，衔接 L092 里奥外放爽朗应答再压低语。"
+      "props_audio_ui": "硬道具：两部同款磨砂黑壳且带同位置划痕的手机。L091 伊娃需在门外真声喊入，衔接 L092 里奥外放爽朗应答再压低语。",
+      "cast": [
+        "Mark(LEO)",
+        "Barry(PEPPE)"
+      ],
+      "cast_note": "主讲：Mark、Barry｜门外喊一声 L091：Caroline(EVA)"
     },
     {
       "beat": "S01_B04",
@@ -87,7 +107,13 @@
         "Cam4 (Action 4)：院门外大远景跟拍三人走来 ＋ 大门打开全员拥抱汇合（留 5 秒无对白）",
         "Audio-Master：由 Leon 隐蔽持机随行近距收音"
       ],
-      "props_audio_ui": "道具：杂货袋/冰淇淋袋、里奥手机。16:45 准时开拍防天黑过快。"
+      "props_audio_ui": "道具：杂货袋/冰淇淋袋、里奥手机。16:45 准时开拍防天黑过快。",
+      "cast": [
+        "Dwhite(CARLOTTA)",
+        "Mark(LEO)",
+        "Barry(PEPPE)"
+      ],
+      "cast_note": "前半段：Dwhite、Mark、Barry｜结尾开门拥抱需全员 7 人到齐"
     },
     {
       "beat": "S08_B02",
@@ -104,7 +130,11 @@
         "Cam3 (副手机)：依次抢拍科西莫、里奥、佩佩三人夜色中手机屏亮与变脸微动作特写",
         "Audio-Master：门廊台阶侧 0.6m 垫软布收 L192–L193"
       ],
-      "props_audio_ui": "UI#8b 庭院三屏暗涌（现场可用真机亮屏或后期贴屏）。L193 结束后两人进屋，门廊空镜保持 4 秒淡出黑屏。"
+      "props_audio_ui": "UI#8b 庭院三屏暗涌（现场可用真机亮屏或后期贴屏）。L193 结束后两人进屋，门廊空镜保持 4 秒淡出黑屏。",
+      "cast": [
+        "全员 7 人"
+      ],
+      "cast_note": "前 25s 庭院无词（Mark/Dwhite/Rhett/Issy/Barry）｜门廊对话：Caroline、Vapor"
     },
     {
       "beat": "S08_B01",
@@ -120,7 +150,11 @@
         "Cam2 (S23 Ultra)：卡洛塔挽里奥、里奥轻拍西装兜、佩佩挥手近景（L189–L191）",
         "Cam4 (Action 4)：玄关穿外套拥抱全景"
       ],
-      "props_audio_ui": "连戏关键：比安卡手里拿回“追寻品味”桌卡当书签（L188）。后期接平行时空倒带转场进入本段。"
+      "props_audio_ui": "连戏关键：比安卡手里拿回“追寻品味”桌卡当书签（L188）。后期接平行时空倒带转场进入本段。",
+      "cast": [
+        "全员 7 人"
+      ],
+      "cast_note": "主讲：Rhett、Issy、Dwhite、Mark、Barry｜Caroline、Vapor 玄关送别"
     },
     {
       "beat": "S02_B01",
@@ -137,7 +171,11 @@
         "Cam3 (副手机)：比安卡桌下碰科西莫膝盖（L038）＋ 科西莫拿桌卡（L039）＋ 桌卡特写",
         "Cam4 (Action 4)：7 人圆桌大全景（全程常开）"
       ],
-      "props_audio_ui": "进主桌后 Owen 必须先开齐灯录 10 秒复测频闪，并核对三机同 K 值（~3800K）；窗帘全程拉严。"
+      "props_audio_ui": "进主桌后 Owen 必须先开齐灯录 10 秒复测频闪，并核对三机同 K 值（~3800K）；窗帘全程拉严。",
+      "cast": [
+        "全员 7 人"
+      ],
+      "cast_note": "主讲：Caroline、Issy、Rhett、Barry、Mark（全桌同框）"
     },
     {
       "beat": "S02_B02",
@@ -153,7 +191,11 @@
         "Cam2 (S23 Ultra)：佩佩谈 Range（L046）、里奥驳回（L047）、卡洛塔谈手工设计及转场（L048/L051）",
         "Cam3 (副手机)：桌面特写——粘着 €15 价签的软木塞被推到科西莫面前（L050）＋ 比安卡微笑倒水（L045）"
       ],
-      "props_audio_ui": "全剧最长纯文戏辩论之一，演员保持紧凑语速勿拖顿；L050 软木塞价签必拍清晰特写。"
+      "props_audio_ui": "全剧最长纯文戏辩论之一，演员保持紧凑语速勿拖顿；L050 软木塞价签必拍清晰特写。",
+      "cast": [
+        "全员 7 人"
+      ],
+      "cast_note": "主讲：Vapor、Issy、Barry、Mark、Dwhite、Rhett（全桌同框）"
     },
     {
       "beat": "S02_B03",
@@ -169,7 +211,11 @@
         "Cam2 (S23 Ultra)：卡洛塔笑着试探里奥（L059）＋ 里奥身子一僵干笑推手机（L060）",
         "Cam3 (副手机)：比安卡放叉追问（L052/L056）＋ 科西莫冒汗下意识摸西装口袋手机（L057）"
       ],
-      "props_audio_ui": "关键动作：L058 伊娃手机立放桌面；L060 里奥将黑手机往前一推做伏笔。"
+      "props_audio_ui": "关键动作：L058 伊娃手机立放桌面；L060 里奥将黑手机往前一推做伏笔。",
+      "cast": [
+        "全员 7 人"
+      ],
+      "cast_note": "主讲：Issy、Vapor、Dwhite、Rhett、Caroline、Mark（全桌同框）"
     },
     {
       "beat": "S02_B04",
@@ -185,7 +231,11 @@
         "Cam2 (S23 Ultra)：里奥硬撑答应（L066）、佩佩搓手（L067）及两人惊慌对视动作",
         "Cam3 (副手机)：科西莫摆手拒绝与比安卡起疑（L062–L064）＋ 7 台手机依次放桌心特写"
       ],
-      "props_audio_ui": "核心连戏：必须拍清两部外观一致的黑色手机各自摆在靠近里奥和佩佩的哪一侧，铺垫第 3 场偷换。"
+      "props_audio_ui": "核心连戏：必须拍清两部外观一致的黑色手机各自摆在靠近里奥和佩佩的哪一侧，铺垫第 3 场偷换。",
+      "cast": [
+        "全员 7 人"
+      ],
+      "cast_note": "全员 7 人均开口并放手机入桌心"
     },
     {
       "beat": "S03_B01",
@@ -202,7 +252,11 @@
         "Cam3 (副手机)：科西莫讨价还价与比安卡回怼（L073–L074）",
         "Cam4 (Action 4)：7 台手机压桌心全景"
       ],
-      "props_audio_ui": "确认桌心 7 台手机均处于勿扰静音状态。"
+      "props_audio_ui": "确认桌心 7 台手机均处于勿扰静音状态。",
+      "cast": [
+        "全员 7 人"
+      ],
+      "cast_note": "主讲：Dwhite、Caroline、Rhett、Issy（全桌同框）"
     },
     {
       "beat": "S03_B02",
@@ -218,7 +272,11 @@
         "Cam2 (S23 Ultra)：佩佩兴奋点屏（L075）＋ 里奥冷笑瞥科西莫（L081）",
         "Cam3 (副手机)：桌面发光手机特写（L077/L080 期间）＋ 比安卡抱臂微表情（L078）"
       ],
-      "props_audio_ui": "♪ 音乐骤停 ①（L076 末按下麦克风配乐归零，L078 后恢复）；UI#2 语音助手声波弹窗；后期替换为 Demi 合成干声。"
+      "props_audio_ui": "♪ 音乐骤停 ①（L076 末按下麦克风配乐归零，L078 后恢复）；UI#2 语音助手声波弹窗；后期替换为 Demi 合成干声。",
+      "cast": [
+        "全员 7 人"
+      ],
+      "cast_note": "全员 7 人开口反应｜场外对词：AI 助手（Leon 提示）"
     },
     {
       "beat": "S03_B03",
@@ -234,7 +292,11 @@
         "Cam4 (Action 4)：全桌惊吓前倾群像 ＋ 里奥起身收拾盘子顺手同时抄走两部黑手机",
         "Cam3 (副手机)：拍完 Beat 后单独补拍 1 条“手摸走桌心两部同款黑手机”3 秒插镜特写"
       ],
-      "props_audio_ui": "UI#3 健身房限时特惠弹窗。核心连戏：里奥必须明确把两部黑手机一并带离主桌（随后接已提前拍好的 Beat #4 S03_B04）。"
+      "props_audio_ui": "UI#3 健身房限时特惠弹窗。核心连戏：里奥必须明确把两部黑手机一并带离主桌（随后接已提前拍好的 Beat #4 S03_B04）。",
+      "cast": [
+        "全员 7 人"
+      ],
+      "cast_note": "主讲：Barry、Dwhite、Mark（全桌惊吓反应；Mark 起身抄走两部黑手机）"
     },
     {
       "beat": "S03_B05",
@@ -250,7 +312,11 @@
         "Cam2 (S23 Ultra)：伊娃僵住捂嘴流泪（L097–L101 重点抓拍 3–4 段反应）及愧疚低语（L104）",
         "Cam3 (副手机)：比安卡与卡洛塔抹眼角反打（L102–L103）＋ 桌面来电特写"
       ],
-      "props_audio_ui": "UI#4 索菲亚来电弹窗（L095–L101）。现场用助理对词或蓝牙音箱播参考干声供接戏，后期替换为纯净干声＋电话滤波。"
+      "props_audio_ui": "UI#4 索菲亚来电弹窗（L095–L101）。现场用助理对词或蓝牙音箱播参考干声供接戏，后期替换为纯净干声＋电话滤波。",
+      "cast": [
+        "全员 7 人"
+      ],
+      "cast_note": "主讲：Vapor、Caroline、Issy、Dwhite｜场外对词：Sofia 电话（参考音/Leon）"
     },
     {
       "beat": "S04_B01",
@@ -266,7 +332,11 @@
         "Cam2 (S23 Ultra)：里奥低头看空屏强装镇定（L108）＋ 佩佩盯着亮屏笑容僵住隐忍（L109/L111/L114）",
         "Cam3 (副手机)：桌面特写（罗科、科西莫与佩佩面前黑手机同亮）＋ 科西莫敬酒圆场与比安卡拍手背（L116–L117）"
       ],
-      "props_audio_ui": "UI#5a 锁屏预览 Giulio: Leo, bring spare bibs! 必须叠在佩佩面前手机一侧。"
+      "props_audio_ui": "UI#5a 锁屏预览 Giulio: Leo, bring spare bibs! 必须叠在佩佩面前手机一侧。",
+      "cast": [
+        "全员 7 人"
+      ],
+      "cast_note": "主讲：Rhett、Vapor、Mark、Barry、Caroline、Issy（全桌同框）"
     },
     {
       "beat": "S04_B02",
@@ -281,7 +351,11 @@
         "Cam2 (S23 Ultra)：里奥拍手松气捧杀“透明 effortless”（L124）",
         "Cam3 (副手机)：科西莫瞬间坐直捏紧餐巾（L119）与陪笑道歉（L123）＋ 比安卡淡定开免提微笑（L120/L122）"
       ],
-      "props_audio_ui": "UI#5b 伊万诺来电界面（L121），后期替换纯净干声＋电话滤波。"
+      "props_audio_ui": "UI#5b 伊万诺来电界面（L121），后期替换纯净干声＋电话滤波。",
+      "cast": [
+        "全员 7 人"
+      ],
+      "cast_note": "主讲：Rhett、Issy、Mark｜场外对词：Ivano 电话（参考音/Leon）"
     },
     {
       "beat": "S04_B03",
@@ -296,7 +370,11 @@
         "Cam1 (Z5 II)：罗科体谅解围“没人能拿金牌”（L130）",
         "Cam2 (S23 Ultra)：里奥卡洛塔双人爆发对峙（L125–L128）＋ L129 闻言瞬间泄气低头愧疚特写"
       ],
-      "props_audio_ui": "UI#5c 邮件 Greenwood Senior Residence — Private room price and admission forms. ＋ UI#5d Mom 语音条（L129）。"
+      "props_audio_ui": "UI#5c 邮件 Greenwood Senior Residence — Private room price and admission forms. ＋ UI#5d Mom 语音条（L129）。",
+      "cast": [
+        "全员 7 人"
+      ],
+      "cast_note": "主讲：Mark、Dwhite、Vapor｜场外对词：Mom 语音（参考音/Leon）"
     },
     {
       "beat": "S04_B04",
@@ -312,7 +390,11 @@
         "Cam2 (S23 Ultra)：里奥讽刺（L132）＋ 卡洛塔锋利追问珍珠耳环（L133）",
         "Cam3 (副手机)：比安卡转头起疑盯科西莫（L135）＋ 科西莫冒汗呛酒喊传提拉米苏（L136）"
       ],
-      "props_audio_ui": "关键反应串切（L133 后必保）：伊娃摸空耳垂 → 科西莫呛酒 → 罗科冷眼扫视。"
+      "props_audio_ui": "关键反应串切（L133 后必保）：伊娃摸空耳垂 → 科西莫呛酒 → 罗科冷眼扫视。",
+      "cast": [
+        "全员 7 人"
+      ],
+      "cast_note": "主讲：Caroline、Mark、Dwhite、Issy、Rhett｜Vapor 无词但需切冷眼反应"
     },
     {
       "beat": "S05_B01",
@@ -329,7 +411,11 @@
         "Cam3 (副手机)：科西莫暗喜起哄（L140）",
         "Cam4 (Action 4)：L137 后全桌冻结 3 秒镜头（六双眼睛钉死里奥，佩佩攥桌布）"
       ],
-      "props_audio_ui": "♪ 音乐骤停 ②（L137 露西拉起时硬切，卡洛塔 L138 前留死寂三拍）；UI#6a 粉色爱心 Lucilla 10:00 PM；开头切墙钟 10:00 B-Roll。"
+      "props_audio_ui": "♪ 音乐骤停 ②（L137 露西拉起时硬切，卡洛塔 L138 前留死寂三拍）；UI#6a 粉色爱心 Lucilla 10:00 PM；开头切墙钟 10:00 B-Roll。",
+      "cast": [
+        "全员 7 人"
+      ],
+      "cast_note": "主讲：Dwhite、Mark、Rhett、Barry、Vapor｜场外对词：Lucilla AI 语音（Leon 提示）"
     },
     {
       "beat": "S05_B02",
@@ -345,7 +431,11 @@
         "Cam2 (S23 Ultra)：卡洛塔难以置信摇头（L147）",
         "Cam3 (副手机)：比安卡快速探身抓屏连读两条通知（L145/L148）＋ 科西莫瞬间血色褪尽反应"
       ],
-      "props_audio_ui": "UI#6b EmpathyFlow AI 邮件回执 ＋ UI#6c 科西莫“Don't wear the gold hoops tonight...”短信。"
+      "props_audio_ui": "UI#6b EmpathyFlow AI 邮件回执 ＋ UI#6c 科西莫“Don't wear the gold hoops tonight...”短信。",
+      "cast": [
+        "全员 7 人"
+      ],
+      "cast_note": "主讲：Issy、Caroline、Dwhite｜Rhett/Vapor 无词但需切反应与叠餐巾"
     },
     {
       "beat": "S05_B03",
@@ -361,7 +451,11 @@
         "Cam2 (S23 Ultra)：伊娃泪水决堤崩溃反击（L150/L152/L154）",
         "Cam3 (副手机)：卡洛塔倒吸凉气侧拍反应（L151）"
       ],
-      "props_audio_ui": "全剧核心情绪戏之一，Cam1 与 Cam2 尽量一条连贯拍完保泪水连戏。"
+      "props_audio_ui": "全剧核心情绪戏之一，Cam1 与 Cam2 尽量一条连贯拍完保泪水连戏。",
+      "cast": [
+        "全员 7 人"
+      ],
+      "cast_note": "主讲：Vapor、Caroline、Dwhite（全桌旁听反应）"
     },
     {
       "beat": "S06_B01",
@@ -378,7 +472,11 @@
         "Cam3 (副手机)：科西莫收起油滑毛骨悚然（L161）",
         "Cam4 (Action 4)：L159 全场冻结六双眼睛齐盯里奥全景"
       ],
-      "props_audio_ui": "♪ 音乐骤停 ③（L159 大卫喊出 Leo 后主旋律戛然而止）；UI#7a 来电 David (Managing Partner)。"
+      "props_audio_ui": "♪ 音乐骤停 ③（L159 大卫喊出 Leo 后主旋律戛然而止）；UI#7a 来电 David (Managing Partner)。",
+      "cast": [
+        "全员 7 人"
+      ],
+      "cast_note": "主讲：Barry、Dwhite、Mark、Rhett、Vapor｜场外对词：David 电话（参考音/Leon）"
     },
     {
       "beat": "S06_B02",
@@ -394,7 +492,11 @@
         "Cam1 (Z5 II)：科西莫椅子倒地跳起慌乱（L167）＋ 挨耳光瞬间捂脸特写（L170）",
         "Cam4 (Action 4)：走回甩耳光全貌（借位安全角度，先试走 2 次再实拍）"
       ],
-      "props_audio_ui": "UI#7b 来电 Marika (Work)。耳光戏注意演员安全与借位，清脆巴掌声可现场配合击掌或后期拟音。"
+      "props_audio_ui": "UI#7b 来电 Marika (Work)。耳光戏注意演员安全与借位，清脆巴掌声可现场配合击掌或后期拟音。",
+      "cast": [
+        "全员 7 人"
+      ],
+      "cast_note": "主讲：Issy、Rhett（走廊口耳光）｜场外对词：Marika 电话｜余员桌边震惊反应"
     },
     {
       "beat": "S07_B01",
@@ -411,7 +513,11 @@
         "Cam3 (副手机)：科西莫捂肿脸讥笑（L174）＋ 比安卡倚走廊门框旁听 ＋ 手机屏幕特写备切",
         "Cam4 (Action 4)：暗调烛光餐桌全景"
       ],
-      "props_audio_ui": "灯光硬操作：拍完 S06 后一次性关掉餐厅主顶灯（保持各机位原手动白平衡 K 值不变），后期统一拉暗红月食色调；UI#8a Lucilla AI 界面。"
+      "props_audio_ui": "灯光硬操作：拍完 S06 后一次性关掉餐厅主顶灯（保持各机位原手动白平衡 K 值不变），后期统一拉暗红月食色调；UI#8a Lucilla AI 界面。",
+      "cast": [
+        "全员 7 人"
+      ],
+      "cast_note": "主讲：Barry 独白、Mark、Dwhite、Rhett、Caroline｜Issy 倚门框旁听"
     },
     {
       "beat": "S07_B02",
@@ -428,7 +534,11 @@
         "Cam3 (副手机)：比安卡在门口冷声直视伊娃（L184）＋ 伊娃翻扣桌卡桌面特写",
         "Cam4 (Action 4)：L186 尾句后全桌沉默定格空镜 4 秒"
       ],
-      "props_audio_ui": "连戏动作：L185 伊娃翻扣桌卡必须有特写或清晰中景；L186 后留 4 秒静场接后期月食倒带黑屏转场。"
+      "props_audio_ui": "连戏动作：L185 伊娃翻扣桌卡必须有特写或清晰中景；L186 后留 4 秒静场接后期月食倒带黑屏转场。",
+      "cast": [
+        "全员 7 人"
+      ],
+      "cast_note": "主讲：Vapor、Dwhite、Barry、Issy、Mark、Caroline｜Rhett 低头掩面无词在场"
     }
   ]
 }
