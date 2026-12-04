@@ -1,0 +1,4 @@
+{
+  "description": "外部协作模块注册表：另一个 AI 将现场调度/事项进展/剪辑索引页面放入 production/staging/、production/progress/ 或 production/editing/ 后，在 modules 数组追加条目并将 enabled 设为 true，首页会自动读取并展示入口卡片。",
+  "modules": []
+}

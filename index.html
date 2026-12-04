@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<title>LBC39《餐桌上的黑匣子》v3.2 全员台词 TTS 试听站</title>
+<title>LBC39-9《完美陌生人》表演秀｜排练与制片中心</title>
 <style>
   :root {
     --bg: #f6f7f9;
@@ -123,7 +123,7 @@
 <body>
 <header class="hero">
   <div class="hero-inner">
-    <h1>LBC39《餐桌上的黑匣子》v3.2 台词 TTS 试听站</h1>
+    <h1>LBC39-9《完美陌生人》表演秀｜排练与制片中心</h1>
     <p>用于英文台词熟悉、断句核对与跟读背诵（仅作语言与基础节奏参考，不替代舞台真实演绎）。已上线 11 个角色共 160 句语音（总语音约 37 分 14 秒）。</p>
   </div>
 </header>
@@ -136,6 +136,11 @@
     </div>
     <span class="full-cta">进入全剧台词本 →</span>
   </a>
+
+  <section id="productionSection" style="display:none">
+    <div class="sec-title">现场调度、事项进展与剪辑审片</div>
+    <div class="grid" id="productionGrid"></div>
+  </section>
 
   <div class="sec-title">线下主要角色（7 位演员）</div>
   <div class="grid">
@@ -286,5 +291,48 @@
 </a>
   </div>
 </main>
+<script>
+  fetch("modules.json?t=" + Math.floor(Date.now() / 60000))
+    .then((r) => (r.ok ? r.json() : null))
+    .then((data) => {
+      if (!data || !Array.isArray(data.modules)) return;
+      const enabled = data.modules.filter((m) => m && m.enabled === true && m.path);
+      if (!enabled.length) return;
+      const sec = document.getElementById("productionSection");
+      const grid = document.getElementById("productionGrid");
+      enabled.forEach((m) => {
+        const card = document.createElement("a");
+        card.className = "role-card role-ready";
+        card.style.setProperty("--role-color", m.color || "#0f766e");
+        card.href = m.path;
+
+        const top = document.createElement("div");
+        top.className = "role-top";
+        const pill = document.createElement("span");
+        pill.className = "status-pill status-ready";
+        pill.textContent = m.badge || "已更新";
+        top.appendChild(pill);
+
+        const h3 = document.createElement("h3");
+        h3.textContent = m.title || m.id || "扩展模块";
+
+        const meta = document.createElement("div");
+        meta.className = "role-meta";
+        meta.textContent = m.subtitle || "";
+
+        const cta = document.createElement("div");
+        cta.className = "enter-link";
+        cta.textContent = "查看详情 →";
+
+        card.appendChild(top);
+        card.appendChild(h3);
+        card.appendChild(meta);
+        card.appendChild(cta);
+        grid.appendChild(card);
+      });
+      sec.style.display = "block";
+    })
+    .catch(() => {});
+</script>
 </body>
 </html>
