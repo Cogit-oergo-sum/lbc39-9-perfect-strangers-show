@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>MOM / 里奥母亲（Joni）跟读台词本｜LBC39</title>
+<style>
+
+  :root {
+    --bg: #f6f7f9;
+    --card: #ffffff;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --border: #e5e7eb;
+    --accent: #1d4ed8;
+    --accent-soft: #eff6ff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Roboto", "Noto Sans CJK SC", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  }
+  .toolbar-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .toolbar-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .top-links {
+    display: flex;
+    gap: 12px;
+    font-size: 12px;
+  }
+  .top-links a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .title-wrap h1 { margin: 2px 0 0; font-size: 16px; font-weight: 700; }
+  .title-wrap p { margin: 0; font-size: 11px; color: var(--muted); }
+  .global-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .player-box {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    padding: 8px 10px;
+    border-radius: 8px;
+  }
+  .player-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px;
+    font-size: 12px;
+  }
+  .player-label { font-weight: 700; color: #1e3a8a; }
+  .player-status { color: #475569; }
+  .player-status.is-error { color: #b91c1c; font-weight: 600; }
+  .player-audio-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .player-audio-row audio {
+    flex: 1 1 220px;
+    min-width: 200px;
+    height: 38px;
+  }
+  .nav-row {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .nav-pill {
+    flex: 0 0 auto;
+    text-decoration: none;
+    color: var(--text);
+    background: #f3f4f6;
+    border: 1px solid var(--border);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  .nav-pill:hover {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .ctrl-btn {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--text);
+    border-radius: 8px;
+    min-height: 36px;
+    padding: 5px 10px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .ctrl-btn.primary {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+  .ctrl-btn.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+  .ctrl-btn.warn-active {
+    background: #b45309;
+    color: #fff;
+    border-color: #b45309;
+  }
+  .play-btn {
+    background: #eff6ff;
+    border-color: #93c5fd;
+    color: #1e40af;
+    font-weight: 600;
+  }
+  .play-btn.playing {
+    background: #059669;
+    border-color: #059669;
+    color: #fff;
+  }
+  .container {
+    max-width: 960px;
+    margin: 14px auto 64px;
+    padding: 0 12px;
+  }
+  .scene {
+    margin-bottom: 28px;
+    scroll-margin-top: 225px;
+  }
+  .scene-header {
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid #cbd5e1;
+  }
+  .scene-header h2 { margin: 0; font-size: 18px; }
+  .scene-loc { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .block {
+    padding: 9px 12px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    font-size: 13px;
+  }
+  .block-setting {
+    background: #fffbeb;
+    border-left: 4px solid #f59e0b;
+    color: #78350f;
+  }
+  .block-music {
+    background: #f5f3ff;
+    border-left: 4px solid #8b5cf6;
+    color: #5b21b6;
+  }
+  .block-note {
+    background: #f8fafc;
+    border-left: 4px solid #cbd5e1;
+    color: #475569;
+  }
+  .cue-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid #64748b;
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin: 10px 0 6px;
+    font-size: 13px;
+    color: #334155;
+  }
+  .cue-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 4px;
+    font-weight: 600;
+  }
+  .cue-zh { color: #64748b; font-size: 12px; margin-top: 4px; }
+  .followup-box {
+    background: #f3f4f6;
+    border-radius: 6px;
+    padding: 6px 10px;
+    margin: 4px 0 12px;
+    font-size: 12px;
+    color: #4b5563;
+  }
+  .dlg-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--role-color, var(--accent));
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin: 10px 0;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+    scroll-margin-top: 230px;
+  }
+  .dlg-card.role-focus {
+    border-width: 2px;
+    border-left-width: 6px;
+    border-color: var(--role-color, var(--accent));
+  }
+  .dlg-card.is-playing {
+    border-color: #059669;
+    box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.20);
+  }
+  .dlg-card.is-dimmed { opacity: 0.45; }
+  .card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+  .badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .badge { font-size: 12px; padding: 2px 8px; border-radius: 5px; }
+  .badge-role { background: var(--role-color, var(--accent)); color: #fff; font-weight: 600; }
+  .badge-stage { background: #fef3c7; color: #92400e; }
+  .badge-tech { background: #f1f5f9; color: #475569; font-family: ui-monospace, Menlo, monospace; }
+  .badge-muted { background: #e5e7eb; color: #4b5563; }
+  .en-text {
+    font-size: 16px;
+    font-weight: 600;
+    color: #111827;
+    margin: 6px 0;
+    padding: 7px 10px;
+    border-radius: 6px;
+    background: #f8fafc;
+    cursor: pointer;
+    transition: filter 0.15s ease;
+  }
+  body.masked .en-text:not(.unmasked),
+  .dlg-card.role-masked .en-text:not(.unmasked) {
+    filter: blur(7px);
+    user-select: none;
+  }
+  .zh-text { font-size: 13px; color: #4b5563; margin-bottom: 8px; }
+  .card-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--border);
+  }
+  .mini-btn {
+    min-height: 28px;
+    padding: 3px 8px;
+    font-size: 11px;
+  }
+  select.role-select {
+    min-height: 36px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 4px 8px;
+    font-size: 12px;
+    background: #fff;
+  }
+
+</style>
+</head>
+<body>
+<header class="toolbar">
+  <div class="toolbar-inner">
+    <div class="toolbar-top">
+      <div class="title-wrap">
+        <div class="top-links">
+          <a href="../../index.html">← 返回首页</a>
+          <a href="../../full-script/">📖 切换全剧台词本</a>
+        </div>
+        <h1>MOM / 里奥母亲（Joni）</h1>
+        <p>音色：English_Wiselady｜共 1 句 · 约 0 分 18 秒</p>
+      </div>
+      <div class="global-actions">
+        <button type="button" class="ctrl-btn rate-btn" onclick="setGlobalRate(0.75, this)">0.75x</button>
+        <button type="button" class="ctrl-btn rate-btn" onclick="setGlobalRate(0.85, this)">0.85x</button>
+        <button type="button" class="ctrl-btn rate-btn active" onclick="setGlobalRate(1.0, this)">1.0x</button>
+        <button type="button" class="ctrl-btn rate-btn" onclick="setGlobalRate(1.15, this)">1.15x</button>
+        <button type="button" class="ctrl-btn" id="maskToggleBtn" onclick="toggleGlobalMask(this)">背词遮罩：关</button>
+      </div>
+    </div>
+    <div class="player-box">
+      <div class="player-meta-row">
+        <span class="player-label" id="playerLabel">当前：#01 · S04（全剧 #129）</span>
+        <span class="player-status" id="playerStatus">就绪</span>
+      </div>
+      <div class="player-audio-row">
+        <audio id="mainPlayer" controls preload="metadata" src="../../audio/mom/4a4fbc7c338b.mp3"></audio>
+        <button type="button" class="ctrl-btn primary" id="seqPlayBtn" onclick="toggleSeqPlay()">▶ 连播本角色（1 句）</button>
+        <button type="button" class="ctrl-btn" onclick="stopSeq()">停止</button>
+        <button type="button" class="ctrl-btn" onclick="stepSeq(-1)">上一句</button>
+        <button type="button" class="ctrl-btn" onclick="stepSeq(1)">下一句</button>
+      </div>
+    </div>
+    <nav class="nav-row"><a class="nav-pill" href="#S04">S04 · 第四场（1）</a></nav>
+  </div>
+</header>
+
+<main class="container">
+  
+<section class="scene" id="S04">
+  <div class="scene-header">
+    <h2>第四场 — 初次震荡：前任、养老院与耳环（约5.5–6.5分钟）</h2>
+    <div class="scene-loc">场景地点：〔内〕民宿餐厅与走廊</div>
+  </div>
+  <div class="block block-note">就在这时，卡洛塔手机再次响起提示音，自动外放了里奥母亲发来的一条温柔语音。</div>
+<div class="cue-box" data-card-key="cue-128">
+  <div class="cue-head">
+    <span>📢 接词 Cue — CARLOTTA / 卡洛塔（Dwhite）</span>
+    <button type="button" class="ctrl-btn mini-btn play-btn" data-key="cue-128" data-dur="（26.6s）" onclick="toggleCuePlay('cue-128', '../../audio/carlotta/c1c294a3b27e.mp3', '接词：CARLOTTA（Dwhite）')">▶ 听接词（26.6s）</button>
+  </div>
+  <div>Don’t you dare turn me into the heartless villain in front of all our friends, Leo! Who drives forty minutes across town four afternoons a week to buy groceries, sort pills, and cook for your mother while you stay chained to your corner office?! Who sat in the ER with her for five hours last month when she slipped in the hallway while your phone went straight to voicemail?! You’re never home! I’m drowning, Leo—I was just exploring backup options before I completely collapse!</div>
+  <div class="cue-zh">↳ 里奥，你少当着所有朋友的面把我塑造成冷血恶人！每周四天下午跨半个城开四十分钟车给你妈买菜、分药、做饭的是谁，而你永远把自己锁在角落办公室里？！上个月她在走廊摔倒，是谁在急诊室陪了整整五个小时，而你的电话直接转语音信箱？！你永远不在家！我快撑不住了里奥——我只是在自己彻底累垮之前先多看一条退路！</div>
+</div>
+<div class="dlg-card role-focus" style="--role-color:#ca8a04" id="line-129" data-card-key="line-129">
+  <div class="card-meta">
+    <div class="badges">
+      <span class="badge badge-role">#01 · S04</span>
+      <span class="badge badge-stage">温暖慈祥的老人语音，带着一丝小心翼翼</span>
+    </div>
+    <span class="badge badge-tech">全剧 #129 | 18.4s</span>
+  </div>
+  <div class="en-text" title="点击可单独显示/隐藏英文" onclick="toggleSingleMask(this)">Carlotta, sweetheart, thank you so much for the soup jars today—and thank you for not scolding me when I forgot to turn off the kettle again. Tell Leo not to work too late tonight—I’m baking his favorite lasagna this Sunday!</div>
+  <div class="zh-text">↳ “卡洛塔好孩子，太谢谢你今天送来的汤了——也谢谢你，我又忘了关烧水壶你也没凶我。告诉里奥今晚别加班太晚，这周日我给他烤最爱的千层面！”</div>
+  <div class="card-controls">
+    <button type="button" class="ctrl-btn play-btn" data-key="line-129" data-dur="（18.4s）" onclick="toggleSinglePlay('line-129', '../../audio/mom/4a4fbc7c338b.mp3', '#01 · S04（全剧 #129）')">▶ 播放（18.4s）</button>
+    <button type="button" class="ctrl-btn" onclick="startSeqFromKey('line-129')">从本句连播</button>
+    <button type="button" class="ctrl-btn loop-btn" data-key="line-129" onclick="toggleLineLoop('line-129')">循环：关</button>
+  </div>
+</div><div class="followup-box">👀 下句衔接：ROCCO / 罗科（Vapor）→「听我说，你们俩——照顾年迈的父母，哪对夫妻迟早都会被压到崩溃，尤其是老人记性开始变差的时候。既让人害怕，又让人精疲力竭。在座没人靠咬牙硬撑能拿金牌。」</div>
+</section>
+</main>
+
+<script>
+  const PLAYLIST = [{"key": "line-129", "src": "../../audio/mom/4a4fbc7c338b.mp3", "label": "#01 · S04（全剧 #129）"}];
+</script>
+
+<script>
+  const PAUSE_MS = 1500;
+  const DEFAULT_SEQ_LABEL = "▶ 连播本角色（1 句）";
+  const ERROR_MAP = {
+    1: "播放被中止",
+    2: "网络加载失败，请重试",
+    3: "音频解码失败",
+    4: "音频格式不支持或地址无效"
+  };
+
+  const player = document.getElementById("mainPlayer");
+  const playerLabel = document.getElementById("playerLabel");
+  const playerStatus = document.getElementById("playerStatus");
+  const seqPlayBtn = document.getElementById("seqPlayBtn");
+  const preloader = new Audio();
+  preloader.preload = "auto";
+
+  let currentRate = 1.0;
+  let activeKey = null;
+  let loopKey = null;
+  let seqActive = false;
+  let seqPaused = false;
+  let seqIdx = 0;
+  let seqTimer = null;
+
+  function setStatus(text, isError) {
+    playerStatus.textContent = text;
+    playerStatus.classList.toggle("is-error", Boolean(isError));
+  }
+
+  function preloadNext(idx) {
+    if (idx >= 0 && idx + 1 < PLAYLIST.length) {
+      const nextSrc = PLAYLIST[idx + 1].src;
+      if (preloader.src !== new URL(nextSrc, location.href).href) {
+        preloader.src = nextSrc;
+      }
+    }
+  }
+
+  function cancelSeqTimer() {
+    if (seqTimer !== null) {
+      clearTimeout(seqTimer);
+      seqTimer = null;
+    }
+  }
+
+  function syncUI() {
+    document.querySelectorAll("[data-card-key]").forEach((card) => {
+      card.classList.toggle("is-playing", card.dataset.cardKey === activeKey);
+    });
+    document.querySelectorAll(".play-btn").forEach((btn) => {
+      const k = btn.dataset.key;
+      const isPlaying = activeKey === k && !player.paused && !player.ended;
+      btn.classList.toggle("playing", isPlaying);
+      const durText = btn.dataset.dur || "";
+      btn.textContent = isPlaying ? `⏸ 暂停${durText}` : `▶ 播放${durText}`;
+    });
+    if (seqPlayBtn) {
+      if (seqActive && !seqPaused) {
+        seqPlayBtn.textContent = "⏸ 暂停连播";
+      } else if (seqPaused) {
+        seqPlayBtn.textContent = "▶ 继续连播";
+      } else {
+        seqPlayBtn.textContent = DEFAULT_SEQ_LABEL;
+      }
+    }
+  }
+
+  function exitSeq(msg) {
+    cancelSeqTimer();
+    seqActive = false;
+    seqPaused = false;
+    if (msg) setStatus(msg, false);
+    syncUI();
+  }
+
+  function startTrack(src, label, key, isSeq, idxInList) {
+    activeKey = key;
+    playerLabel.textContent = `当前：${label}`;
+    player.loop = !isSeq && loopKey === key;
+    if (player.getAttribute("src") !== src) {
+      player.setAttribute("src", src);
+      player.load();
+    } else {
+      player.currentTime = 0;
+    }
+    player.playbackRate = currentRate;
+    if (idxInList >= 0) preloadNext(idxInList);
+    player.play().catch((err) => {
+      if (isSeq) exitSeq("");
+      setStatus(`点击播放以启动音频（${err && err.message ? err.message : "请重试"}）`, true);
+    });
+    syncUI();
+  }
+
+  function playSeqAt(idx) {
+    cancelSeqTimer();
+    if (!PLAYLIST.length) return;
+    if (idx < 0 || idx >= PLAYLIST.length) {
+      exitSeq("连播完成");
+      return;
+    }
+    seqIdx = idx;
+    seqActive = true;
+    seqPaused = false;
+    const item = PLAYLIST[idx];
+    const card = document.querySelector(`[data-card-key="${item.key}"]`);
+    if (card) card.scrollIntoView({ behavior: "smooth", block: "center" });
+    startTrack(item.src, item.label, item.key, true, idx);
+  }
+
+  function toggleSeqPlay() {
+    if (!PLAYLIST.length) return;
+    if (!seqActive && !seqPaused) {
+      playSeqAt(0);
+      return;
+    }
+    if (seqActive && !seqPaused) {
+      cancelSeqTimer();
+      seqPaused = true;
+      if (!player.paused) player.pause();
+      setStatus("连播已暂停", false);
+      syncUI();
+      return;
+    }
+    if (seqPaused) {
+      seqPaused = false;
+      seqActive = true;
+      player.playbackRate = currentRate;
+      player.play().catch(() => {});
+      syncUI();
+    }
+  }
+
+  function startSeqFromKey(key) {
+    const idx = PLAYLIST.findIndex((x) => x.key === key);
+    if (idx >= 0) playSeqAt(idx);
+  }
+
+  function stopSeq() {
+    cancelSeqTimer();
+    seqActive = false;
+    seqPaused = false;
+    player.pause();
+    player.currentTime = 0;
+    setStatus("已停止", false);
+    syncUI();
+  }
+
+  function stepSeq(delta) {
+    if (!PLAYLIST.length) return;
+    const cur = (seqActive || seqPaused) ? seqIdx : Math.max(0, PLAYLIST.findIndex((x) => x.key === activeKey));
+    const nextIdx = Math.max(0, Math.min(PLAYLIST.length - 1, cur + delta));
+    playSeqAt(nextIdx);
+  }
+
+  function toggleSinglePlay(key, src, label) {
+    exitSeq("");
+    if (activeKey === key) {
+      if (player.paused || player.ended) {
+        player.loop = loopKey === key;
+        player.playbackRate = currentRate;
+        player.play().catch((err) => {
+          setStatus(`无法播放：${err && err.message ? err.message : "请重试"}`, true);
+        });
+      } else {
+        player.pause();
+      }
+      syncUI();
+      return;
+    }
+    const idx = PLAYLIST.findIndex((x) => x.key === key);
+    startTrack(src, label, key, false, idx);
+  }
+
+  function toggleCuePlay(key, src, label) {
+    exitSeq("");
+    if (activeKey === key && !player.paused) {
+      player.pause();
+      syncUI();
+      return;
+    }
+    startTrack(src, label, key, false, -1);
+  }
+
+  function toggleLineLoop(key) {
+    loopKey = loopKey === key ? null : key;
+    document.querySelectorAll(".loop-btn").forEach((b) => {
+      const on = b.dataset.key === loopKey;
+      b.classList.toggle("active", on);
+      b.textContent = on ? "循环：开" : "循环：关";
+    });
+    if (activeKey === key && !seqActive) {
+      player.loop = loopKey === key;
+    }
+    if (loopKey && seqActive) {
+      exitSeq("已切换单句循环");
+    }
+  }
+
+  player.addEventListener("loadstart", () => setStatus("加载中...", false));
+  player.addEventListener("loadedmetadata", () => { player.playbackRate = currentRate; });
+  player.addEventListener("waiting", () => setStatus("缓冲中...", false));
+  player.addEventListener("playing", () => {
+    player.playbackRate = currentRate;
+    setStatus(seqActive ? `连播中 (${seqIdx + 1}/${PLAYLIST.length})` : (player.loop ? "播放中（循环）" : "播放中"), false);
+    syncUI();
+  });
+  player.addEventListener("pause", () => {
+    if (!player.ended && !seqPaused) setStatus("已暂停", false);
+    syncUI();
+  });
+  player.addEventListener("ended", () => {
+    if (seqActive && !seqPaused && !player.loop) {
+      const nextIdx = seqIdx + 1;
+      if (nextIdx >= PLAYLIST.length) {
+        exitSeq("连播完成");
+        return;
+      }
+      setStatus(`停顿后播放下一句 (${nextIdx + 1}/${PLAYLIST.length})...`, false);
+      seqTimer = setTimeout(() => {
+        if (seqActive && !seqPaused) playSeqAt(nextIdx);
+      }, PAUSE_MS);
+      return;
+    }
+    setStatus("播放完成", false);
+    syncUI();
+  });
+  player.addEventListener("error", () => {
+    const code = player.error ? player.error.code : 0;
+    if (seqActive) exitSeq("");
+    setStatus(`错误 (${code})：${ERROR_MAP[code] || "未知加载错误"}`, true);
+    syncUI();
+  });
+
+  function setGlobalRate(rate, btn) {
+    currentRate = rate;
+    document.querySelectorAll(".rate-btn").forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    player.playbackRate = rate;
+  }
+
+  function toggleGlobalMask(btn) {
+    const masked = document.body.classList.toggle("masked");
+    document.querySelectorAll(".en-text").forEach((el) => el.classList.remove("unmasked"));
+    btn.textContent = masked ? "背词遮罩：开（点英文偷看）" : "背词遮罩：关";
+    btn.classList.toggle("warn-active", masked);
+  }
+
+  function toggleSingleMask(el) {
+    if (!document.body.classList.contains("masked") && !el.closest(".role-masked")) return;
+    el.classList.toggle("unmasked");
+  }
+</script>
+
+</body>
+</html>

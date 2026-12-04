@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<title>LBC39《餐桌上的黑匣子》线下台词 TTS 试听站</title>
+<title>LBC39《餐桌上的黑匣子》v3.2 全员台词 TTS 试听站</title>
 <style>
   :root {
     --bg: #f6f7f9;
@@ -12,7 +12,6 @@
     --muted: #6b7280;
     --border: #e5e7eb;
     --accent: #1d4ed8;
-    --accent-soft: #eff6ff;
   }
   * { box-sizing: border-box; }
   body {
@@ -25,202 +24,266 @@
   .hero {
     background: #ffffff;
     border-bottom: 1px solid var(--border);
-    padding: 24px 16px 20px;
+    padding: 22px 16px 18px;
   }
-  .hero-inner {
-    max-width: 960px;
-    margin: 0 auto;
+  .hero-inner { max-width: 980px; margin: 0 auto; }
+  .hero h1 { margin: 0; font-size: 21px; font-weight: 700; }
+  .hero p { margin: 6px 0 0; font-size: 13px; color: var(--muted); }
+  .container { max-width: 980px; margin: 18px auto 56px; padding: 0 16px; }
+  .full-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: linear-gradient(135deg, #1e3a8a, #2563eb);
+    color: #ffffff;
+    text-decoration: none;
+    padding: 18px 20px;
+    border-radius: 14px;
+    margin-bottom: 24px;
+    box-shadow: 0 6px 20px rgba(37, 99, 235, 0.22);
   }
-  .hero h1 {
-    margin: 0;
-    font-size: 22px;
+  .full-banner h2 { margin: 0; font-size: 18px; }
+  .full-banner p { margin: 4px 0 0; font-size: 13px; opacity: 0.92; }
+  .full-cta {
+    background: #ffffff;
+    color: #1e3a8a;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 13px;
     font-weight: 700;
+    white-space: nowrap;
   }
-  .hero p {
-    margin: 8px 0 0;
-    font-size: 14px;
-    color: var(--muted);
-  }
-  .container {
-    max-width: 960px;
-    margin: 20px auto 56px;
-    padding: 0 16px;
+  .sec-title {
+    margin: 20px 0 10px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #374151;
   }
   .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
-    gap: 14px;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 12px;
   }
   .role-card {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 6px;
     background: var(--card);
     border-radius: 12px;
-    padding: 16px;
+    padding: 15px;
     text-decoration: none;
     color: inherit;
     border: 1px solid var(--border);
+    border-left: 5px solid var(--role-color, var(--accent));
   }
   .role-ready {
-    border: 2px solid var(--accent);
-    box-shadow: 0 4px 14px rgba(29, 78, 216, 0.10);
-    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    transition: transform 0.14s ease, box-shadow 0.14s ease;
   }
   .role-ready:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 18px rgba(29, 78, 216, 0.16);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
   }
   .role-pending {
     background: #f9fafb;
     color: #6b7280;
-    opacity: 0.85;
+    opacity: 0.82;
   }
   .role-top {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
     flex-wrap: wrap;
   }
   .status-pill {
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 600;
     padding: 2px 8px;
     border-radius: 999px;
   }
-  .status-ready {
-    background: #dbeafe;
-    color: #1e40af;
-  }
-  .status-pending {
-    background: #e5e7eb;
-    color: #4b5563;
-  }
-  .tier-text {
-    font-size: 12px;
-    color: var(--muted);
-  }
-  .role-card h2 {
-    margin: 2px 0 0;
-    font-size: 17px;
-    color: #111827;
-  }
-  .role-pending h2 {
-    color: #4b5563;
-  }
-  .actor-row {
-    font-size: 14px;
-  }
-  .role-meta {
-    font-size: 13px;
-    color: var(--muted);
-  }
+  .status-ready { background: #dcfce7; color: #166534; }
+  .status-pending { background: #e5e7eb; color: #4b5563; }
+  .tier-text { font-size: 11px; color: var(--muted); }
+  .role-card h3 { margin: 2px 0 0; font-size: 16px; color: #111827; }
+  .role-pending h3 { color: #4b5563; }
+  .actor-row { font-size: 13px; }
+  .role-meta { font-size: 12px; color: var(--muted); }
   .enter-link {
     margin-top: auto;
     padding-top: 6px;
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--accent);
-  }
-  .footer-note {
-    margin-top: 28px;
-    padding: 12px 14px;
-    background: #ffffff;
-    border: 1px solid var(--border);
-    border-radius: 10px;
     font-size: 13px;
-    color: var(--muted);
+    font-weight: 600;
+    color: var(--role-color, var(--accent));
   }
 </style>
 </head>
 <body>
 <header class="hero">
   <div class="hero-inner">
-    <h1>LBC39《餐桌上的黑匣子》线下台词 TTS 试听站</h1>
-    <p>用于英文台词熟悉、断句核对与背诵练习（仅作语言与基础节奏参考，不替代舞台真实演绎）。当前开放 1 个角色，其余线下角色待台词定稿后陆续更新。</p>
+    <h1>LBC39《餐桌上的黑匣子》v3.2 台词 TTS 试听站</h1>
+    <p>用于英文台词熟悉、断句核对与跟读背诵（仅作语言与基础节奏参考，不替代舞台真实演绎）。已上线 11 个角色共 160 句语音（总语音约 37 分 14 秒）。</p>
   </div>
 </header>
 
 <main class="container">
+  <a class="full-banner" href="full-script/">
+    <div>
+      <h2>📖 全剧总台词本（v3.2｜8 场 · 193 句）</h2>
+      <p>完整分场双语对照 · 含 160 句语音顺序连播 · 支持按角色高亮与遮罩背词</p>
+    </div>
+    <span class="full-cta">进入全剧台词本 →</span>
+  </a>
+
+  <div class="sec-title">线下主要角色（7 位演员）</div>
   <div class="grid">
     
-<a class="role-card role-ready" href="roles/cosimo/">
+<a class="role-card role-ready" style="--role-color:#b45309" href="roles/cosimo/">
   <div class="role-top">
     <span class="status-pill status-ready">已上线 · 可试听</span>
     <span class="tier-text">线下 · 中级档 #3</span>
   </div>
-  <h2>COSIMO / 科西莫</h2>
+  <h3>COSIMO / 科西莫</h3>
   <div class="actor-row">演员：<strong>Rhett</strong></div>
-  <div class="role-meta">25 句台词 · 串联约 6 分 50 秒 · MiniMax HD</div>
-  <div class="enter-link">进入台词本与试听 →</div>
+  <div class="role-meta">25 句 · 约 6 分 03 秒</div>
+  <div class="enter-link">进入个人跟读本 →</div>
 </a>
-<div class="role-card role-pending" aria-disabled="true">
+
+<a class="role-card role-ready" style="--role-color:#2563eb" href="roles/rocco/">
   <div class="role-top">
-    <span class="status-pill status-pending">台词调整中 · 待更新</span>
+    <span class="status-pill status-ready">已上线 · 可试听</span>
     <span class="tier-text">线下 · 流利档 #1</span>
   </div>
-  <h2>ROCCO / 罗科</h2>
+  <h3>ROCCO / 罗科</h3>
   <div class="actor-row">演员：<strong>Vapor</strong></div>
-  <div class="role-meta">台词定稿后将补充语音合成</div>
-</div>
-<div class="role-card role-pending" aria-disabled="true">
+  <div class="role-meta">28 句 · 约 7 分 20 秒</div>
+  <div class="enter-link">进入个人跟读本 →</div>
+</a>
+
+<div class="role-card role-pending" style="--role-color:#dc2626">
   <div class="role-top">
-    <span class="status-pill status-pending">台词调整中 · 待更新</span>
+    <span class="status-pill status-pending">暂不合成 · 待更新</span>
     <span class="tier-text">线下 · 流利档 #2</span>
   </div>
-  <h2>EVA / 伊娃</h2>
+  <h3>EVA / 伊娃</h3>
   <div class="actor-row">演员：<strong>Caroline</strong></div>
-  <div class="role-meta">台词定稿后将补充语音合成</div>
+  <div class="role-meta">28 句（全剧台词本中保留原文）</div>
 </div>
-<div class="role-card role-pending" aria-disabled="true">
+
+<a class="role-card role-ready" style="--role-color:#16a34a" href="roles/leo/">
   <div class="role-top">
-    <span class="status-pill status-pending">台词调整中 · 待更新</span>
+    <span class="status-pill status-ready">已上线 · 可试听</span>
     <span class="tier-text">线下 · 流利档 #3</span>
   </div>
-  <h2>LEO / 里奥</h2>
+  <h3>LEO / 里奥</h3>
   <div class="actor-row">演员：<strong>Mark</strong></div>
-  <div class="role-meta">台词定稿后将补充语音合成</div>
-</div>
-<div class="role-card role-pending" aria-disabled="true">
+  <div class="role-meta">26 句 · 约 4 分 59 秒</div>
+  <div class="enter-link">进入个人跟读本 →</div>
+</a>
+
+<a class="role-card role-ready" style="--role-color:#ea580c" href="roles/peppe/">
   <div class="role-top">
-    <span class="status-pill status-pending">台词调整中 · 待更新</span>
+    <span class="status-pill status-ready">已上线 · 可试听</span>
     <span class="tier-text">线下 · 中级档 #1</span>
   </div>
-  <h2>PEPPE / 佩佩</h2>
+  <h3>PEPPE / 佩佩</h3>
   <div class="actor-row">演员：<strong>Barry</strong></div>
-  <div class="role-meta">台词定稿后将补充语音合成</div>
-</div>
-<div class="role-card role-pending" aria-disabled="true">
+  <div class="role-meta">23 句 · 约 6 分 09 秒</div>
+  <div class="enter-link">进入个人跟读本 →</div>
+</a>
+
+<a class="role-card role-ready" style="--role-color:#7c3aed" href="roles/bianca/">
   <div class="role-top">
-    <span class="status-pill status-pending">台词调整中 · 待更新</span>
+    <span class="status-pill status-ready">已上线 · 可试听</span>
     <span class="tier-text">线下 · 中级档 #2</span>
   </div>
-  <h2>BIANCA / 比安卡</h2>
+  <h3>BIANCA / 比安卡</h3>
   <div class="actor-row">演员：<strong>Issy</strong></div>
-  <div class="role-meta">台词定稿后将补充语音合成</div>
-</div>
-<div class="role-card role-pending" aria-disabled="true">
+  <div class="role-meta">27 句 · 约 4 分 45 秒</div>
+  <div class="enter-link">进入个人跟读本 →</div>
+</a>
+
+<a class="role-card role-ready" style="--role-color:#0d9488" href="roles/carlotta/">
   <div class="role-top">
-    <span class="status-pill status-pending">台词调整中 · 待更新</span>
+    <span class="status-pill status-ready">已上线 · 可试听</span>
     <span class="tier-text">线下 · 中级档 #4</span>
   </div>
-  <h2>CARLOTTA / 卡洛塔</h2>
+  <h3>CARLOTTA / 卡洛塔</h3>
   <div class="actor-row">演员：<strong>Dwhite</strong></div>
-  <div class="role-meta">台词定稿后将补充语音合成</div>
-</div>
-<div class="role-card role-pending" aria-disabled="true">
+  <div class="role-meta">24 句 · 约 5 分 43 秒</div>
+  <div class="enter-link">进入个人跟读本 →</div>
+</a>
+    
+<div class="role-card role-pending" style="--role-color:#db2777">
   <div class="role-top">
-    <span class="status-pill status-pending">台词调整中 · 待更新</span>
+    <span class="status-pill status-pending">暂不合成 · 待更新</span>
     <span class="tier-text">线下</span>
   </div>
-  <h2>SOFIA &amp; MARIKA / 索菲亚与玛丽卡</h2>
+  <h3>SOFIA &amp; MARIKA / 索菲亚与玛丽卡</h3>
   <div class="actor-row">演员：<strong>Yellow</strong></div>
-  <div class="role-meta">台词定稿后将补充语音合成</div>
+  <div class="role-meta">共 5 句（全剧台词本中保留原文）</div>
 </div>
   </div>
-  <div class="footer-note">
-    使用提示：进入角色页后，可按需点击单句音频播放（省流量按需加载），或使用顶部串联版连续顺词；支持 0.75x–1.15x 倍速、单句循环与英文遮罩背词。
+
+  <div class="sec-title">线上 / 兼配与合成语音角色</div>
+  <div class="grid">
+    
+<a class="role-card role-ready" style="--role-color:#4338ca" href="roles/david/">
+  <div class="role-top">
+    <span class="status-pill status-ready">已上线 · 可试听</span>
+    <span class="tier-text">线上/线下待定</span>
+  </div>
+  <h3>DAVID / 大卫</h3>
+  <div class="actor-row">演员：<strong>Joni</strong></div>
+  <div class="role-meta">2 句 · 约 0 分 51 秒</div>
+  <div class="enter-link">进入个人跟读本 →</div>
+</a>
+
+<a class="role-card role-ready" style="--role-color:#65a30d" href="roles/ivano/">
+  <div class="role-top">
+    <span class="status-pill status-ready">已上线 · 可试听</span>
+    <span class="tier-text">线上兼配</span>
+  </div>
+  <h3>IVANO / 伊万诺</h3>
+  <div class="actor-row">演员：<strong>待定</strong></div>
+  <div class="role-meta">1 句 · 约 0 分 28 秒</div>
+  <div class="enter-link">进入个人跟读本 →</div>
+</a>
+
+<a class="role-card role-ready" style="--role-color:#ca8a04" href="roles/mom/">
+  <div class="role-top">
+    <span class="status-pill status-ready">已上线 · 可试听</span>
+    <span class="tier-text">线上/线下待定</span>
+  </div>
+  <h3>MOM / 里奥母亲</h3>
+  <div class="actor-row">演员：<strong>Joni</strong></div>
+  <div class="role-meta">1 句 · 约 0 分 18 秒</div>
+  <div class="enter-link">进入个人跟读本 →</div>
+</a>
+
+<a class="role-card role-ready" style="--role-color:#64748b" href="roles/ai-assistant/">
+  <div class="role-top">
+    <span class="status-pill status-ready">已上线 · 可试听</span>
+    <span class="tier-text">线上（合成语音）</span>
+  </div>
+  <h3>AI ASSISTANT / AI助手</h3>
+  <div class="actor-row">演员：<strong>Demi</strong></div>
+  <div class="role-meta">2 句 · 约 0 分 22 秒</div>
+  <div class="enter-link">进入个人跟读本 →</div>
+</a>
+
+<a class="role-card role-ready" style="--role-color:#a855f7" href="roles/lucilla-ai/">
+  <div class="role-top">
+    <span class="status-pill status-ready">已上线 · 可试听</span>
+    <span class="tier-text">线上（合成语音）</span>
+  </div>
+  <h3>LUCILLA-AI / 露西拉AI</h3>
+  <div class="actor-row">演员：<strong>Demi</strong></div>
+  <div class="role-meta">1 句 · 约 0 分 16 秒</div>
+  <div class="enter-link">进入个人跟读本 →</div>
+</a>
   </div>
 </main>
 </body>

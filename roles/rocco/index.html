@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>ROCCO / 罗科（Vapor）跟读台词本｜LBC39</title>
+<style>
+
+  :root {
+    --bg: #f6f7f9;
+    --card: #ffffff;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --border: #e5e7eb;
+    --accent: #1d4ed8;
+    --accent-soft: #eff6ff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Roboto", "Noto Sans CJK SC", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  }
+  .toolbar-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .toolbar-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .top-links {
+    display: flex;
+    gap: 12px;
+    font-size: 12px;
+  }
+  .top-links a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .title-wrap h1 { margin: 2px 0 0; font-size: 16px; font-weight: 700; }
+  .title-wrap p { margin: 0; font-size: 11px; color: var(--muted); }
+  .global-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .player-box {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    padding: 8px 10px;
+    border-radius: 8px;
+  }
+  .player-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px;
+    font-size: 12px;
+  }
+  .player-label { font-weight: 700; color: #1e3a8a; }
+  .player-status { color: #475569; }
+  .player-status.is-error { color: #b91c1c; font-weight: 600; }
+  .player-audio-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .player-audio-row audio {
+    flex: 1 1 220px;
+    min-width: 200px;
+    height: 38px;
+  }
+  .nav-row {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .nav-pill {
+    flex: 0 0 auto;
+    text-decoration: none;
+    color: var(--text);
+    background: #f3f4f6;
+    border: 1px solid var(--border);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  .nav-pill:hover {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .ctrl-btn {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--text);
+    border-radius: 8px;
+    min-height: 36px;
+    padding: 5px 10px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .ctrl-btn.primary {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+  .ctrl-btn.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+  .ctrl-btn.warn-active {
+    background: #b45309;
+    color: #fff;
+    border-color: #b45309;
+  }
+  .play-btn {
+    background: #eff6ff;
+    border-color: #93c5fd;
+    color: #1e40af;
+    font-weight: 600;
+  }
+  .play-btn.playing {
+    background: #059669;
+    border-color: #059669;
+    color: #fff;
+  }
+  .container {
+    max-width: 960px;
+    margin: 14px auto 64px;
+    padding: 0 12px;
+  }
+  .scene {
+    margin-bottom: 28px;
+    scroll-margin-top: 225px;
+  }
+  .scene-header {
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid #cbd5e1;
+  }
+  .scene-header h2 { margin: 0; font-size: 18px; }
+  .scene-loc { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .block {
+    padding: 9px 12px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    font-size: 13px;
+  }
+  .block-setting {
+    background: #fffbeb;
+    border-left: 4px solid #f59e0b;
+    color: #78350f;
+  }
+  .block-music {
+    background: #f5f3ff;
+    border-left: 4px solid #8b5cf6;
+    color: #5b21b6;
+  }
+  .block-note {
+    background: #f8fafc;
+    border-left: 4px solid #cbd5e1;
+    color: #475569;
+  }
+  .cue-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid #64748b;
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin: 10px 0 6px;
+    font-size: 13px;
+    color: #334155;
+  }
+  .cue-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 4px;
+    font-weight: 600;
+  }
+  .cue-zh { color: #64748b; font-size: 12px; margin-top: 4px; }
+  .followup-box {
+    background: #f3f4f6;
+    border-radius: 6px;
+    padding: 6px 10px;
+    margin: 4px 0 12px;
+    font-size: 12px;
+    color: #4b5563;
+  }
+  .dlg-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--role-color, var(--accent));
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin: 10px 0;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+    scroll-margin-top: 230px;
+  }
+  .dlg-card.role-focus {
+    border-width: 2px;
+    border-left-width: 6px;
+    border-color: var(--role-color, var(--accent));
+  }
+  .dlg-card.is-playing {
+    border-color: #059669;
+    box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.20);
+  }
+  .dlg-card.is-dimmed { opacity: 0.45; }
+  .card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+  .badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .badge { font-size: 12px; padding: 2px 8px; border-radius: 5px; }
+  .badge-role { background: var(--role-color, var(--accent)); color: #fff; font-weight: 600; }
+  .badge-stage { background: #fef3c7; color: #92400e; }
+  .badge-tech { background: #f1f5f9; color: #475569; font-family: ui-monospace, Menlo, monospace; }
+  .badge-muted { background: #e5e7eb; color: #4b5563; }
+  .en-text {
+    font-size: 16px;
+    font-weight: 600;
+    color: #111827;
+    margin: 6px 0;
+    padding: 7px 10px;
+    border-radius: 6px;
+    background: #f8fafc;
+    cursor: pointer;
+    transition: filter 0.15s ease;
+  }
+  body.masked .en-text:not(.unmasked),
+  .dlg-card.role-masked .en-text:not(.unmasked) {
+    filter: blur(7px);
+    user-select: none;
+  }
+  .zh-text { font-size: 13px; color: #4b5563; margin-bottom: 8px; }
+  .card-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--border);
+  }
+  .mini-btn {
+    min-height: 28px;
+    padding: 3px 8px;
+    font-size: 11px;
+  }
+  select.role-select {
+    min-height: 36px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 4px 8px;
+    font-size: 12px;
+    background: #fff;
+  }
+
+</style>
+</head>
+<body>
+<header class="toolbar">
+  <div class="toolbar-inner">
+    <div class="toolbar-top">
+      <div class="title-wrap">
+        <div class="top-links">
+          <a href="../../index.html">← 返回首页</a>
+          <a href="../../full-script/">📖 切换全剧台词本</a>
+        </div>
+        <h1>ROCCO / 罗科（Vapor）</h1>
+        <p>音色：English_Insightful_Speaker｜共 28 句 · 约 7 分 20 秒</p>
+      </div>
+      <div class="global-actions">
+        <button type="button" class="ctrl-btn rate-btn" onclick="setGlobalRate(0.75, this)">0.75x</button>
+        <button type="button" class="ctrl-btn rate-btn" onclick="setGlobalRate(0.85, this)">0.85x</button>
+        <button type="button" class="ctrl-btn rate-btn active" onclick="setGlobalRate(1.0, this)">1.0x</button>
+        <button type="button" class="ctrl-btn rate-btn" onclick="setGlobalRate(1.15, this)">1.15x</button>
+        <button type="button" class="ctrl-btn" id="maskToggleBtn" onclick="toggleGlobalMask(this)">背词遮罩：关</button>
+      </div>
+    </div>
+    <div class="player-box">
+      <div class="player-meta-row">
+        <span class="player-label" id="playerLabel">当前：#01 · S01（全剧 #13）</span>
+        <span class="player-status" id="playerStatus">就绪</span>
+      </div>
+      <div class="player-audio-row">
+        <audio id="mainPlayer" controls preload="metadata" src="../../audio/rocco/e4d2665611c5.mp3"></audio>
+        <button type="button" class="ctrl-btn primary" id="seqPlayBtn" onclick="toggleSeqPlay()">▶ 连播本角色（28 句）</button>
+        <button type="button" class="ctrl-btn" onclick="stopSeq()">停止</button>
+        <button type="button" class="ctrl-btn" onclick="stepSeq(-1)">上一句</button>
+        <button type="button" class="ctrl-btn" onclick="stepSeq(1)">下一句</button>
+      </div>
+    </div>
+    <nav class="nav-row"><a class="nav-pill" href="#S01">S01 · 第一场（7）</a><a class="nav-pill" href="#S02">S02 · 第二场（5）</a><a class="nav-pill" href="#S03">S03 · 第三场（5）</a><a class="nav-pill" href="#S04">S04 · 第四场（3）</a><a class="nav-pill" href="#S05">S05 · 第五场（4）</a><a class="nav-pill" href="#S06">S06 · 第六场（1）</a><a class="nav-pill" href="#S07">S07 · 第七场（2）</a><a class="nav-pill" href="#S08">S08 · 第八场（1）</a></nav>
+  </div>
+</header>
+
+<main class="container">
+  
+<section class="scene" id="S01">
+  <div class="scene-header">
+    <h2>第一场 — 到达与平行准备（约7.5–9分钟）</h2>
+    <div class="scene-loc">场景地点：〔内〕民宿客厅、厨房 ／ 〔外〕民宿庭院与大门</div>
+  </div>
+  
+<div class="cue-box" data-card-key="cue-12">
+  <div class="cue-head">
+    <span>📢 接词 Cue — EVA / 伊娃（Caroline）</span>
+    
+  </div>
+  <div>Your daughter spews lies without even blinking. Seriously, she looked me straight in the eye ten minutes ago and swore she was bringing extra pajamas and her biology textbook. Guess what just fell out of her backpack when I was looking for a spare charger?</div>
+  <div class="cue-zh">↳ 你女儿撒起谎来眼睛都不眨一下。说真的，十分钟前她还直视着我眼睛发誓说书包里装的是换洗睡衣和生物课本。猜猜我找备用充电器时从她包里掉出什么了？</div>
+</div>
+<div class="dlg-card role-focus" style="--role-color:#2563eb" id="line-13" data-card-key="line-13">
+  <div class="card-meta">
+    <div class="badges">
+      <span class="badge badge-role">#01 · S01</span>
+      <span class="badge badge-stage">用木勺淡定地尝了一口意面酱，加了撮盐</span>
+    </div>
+    <span class="badge badge-tech">全剧 #13 | 5.1s</span>
+  </div>
+  <div class="en-text" title="点击可单独显示/隐藏英文" onclick="toggleSingleMask(this)">Condoms. Probably the extra-safe brand, if she listened to anything I said last summer.</div>
+  <div class="zh-text">↳ 避孕套。要是她去年夏天听进去我一句劝，应该还是买的最安全那个牌子。</div>
+  <div class="card-controls">
+    <button type="button" class="ctrl-btn play-btn" data-key="line-13" data-dur="（5.1s）" onclick="toggleSinglePlay('line-13', '../../audio/rocco/e4d2665611c5.mp3', '#01 · S01（全剧 #13）')">▶ 播放（5.1s）</button>
+    <button type="button" class="ctrl-btn" onclick="startSeqFromKey('line-13')">从本句连播</button>
+    <button type="button" class="ctrl-btn loop-btn" data-key="line-13" onclick="toggleLineLoop('line-13')">循环：关</button>
+  </div>
+</div><div class="followup-box">👀 下句衔接：EVA / 伊娃（Caroline）→「等等……你早就知道？！你还跟她讨论牌子？！她才十七岁啊罗科！她发誓说是去奇卡家过夜，可咱俩都知道奇卡爸妈去了米兰，奇卡肯定叫了格雷戈里奥！」</div>
+<div class="cue-box" data-card-key="cue-14">
+  <div class="cue-head">
+    <span>📢 接词 Cue — EVA / 伊娃（Caroline）</span>
+    
+  </div>
+  <div>Wait... you already knew?! You discussed brands with her?! She’s seventeen, Rocco! She swore she’s sleeping over at Chicca’s, and we both know Chicca’s parents are in Milan and Chicca’s inviting Gregorio!</div>
+  <div class="cue-zh">↳ 等等……你早就知道？！你还跟她讨论牌子？！她才十七岁啊罗科！她发誓说是去奇卡家过夜，可咱俩都知道奇卡爸妈去了米兰，奇卡肯定叫了格雷戈里奥！</div>
+</div>
+<div class="dlg-card role-focus" style="--role-color:#2563eb" id="line-15" data-card-key="line-15">
+  <div class="card-meta">
+    <div class="badges">
+      <span class="badge badge-role">#02 · S01</span>
+      <span class="badge badge-stage">调小火，转过身，语气平稳</span>
+    </div>
+    <span class="badge badge-tech">全剧 #15 | 21.7s</span>
+  </div>
+  <div class="en-text" title="点击可单独显示/隐藏英文" onclick="toggleSingleMask(this)">Eva, breathe. I don’t like Gregorio either. Honestly, the kid looks like he cuts his own hair with kitchen scissors and thinks eye contact is optional. I’m not thrilled about tonight. But locking the front door won’t stop a seventeen-year-old from growing up. Remember your parents? They hated you dating a broke medical student at twenty, and look—you ignored them completely.</div>
+  <div class="zh-text">↳ 伊娃，深呼吸。我也不喜欢格雷戈里奥。说实话，那小子头发看着像自己拿厨房剪刀剪的，跟人说话连眼神都不敢对视。今晚我心里也不痛快。但锁大门拦不住一个十七岁的孩子长大。还记得你爸妈吗？你二十岁跟一个穷医学生谈恋爱时他们多不待见我，结果呢，你根本没听。</div>
+  <div class="card-controls">
+    <button type="button" class="ctrl-btn play-btn" data-key="line-15" data-dur="（21.7s）" onclick="toggleSinglePlay('line-15', '../../audio/rocco/7c99fa995091.mp3', '#02 · S01（全剧 #15）')">▶ 播放（21.7s）</button>
+    <button type="button" class="ctrl-btn" onclick="startSeqFromKey('line-15')">从本句连播</button>
+    <button type="button" class="ctrl-btn loop-btn" data-key="line-15" onclick="toggleLineLoop('line-15')">循环：关</button>
+  </div>
+</div><div class="followup-box">👀 下句衔接：EVA / 伊娃（Caroline）→「那能一样吗！你那时候二十岁，念着医学院，至少有前途！再说了我是心理咨询师，我每周都面对面听着青春期孩子怎么为了讨好别人，给自己找借口犯下大错。」</div>
+<div class="cue-box" data-card-key="cue-16">
+  <div class="cue-head">
+    <span>📢 接词 Cue — EVA / 伊娃（Caroline）</span>
+    
+  </div>
+  <div>That was completely different! You were twenty, you were in med school, you had a future! And besides, I’m a psychotherapist—I sit across from teenagers every single week and watch how they talk themselves into terrible mistakes just to feel wanted.</div>
+  <div class="cue-zh">↳ 那能一样吗！你那时候二十岁，念着医学院，至少有前途！再说了我是心理咨询师，我每周都面对面听着青春期孩子怎么为了讨好别人，给自己找借口犯下大错。</div>
+</div>
+<div class="dlg-card role-focus" style="--role-color:#2563eb" id="line-17" data-card-key="line-17">
+  <div class="card-meta">
+    <div class="badges">
+      <span class="badge badge-role">#03 · S01</span>
+      <span class="badge badge-stage">温和一笑，走过来把手搭在她肩上</span>
+    </div>
+    <span class="badge badge-tech">全剧 #17 | 19.1s</span>
+  </div>
+  <div class="en-text" title="点击可单独显示/隐藏英文" onclick="toggleSingleMask(this)">How many teens have you treated, Eva? Dozens. Half of them still send you thank-you cards at Christmas because you actually listen to them without panicking. Try to bring ten percent of that calm to your own daughter. Sofia is going through the drama of leaving the family unit. Let’s allow her to grow up without turning every Friday night into guerrilla warfare.</div>
+  <div class="zh-text">↳ 你接诊过多少青春期孩子了伊娃？几十个了吧。有一半圣诞节还给你寄感谢卡，就是因为你听他们说话时不慌不躁。对你自己女儿，拿出那份冷静的十分之一好不好？索菲亚正经历脱离原生家庭的必经阵痛，别把每个周五晚上都搞成游击战。</div>
+  <div class="card-controls">
+    <button type="button" class="ctrl-btn play-btn" data-key="line-17" data-dur="（19.1s）" onclick="toggleSinglePlay('line-17', '../../audio/rocco/4b46dde6b7ad.mp3', '#03 · S01（全剧 #17）')">▶ 播放（19.1s）</button>
+    <button type="button" class="ctrl-btn" onclick="startSeqFromKey('line-17')">从本句连播</button>
+    <button type="button" class="ctrl-btn loop-btn" data-key="line-17" onclick="toggleLineLoop('line-17')">循环：关</button>
+  </div>
+</div><div class="followup-box">👀 下句衔接：EVA / 伊娃（Caroline）→「我妈以前是卖菜的——不对，你妈才是！我妈开干洗店，当年我搬出去她差点都没发现，估计还问“伊娃呢？去图书馆了吗？”也许我是太操心，不想让索菲亚觉得自己不...」</div>
+<div class="cue-box" data-card-key="cue-18">
+  <div class="cue-head">
+    <span>📢 接词 Cue — EVA / 伊娃（Caroline）</span>
+    
+  </div>
+  <div>My mother was a greengrocer—Wait, no, yours was! Mine ran the dry cleaner’s and barely noticed when I moved out; she probably asked, &#x27;Where’s Eva? Has she gone to the library?&#x27; Maybe I’m overcompensating because I never wanted Sofia to feel invisible. Speaking of invisible—where were you yesterday afternoon? The hospital receptionist said your surgery list ended at two.</div>
+  <div class="cue-zh">↳ 我妈以前是卖菜的——不对，你妈才是！我妈开干洗店，当年我搬出去她差点都没发现，估计还问“伊娃呢？去图书馆了吗？”也许我是太操心，不想让索菲亚觉得自己不被在乎。*（瞥了一眼时钟，语气又紧起来）*说到不被在乎——你昨天下午去哪儿了？医院前台说你两点就下手术台了。</div>
+</div>
+<div class="dlg-card role-focus" style="--role-color:#2563eb" id="line-19" data-card-key="line-19">
+  <div class="card-meta">
+    <div class="badges">
+      <span class="badge badge-role">#04 · S01</span>
+      <span class="badge badge-stage">手顿了一秒，随即自然地拿起开瓶器</span>
+    </div>
+    <span class="badge badge-tech">全剧 #19 | 9.6s</span>
+  </div>
+  <div class="en-text" title="点击可单独显示/隐藏英文" onclick="toggleSingleMask(this)">Department ethics committee meeting. Two hours of administrators arguing over consent-form fonts. Thrilling stuff—I didn’t want to bore you at dinner.</div>
+  <div class="zh-text">↳ 科室伦理委员会例会。一群行政人员为了知情同意书的字号吵了两小时。无聊透顶——晚饭时就没拿这事烦你。</div>
+  <div class="card-controls">
+    <button type="button" class="ctrl-btn play-btn" data-key="line-19" data-dur="（9.6s）" onclick="toggleSinglePlay('line-19', '../../audio/rocco/5857ddce8233.mp3', '#04 · S01（全剧 #19）')">▶ 播放（9.6s）</button>
+    <button type="button" class="ctrl-btn" onclick="startSeqFromKey('line-19')">从本句连播</button>
+    <button type="button" class="ctrl-btn loop-btn" data-key="line-19" onclick="toggleLineLoop('line-19')">循环：关</button>
+  </div>
+</div><div class="followup-box">👀 下句衔接：EVA / 伊娃（Caroline）→「行吧。别对我说教了，赶紧帮我摆前菜。今晚主题要高级——“追寻品味”。真材实料、真诚聊天，不带工作焦虑，而且客人一按门铃咱俩就不许吵。」</div>
+<div class="cue-box" data-card-key="cue-20">
+  <div class="cue-head">
+    <span>📢 接词 Cue — EVA / 伊娃（Caroline）</span>
+    
+  </div>
+  <div>Fine. Just stop lecturing me and help plate the starters. Tonight is supposed to feel curated—&#x27;In Pursuit of Taste.&#x27; Real food, real conversation, no work stress, and absolutely no fighting once they ring the bell.</div>
+  <div class="cue-zh">↳ 行吧。别对我说教了，赶紧帮我摆前菜。今晚主题要高级——“追寻品味”。真材实料、真诚聊天，不带工作焦虑，而且客人一按门铃咱俩就不许吵。</div>
+</div>
+<div class="dlg-card role-focus" style="--role-color:#2563eb" id="line-21" data-card-key="line-21">
+  <div class="card-meta">
+    <div class="badges">
+      <span class="badge badge-role">#05 · S01</span>
+      <span class="badge badge-stage">轻笑，开红酒，倒出两小口试酒</span>
+    </div>
+    <span class="badge badge-tech">全剧 #21 | 8.0s</span>
+  </div>
+  <div class="en-text" title="点击可单独显示/隐藏英文" onclick="toggleSingleMask(this)">Yes, ma’am. High taste, my mother’s eggplant patties, and zero family drama. Just like a glossy magazine spread.</div>
+  <div class="zh-text">↳ 遵命长官。高端品味，配我妈传下来的煎茄饼，零家庭狗血。简直跟时尚杂志摆拍一模一样。</div>
+  <div class="card-controls">
+    <button type="button" class="ctrl-btn play-btn" data-key="line-21" data-dur="（8.0s）" onclick="toggleSinglePlay('line-21', '../../audio/rocco/5b271fdd1e48.mp3', '#05 · S01（全剧 #21）')">▶ 播放（8.0s）</button>
+    <button type="button" class="ctrl-btn" onclick="startSeqFromKey('line-21')">从本句连播</button>
+    <button type="button" class="ctrl-btn loop-btn" data-key="line-21" onclick="toggleLineLoop('line-21')">循环：关</button>
+  </div>
+</div><div class="followup-box">👀 下句衔接：EVA / 伊娃（Caroline）→「“嘿，助手——提醒我八点十五摆前菜，把餐厅吊灯调暗到百分之四十，再放点‘安静、温暖但不无聊’的音乐。”*（手机轻轻应了一声）*看见没？它管计时、灯光和...」</div>
+<div class="cue-box" data-card-key="cue-22">
+  <div class="cue-head">
+    <span>📢 接词 Cue — EVA / 伊娃（Caroline）</span>
+    
+  </div>
+  <div>&quot;Hey, Assistant—remind me to plate the starters at eight-fifteen, dim the dining pendant to forty percent, and queue up something quiet, warm, and not boring.&quot; See? It runs the timers, the lighting, and the playlist so I don’t lose my mind. The taste is mine—it’s a tool, not the chef.</div>
+  <div class="cue-zh">↳ “嘿，助手——提醒我八点十五摆前菜，把餐厅吊灯调暗到百分之四十，再放点‘安静、温暖但不无聊’的音乐。”*（手机轻轻应了一声）*看见没？它管计时、灯光和歌单，省得我手忙脚乱。品味是我的——它只是工具，又不是主厨。</div>
+</div>
+<div class="dlg-card role-focus" style="--role-color:#2563eb" id="line-23" data-card-key="line-23">
+  <div class="card-meta">
+    <div class="badges">
+      <span class="badge badge-role">#06 · S01</span>
+      <span class="badge badge-stage">边倒酒边不紧不慢地挑眉</span>
+    </div>
+    <span class="badge badge-tech">全剧 #23 | 12.4s</span>
+  </div>
+  <div class="en-text" title="点击可单独显示/隐藏英文" onclick="toggleSingleMask(this)">You’re curating the entire human evening with a machine, Eva—and the printed card on every plate says &#x27;In Pursuit of Taste.&#x27; Forgive me if I wait to judge until I taste the eggplant.</div>
+  <div class="zh-text">↳ 你拿台机器把整场人类晚宴全策展完了啊伊娃，而每个盘子前的桌卡还写着“追寻品味”。请原谅我等亲自尝完煎茄饼再给打分。</div>
+  <div class="card-controls">
+    <button type="button" class="ctrl-btn play-btn" data-key="line-23" data-dur="（12.4s）" onclick="toggleSinglePlay('line-23', '../../audio/rocco/697b00549a6f.mp3', '#06 · S01（全剧 #23）')">▶ 播放（12.4s）</button>
+    <button type="button" class="ctrl-btn" onclick="startSeqFromKey('line-23')">从本句连播</button>
+    <button type="button" class="ctrl-btn loop-btn" data-key="line-23" onclick="toggleLineLoop('line-23')">循环：关</button>
+  </div>
+</div><div class="followup-box">👀 下句衔接：SOFIA / 索菲亚【线上\#1】（Yellow）→「爸，我出门啦。抱歉今晚又惹妈焦虑了——我发誓我真的先去奇卡家，行吧？千万别让她吃甜点时把我的隐私抖落给全桌人听。晚饭要是冷场记得发消息给我。爱你！」</div>
+<div class="cue-box" data-card-key="cue-25">
+  <div class="cue-head">
+    <span>📢 接词 Cue — EVA / 伊娃（Caroline）</span>
+    
+  </div>
+  <div>Notice how she always leaves messages for you on my phone—as if I’m just your personal voicemail. That’s them! Wipe that smug grin off your face and put on your host smile.</div>
+  <div class="cue-zh">↳ 瞧见没，拿我手机发语音也是找你——合着我就只是你的私人语音信箱。*（门铃响起）*人来了！收起你那副得意表情，挂上男主人微笑！</div>
+</div>
+<div class="dlg-card role-focus" style="--role-color:#2563eb" id="line-26" data-card-key="line-26">
+  <div class="card-meta">
+    <div class="badges">
+      <span class="badge badge-role">#07 · S01</span>
+      <span class="badge badge-stage">端起煎茄饼盘子，顺手替伊娃理了理耳边碎发，语气温和却意味深长</span>
+    </div>
+    <span class="badge badge-tech">全剧 #26 | 10.0s</span>
+  </div>
+  <div class="en-text" title="点击可单独显示/隐藏英文" onclick="toggleSingleMask(this)">Smile’s on, Eva. Just remember—we invited six old friends for dinner, not a panel of critics. Try to actually enjoy tonight instead of directing it.</div>
+  <div class="zh-text">↳ 微笑挂上了，伊娃。只是记住——咱们请的是六个老朋友来吃饭，不是请评审团来打分。试着真正享受今晚，别光顾着导演全场。</div>
+  <div class="card-controls">
+    <button type="button" class="ctrl-btn play-btn" data-key="line-26" data-dur="（10.0s）" onclick="toggleSinglePlay('line-26', '../../audio/rocco/0a5aa6926f3d.mp3', '#07 · S01（全剧 #26）')">▶ 播放（10.0s）</button>
+    <button type="button" class="ctrl-btn" onclick="startSeqFromKey('line-26')">从本句连播</button>
+    <button type="button" class="ctrl-btn loop-btn" data-key="line-26" onclick="toggleLineLoop('line-26')">循环：关</button>
+  </div>
+</div><div class="followup-box">👀 下句衔接：EVA / 伊娃（Caroline）→「小心点罗科——再这么说下去，别人还真以为你多爱办聚会呢。快去开门吧！」</div>
+</section>
+<section class="scene" id="S02">
+  <div class="scene-header">
+    <h2>第二场 — “追寻品味”与摆下黑匣子（约8–9.5分钟）</h2>
+    <div class="scene-loc">场景地点：〔内〕民宿餐厅（主桌）</div>
+  </div>
+  
+<div class="cue-box" data-card-key="cue-43">
+  <div class="cue-head">
+    <span>📢 接词 Cue — COSIMO / 科西莫（Rhett）</span>
+    <button type="button" class="ctrl-btn mini-btn play-btn" data-key="cue-43" data-dur="（36.8s）" onclick="toggleCuePlay('cue-43', '../../audio/cosimo/b78dbed8502f.mp3', '接词：COSIMO（Rhett）')">▶ 听接词（36.8s）</button>
+  </div>
+  <div>Hey, my decks get busy investors into the room! Nobody reads a forty-page legal memo anymore, Leo—they want speed, narrative, and momentum. Look, you lawyers and surgeons are just panicking because the old career playbook is dead. For fifty years, the golden rule was narrow tunnel vision: being a doctor wasn’t enough—you had to be a cardiologist, then an interventional cardiac surgeon. Go deeper and deeper until you’re the only person in the zip code who knows one tiny valve. Sound familiar, Rocco?</div>
+  <div class="cue-zh">↳ 喂，我那 PPT 能把忙得脚不沾地的投资人约进会议室！现在没人看四十页的法律备忘录了里奥——大家要的是速度、故事和势头。说白了，你们律师和医生就是怕旧铁饭碗碎了。过去五十年，黄金法则就是死磕单一赛道：当医生不够，得专攻心脏科，还得专攻介入心外科，越挖越窄，直到全区只有你懂那一个瓣膜。是不是很耳熟啊罗科？</div>
+</div>
+<div class="dlg-card role-focus" style="--role-color:#2563eb" id="line-44" data-card-key="line-44">
+  <div class="card-meta">
+    <div class="badges">
+      <span class="badge badge-role">#08 · S02</span>
+      <span class="badge badge-stage">举起酒杯，冷幽默地看着科西莫</span>
+    </div>
+    <span class="badge badge-tech">全剧 #44 | 24.7s</span>
+  </div>
+  <div class="en-text" title="点击可单独显示/隐藏英文" onclick="toggleSingleMask(this)">Guilty as charged. Yes, I spent fifteen years learning how not to ruin someone’s face on an operating table—funny enough, patients tend to prefer a guy who obsessed over facial nerves rather than a &#x27;storyteller.&#x27; Forgive me if I didn’t take a minor in growth hacking, unlike a finance guy suddenly reading retail blogs and calling himself an AI strategist!</div>
+  <div class="zh-text">↳ 我认领。没错，我花了十五年练手艺，好不在手术台上把人整毁容——说来也巧，病人躺上手术台时，还是更偏爱死磕面部神经的医生，而不是“会讲故事的人”。抱歉我当年没去辅修增长黑客，不像某些搞金融的突然看了几篇零售博客，就管自己叫 AI 战略顾问了！</div>
+  <div class="card-controls">
+    <button type="button" class="ctrl-btn play-btn" data-key="line-44" data-dur="（24.7s）" onclick="toggleSinglePlay('line-44', '../../audio/rocco/8b5a6fd8e526.mp3', '#08 · S02（全剧 #44）')">▶ 播放（24.7s）</button>
+    <button type="button" class="ctrl-btn" onclick="startSeqFromKey('line-44')">从本句连播</button>
+    <button type="button" class="ctrl-btn loop-btn" data-key="line-44" onclick="toggleLineLoop('line-44')">循环：关</button>
+  </div>
+</div><div class="followup-box">👀 下句衔接：BIANCA / 比安卡（Issy）→「别炸毛嘛罗科，又没人说深度专业没用！干我们兽医这行，当然离不开临床精准度——总不能靠“感觉”看心脏彩超吧。但那句老话能流传下来是有道理的：“手里只有锤...」</div>
+<div class="cue-box" data-card-key="cue-49">
+  <div class="cue-head">
+    <span>📢 接词 Cue — COSIMO / 科西莫（Rhett）</span>
+    <button type="button" class="ctrl-btn mini-btn play-btn" data-key="cue-49" data-dur="（14.6s）" onclick="toggleCuePlay('cue-49', '../../audio/cosimo/67cdf3fb09f9.mp3', '接词：COSIMO（Rhett）')">▶ 听接词（14.6s）</button>
+  </div>
+  <div>Because forty fast drafts let you test what lands in the real market, Carlotta! Look, I’m not saying machines have a soul—I’m saying if you refuse to use the fastest engine on the road, don’t act surprised when somebody passes you.</div>
+  <div class="cue-zh">↳ 因为四十版快稿能帮你立刻测出市场买不买账啊卡洛塔！听着，我又不是说机器有灵魂——我是说，如果路上最快的引擎摆在眼前你偏不用，被别人超车时就别装惊讶。</div>
+</div>
+<div class="dlg-card role-focus" style="--role-color:#2563eb" id="line-50" data-card-key="line-50">
+  <div class="card-meta">
+    <div class="badges">
+      <span class="badge badge-role">#09 · S02</span>
+      <span class="badge badge-stage">慢悠悠夹了一块茄饼，顺手把桌边粘着15欧元价签的软木塞轻推到科西莫面前，眼神带着笑意</span>
+    </div>
+    <span class="badge badge-tech">全剧 #50 | 7.1s</span>
+  </div>
+  <div class="en-text" title="点击可单独显示/隐藏英文" onclick="toggleSingleMask(this)">Spoken like a man who peeled the fifteen-euro price tag off a wine bottle, stuck it under the cork, and called it &#x27;storytelling.&#x27;</div>
+  <div class="zh-text">↳ 这话听着真像一个刚把十五欧价签从红酒瓶上撕下来粘在瓶塞底下，还管这叫“讲故事”的人说的。</div>
+  <div class="card-controls">
+    <button type="button" class="ctrl-btn play-btn" data-key="line-50" data-dur="（7.1s）" onclick="toggleSinglePlay('line-50', '../../audio/rocco/7ace12d8f954.mp3', '#09 · S02（全剧 #50）')">▶ 播放（7.1s）</button>
+    <button type="button" class="ctrl-btn" onclick="startSeqFromKey('line-50')">从本句连播</button>
+    <button type="button" class="ctrl-btn loop-btn" data-key="line-50" onclick="toggleLineLoop('line-50')">循环：关</button>
+  </div>
+</div><div class="followup-box">👀 下句衔接：CARLOTTA / 卡洛塔（Dwhite）→「行了里奥，我们都知道你不可替代，不然复活节以来咱们哪能九点前见不着你人影。说到“品味”、判断力和担当，咱们能别像录商业播客似的，聊点真实生活吗？你们听...」</div>
+<div class="cue-box" data-card-key="cue-52">
+  <div class="cue-head">
+    <span>📢 接词 Cue — BIANCA / 比安卡（Issy）</span>
+    <button type="button" class="ctrl-btn mini-btn play-btn" data-key="cue-52" data-dur="（6.5s）" onclick="toggleCuePlay('cue-52', '../../audio/bianca/73826e48248c.mp3', '接词：BIANCA（Issy）')">▶ 听接词（6.5s）</button>
+  </div>
+  <div>Wait—Diego and Chiara?! They were practically inseparable at our wedding three months ago! What happened?</div>
+  <div class="cue-zh">↳ 等等——迭戈和琪亚拉？！三个月前在我俩婚礼上他们还腻得跟连体婴似的！怎么回事？</div>
+</div>
+<div class="dlg-card role-focus" style="--role-color:#2563eb" id="line-53" data-card-key="line-53">
+  <div class="card-meta">
+    <div class="badges">
+      <span class="badge badge-role">#10 · S02</span>
+      <span class="badge badge-stage">轻声，带着一丝无奈的调侃</span>
+    </div>
+    <span class="badge badge-tech">全剧 #53 | 13.4s</span>
+  </div>
+  <div class="en-text" title="点击可单独显示/隐藏英文" onclick="toggleSingleMask(this)">A twenty-two-year-old girlfriend, right? Poor guy—at forty-five, now he’s stuck pretending to like hyper-pop, watching reality talent shows, and drinking warm beer at standing-room concerts until two in the morning.</div>
+  <div class="zh-text">↳ 找了个二十二岁的小姑娘对吧？可怜啊，四十五岁的人了，以后得装作喜欢电音、陪着看选秀综艺，还得在没座位的演唱会上喝温啤酒熬到凌晨两点。</div>
+  <div class="card-controls">
+    <button type="button" class="ctrl-btn play-btn" data-key="line-53" data-dur="（13.4s）" onclick="toggleSinglePlay('line-53', '../../audio/rocco/862188d09bb2.mp3', '#10 · S02（全剧 #53）')">▶ 播放（13.4s）</button>
+    <button type="button" class="ctrl-btn" onclick="startSeqFromKey('line-53')">从本句连播</button>
+    <button type="button" class="ctrl-btn loop-btn" data-key="line-53" onclick="toggleLineLoop('line-53')">循环：关</button>
+  </div>
+</div><div class="followup-box">👀 下句衔接：BIANCA / 比安卡（Issy）→「等等——你居然在这儿把他讲成受害者？琪亚拉到底怎么发现的？」</div>
+<div class="cue-box" data-card-key="cue-67">
+  <div class="cue-head">
+    <span>📢 接词 Cue — PEPPE / 佩佩（Barry）</span>
+    <button type="button" class="ctrl-btn mini-btn play-btn" data-key="cue-67" data-dur="（10.6s）" onclick="toggleCuePlay('cue-67', '../../audio/peppe/8f45afb3731d.mp3', '接词：PEPPE（Barry）')">▶ 听接词（10.6s）</button>
+  </div>
+  <div>Wait—nobody ever texts me on Friday nights anyway, except gym promos... so I guess I’m harmless. Though Rocco looks like he’s about to call an ambulance.</div>
+  <div class="cue-zh">↳ 那个——反正周五晚上也没人给我发消息，除了健身房促销……所以我应该挺无害的。不过看罗科那脸色，好像随时准备叫救护车。</div>
+</div>
+<div class="dlg-card role-focus" style="--role-color:#2563eb" id="line-68" data-card-key="line-68">
+  <div class="card-meta">
+    <div class="badges">
+      <span class="badge badge-role">#11 · S02</span>
+      <span class="badge badge-stage">冷静、严肃地放下酒杯，声音不高却压住全桌</span>
+    </div>
+    <span class="badge badge-tech">全剧 #68 | 31.3s</span>
+  </div>
+  <div class="en-text" title="点击可单独显示/隐藏英文" onclick="toggleSingleMask(this)">Listen to me, Eva. Drop this idea right now. Why put a loaded gun in the middle of the dinner table? Look around this room—we care about each other, we’ve survived twenty years of weddings, funerals, and bad haircuts together. Every single one of us has private corners we keep to ourselves—not because we’re monsters, just because we’re fragile, imperfect human beings. Once you crack open that black box tonight, you can never put the pieces back inside.</div>
+  <div class="zh-text">↳ 听我说伊娃，打住这个念头。好端端干嘛往餐桌正中间放一把上膛的枪？看看屋里这些人——我们彼此关心，一起走过了二十年的婚礼、葬礼和各种糟糕发型。在座每个人心里都有点不想摊开的小角落——不是因为多坏，只是因为人本来就脆弱、就不完美。黑匣子今晚一旦撬开，碎片就再也拼不回去了。</div>
+  <div class="card-controls">
+    <button type="button" class="ctrl-btn play-btn" data-key="line-68" data-dur="（31.3s）" onclick="toggleSinglePlay('line-68', '../../audio/rocco/aa6e6da9979b.mp3', '#11 · S02（全剧 #68）')">▶ 播放（31.3s）</button>
+    <button type="button" class="ctrl-btn" onclick="startSeqFromKey('line-68')">从本句连播</button>
+    <button type="button" class="ctrl-btn loop-btn" data-key="line-68" onclick="toggleLineLoop('line-68')">循环：关</button>
+  </div>
+</div><div class="followup-box">👀 下句衔接：EVA / 伊娃（Caroline）→「说得多大义凛然、多体贴啊罗科。差点让我忘了你最近在家有多沉默。当着大家的面老实告诉我——你是怕我从你手机里翻出什么，还是怕你自己从我手机里看到什么？」</div>
+<div class="cue-box" data-card-key="cue-69">
+  <div class="cue-head">
+    <span>📢 接词 Cue — EVA / 伊娃（Caroline）</span>
+    
+  </div>
+  <div>Such a noble, protective speech, Rocco. Almost makes me forget how quiet you’ve been lately. Tell me honestly—in front of everyone—are you really worried about what I’ll find on your phone, or are you actually terrified of what you might find on mine?</div>
+  <div class="cue-zh">↳ 说得多大义凛然、多体贴啊罗科。差点让我忘了你最近在家有多沉默。当着大家的面老实告诉我——你是怕我从你手机里翻出什么，还是怕你自己从我手机里看到什么？</div>
+</div>
+<div class="dlg-card role-focus" style="--role-color:#2563eb" id="line-70" data-card-key="line-70">
+  <div class="card-meta">
+    <div class="badges">
+      <span class="badge badge-role">#12 · S02</span>
+      <span class="badge badge-stage">目光锁住她，低声，带着深沉的疲惫</span>
+    </div>
+    <span class="badge badge-tech">全剧 #70 | 8.7s</span>
+  </div>
+  <div class="en-text" title="点击可单独显示/隐藏英文" onclick="toggleSingleMask(this)">I’m worried that none of us are as brave—or as honest—as we pretend to be when the lights finally turn on.</div>
+  <div class="zh-text">↳ 我只是担心，真把灯全打开的时候，在座没一个人有自己以为的那么勇敢、那么经得起检验。</div>
+  <div class="card-controls">
+    <button type="button" class="ctrl-btn play-btn" data-key="line-70" data-dur="（8.7s）" onclick="toggleSinglePlay('line-70', '../../audio/rocco/63e7b3ad58a5.mp3', '#12 · S02（全剧 #70）')">▶ 播放（8.7s）</button>
+    <button type="button" class="ctrl-btn" onclick="startSeqFromKey('line-70')">从本句连播</button>
+    <button type="button" class="ctrl-btn loop-btn" data-key="line-70" onclick="toggleLineLoop('line-70')">循环：关</button>
+  </div>
+</div><div class="followup-box">👀 下句衔接：CARLOTTA / 卡洛塔（Dwhite）→「瞧这七台手机躺在烛光底下，跟七颗小地雷似的。说真的，我心率直接翻倍了。那咱们先当十秒钟律师把规则捋清——到底算哪些？微信、短信、邮件，连系统推送和日程...」</div>
+</section>
+<section class="scene" id="S03">
+  <div class="scene-header">
+    <h2>第三场 — 厨房换机与索菲亚来电（约5.5–6.5分钟）</h2>
+    <div class="scene-loc">场景地点：〔内〕餐厅 → 厨房 ／ 阳台门口</div>
+  </div>
+  
+<div class="cue-box" data-card-key="cue-78">
+  <div class="cue-head">
+    <span>📢 接词 Cue — BIANCA / 比安卡（Issy）</span>
+    <button type="button" class="ctrl-btn mini-btn play-btn" data-key="cue-78" data-dur="（6.0s）" onclick="toggleCuePlay('cue-78', '../../audio/bianca/16bb7326dff8.mp3', '接词：BIANCA（Issy）')">▶ 听接词（6.0s）</button>
+  </div>
+  <div>Flawless and completely empty. It sounds like a boutique hotel brochure reading itself aloud in an elevator.</div>
+  <div class="cue-zh">↳ 完美，却空无一物。听着就像一本精品酒店宣传册在电梯里自言自语。</div>
+</div>
+<div class="dlg-card role-focus" style="--role-color:#2563eb" id="line-79" data-card-key="line-79">
+  <div class="card-meta">
+    <div class="badges">
+      <span class="badge badge-role">#13 · S03</span>
+      <span class="badge badge-stage">端起酒杯抿了一口，嘴角微扬</span>
+    </div>
+    <span class="badge badge-tech">全剧 #79 | 7.4s</span>
+  </div>
+  <div class="en-text" title="点击可单独显示/隐藏英文" onclick="toggleSingleMask(this)">Go on, Peppe, ask it one more thing—ask it how to survive dinner with old friends when everyone is hiding a secret.</div>
+  <div class="zh-text">↳ 继续啊佩佩，再问它一句——问它如果一桌老朋友人人心里都藏着秘密，这顿饭怎么熬过去。</div>
+  <div class="card-controls">
+    <button type="button" class="ctrl-btn play-btn" data-key="line-79" data-dur="（7.4s）" onclick="toggleSinglePlay('line-79', '../../audio/rocco/d44877701cfa.mp3', '#13 · S03（全剧 #79）')">▶ 播放（7.4s）</button>
+    <button type="button" class="ctrl-btn" onclick="startSeqFromKey('line-79')">从本句连播</button>
+    <button type="button" class="ctrl-btn loop-btn" data-key="line-79" onclick="toggleLineLoop('line-79')">循环：关</button>
+  </div>
+</div><div class="followup-box">👀 下句衔接：AI ASSISTANT / AI助手【合成语音】（Demi）→「“建立清晰的沟通规范，践行不带评判的积极倾听，并牢记健康的透明度能够增强长期的人际信任。”」</div>
+<div class="cue-box" data-card-key="cue-95">
+  <div class="cue-head">
+    <span>📢 接词 Cue — EVA / 伊娃（Caroline）</span>
+    
+  </div>
+  <div>It’s Sofia. Don’t you dare decline it, Rocco. Put it on speaker—rules are rules.</div>
+  <div class="cue-zh">↳ 是索菲亚。罗科你敢挂掉试试。开免提——说好按规矩来。</div>
+</div>
+<div class="dlg-card role-focus" style="--role-color:#2563eb" id="line-96" data-card-key="line-96">
+  <div class="card-meta">
+    <div class="badges">
+      <span class="badge badge-role">#14 · S03</span>
+      <span class="badge badge-stage">淡定按下免提，眼神温柔</span>
+    </div>
+    <span class="badge badge-tech">全剧 #96 | 3.6s</span>
+  </div>
+  <div class="en-text" title="点击可单独显示/隐藏英文" onclick="toggleSingleMask(this)">Relax, Eva. Hey, kiddo. Everything okay out there?</div>
+  <div class="zh-text">↳ 放轻松伊娃。喂闺女，外面一切都好吗？</div>
+  <div class="card-controls">
+    <button type="button" class="ctrl-btn play-btn" data-key="line-96" data-dur="（3.6s）" onclick="toggleSinglePlay('line-96', '../../audio/rocco/f054fce21f6a.mp3', '#14 · S03（全剧 #96）')">▶ 播放（3.6s）</button>
+    <button type="button" class="ctrl-btn" onclick="startSeqFromKey('line-96')">从本句连播</button>
+    <button type="button" class="ctrl-btn loop-btn" data-key="line-96" onclick="toggleLineLoop('line-96')">循环：关</button>
+  </div>
+</div><div class="followup-box">👀 下句衔接：SOFIA / 索菲亚【线上\#1】（Yellow）→「爸……你是一个人吗？现在方便聊一分钟吗？那个，我正坐在奇卡家阳台上，因为实在不知道还能打给谁。格雷戈里奥刚说他爸妈整个周末都不在家，问我今晚要不要去他...」</div><div class="block block-note">伊娃瞬间僵住，双手紧紧捂住嘴，眼泪一下子涌出来；卡洛塔和比安卡屏住呼吸，全桌人一动不动。</div>
+<div class="cue-box" data-card-key="cue-97">
+  <div class="cue-head">
+    <span>📢 接词 Cue — SOFIA / 索菲亚【线上\#1】（Yellow）</span>
+    
+  </div>
+  <div>Hey, Dad... are you alone? Can you talk for a minute? Look, I’m sitting on Chicca’s balcony right now because I didn’t know who else to call. Gregorio just told me his parents are out of town for the whole weekend, and... he asked if I want to come over and stay at his place tonight. All my friends act like it’s no big deal, and I really like him, Dad, I swear. I just—my stomach feels like it’s full of rocks. I’m scared if I say no he’ll think I’m a baby and lose interest... What should I do?</div>
+  <div class="cue-zh">↳ 爸……你是一个人吗？现在方便聊一分钟吗？那个，我正坐在奇卡家阳台上，因为实在不知道还能打给谁。格雷戈里奥刚说他爸妈整个周末都不在家，问我今晚要不要去他家住。我身边朋友都说这没什么大不了的，而且我真的很喜欢他，爸，我发誓。可我就是……胃里像压了块石头似的发紧。我怕说不去他会觉得我幼稚、嫌我无趣……我该怎么办呀？</div>
+</div>
+<div class="dlg-card role-focus" style="--role-color:#2563eb" id="line-98" data-card-key="line-98">
+  <div class="card-meta">
+    <div class="badges">
+      <span class="badge badge-role">#15 · S03</span>
+      <span class="badge badge-stage">柔和、沉稳、不紧不慢——满是父亲的温暖，丝毫不在意旁人目光</span>
+    </div>
+    <span class="badge badge-tech">全剧 #98 | 25.2s</span>
+  </div>
+  <div class="en-text" title="点击可单独显示/隐藏英文" onclick="toggleSingleMask(this)">Listen to me, Sofia. First of all, I’m really glad you called me, and I’m proud of you for stopping to think instead of rushing—this is a big moment in your life, and it belongs only to you. Never, ever do something just because your friends brag about it, or because you feel pressured, or because you’re afraid a boy will walk away. If a boy loses interest just because you need more time, then trust me, he isn’t worth your Friday night.</div>
+  <div class="zh-text">↳ 听我说索菲亚。首先，爸爸特别高兴你打给我，也为你能停下来想一想而不是稀里糊涂往前冲感到骄傲——这是你人生中很重要的一步，只属于你自己。千万不要因为朋友炫耀、觉得有压力、或者怕男生转身离开就勉强自己。如果一个男生只因为你需要多一点时间就失去兴趣，相信爸爸，他不值得你浪费一个周五晚上。</div>
+  <div class="card-controls">
+    <button type="button" class="ctrl-btn play-btn" data-key="line-98" data-dur="（25.2s）" onclick="toggleSinglePlay('line-98', '../../audio/rocco/393dc9eecc51.mp3', '#15 · S03（全剧 #98）')">▶ 播放（25.2s）</button>
+    <button type="button" class="ctrl-btn" onclick="startSeqFromKey('line-98')">从本句连播</button>
+    <button type="button" class="ctrl-btn loop-btn" data-key="line-98" onclick="toggleLineLoop('line-98')">循环：关</button>
+  </div>
+</div><div class="followup-box">👀 下句衔接：SOFIA / 索菲亚【线上\#1】（Yellow）→「嗯……我大概只是不想搞砸今晚的气氛。」</div>
+<div class="cue-box" data-card-key="cue-99">
+  <div class="cue-head">
+    <span>📢 接词 Cue — SOFIA / 索菲亚【线上\#1】（Yellow）</span>
+    
+  </div>
+  <div>Yeah... I guess I just didn’t want to ruin the night.</div>
+  <div class="cue-zh">↳ 嗯……我大概只是不想搞砸今晚的气氛。</div>
+</div>
+<div class="dlg-card role-focus" style="--role-color:#2563eb" id="line-100" data-card-key="line-100">
+  <div class="card-meta">
+    <div class="badges">
+      <span class="badge badge-role">#16 · S03</span>
+      <span class="badge badge-stage">温柔一笑，声音像一只稳稳托住她的手</span>
+    </div>
+    <span class="badge badge-tech">全剧 #100 | 32.0s</span>
+  </div>
+  <div class="en-text" title="点击可单独显示/隐藏英文" onclick="toggleSingleMask(this)">If you feel genuinely ready, and you feel proud, safe, and happy with him—then it’s your decision, and I’ll respect it. Wait—if there’s even one tiny voice inside your stomach whispering &#x27;not yet,&#x27; then listen to that voice and wait until tomorrow, or next month, whenever you know you won’t regret it. I trust your judgment, kiddo. Call me anytime—midnight, two a.m., whenever—if you want a ride home. No lectures, no interrogation, just me and the car.</div>
+  <div class="zh-text">↳ 如果你发自内心觉得自己准备好了，跟他在一起觉得安心、骄傲、快乐——那是你的选择，爸爸尊重你。可只要心里哪怕有一丁点声音悄悄说“再等等”，就听从那个声音，等到明天，或者下个月，等到你确定绝不会后悔的那天。我信任你的判断，闺女。不管几点——半夜十二点还是凌晨两点——随时想回家就叫我接你。不说教、不盘问，只有我和车在楼下等你。</div>
+  <div class="card-controls">
+    <button type="button" class="ctrl-btn play-btn" data-key="line-100" data-dur="（32.0s）" onclick="toggleSinglePlay('line-100', '../../audio/rocco/ac0570853cc3.mp3', '#16 · S03（全剧 #100）')">▶ 播放（32.0s）</button>
+    <button type="button" class="ctrl-btn" onclick="startSeqFromKey('line-100')">从本句连播</button>
+    <button type="button" class="ctrl-btn loop-btn" data-key="line-100" onclick="toggleLineLoop('line-100')">循环：关</button>
+  </div>
+</div><div class="followup-box">👀 下句衔接：SOFIA / 索菲亚【线上\#1】（Yellow）→「谢谢爸爸，真的……感觉自己终于能喘过气来了。我今晚就留宿奇卡家了。晚点给你发消息，爱你。」</div>
+<div class="cue-box" data-card-key="cue-104">
+  <div class="cue-head">
+    <span>📢 接词 Cue — EVA / 伊娃（Caroline）</span>
+    
+  </div>
+  <div>Why didn’t she call me? I’m her mother... I spend all day helping other people’s daughters feel safe enough to talk.</div>
+  <div class="cue-zh">↳ 为什么她不打给我？我是她妈妈呀……我一整天都在帮别人家的女儿建立安全感，让她们敢开口说话。</div>
+</div>
+<div class="dlg-card role-focus" style="--role-color:#2563eb" id="line-105" data-card-key="line-105">
+  <div class="card-meta">
+    <div class="badges">
+      <span class="badge badge-role">#17 · S03</span>
+      <span class="badge badge-stage">轻声，并无恶意，却直戳要害</span>
+    </div>
+    <span class="badge badge-tech">全剧 #105 | 5.9s</span>
+  </div>
+  <div class="en-text" title="点击可单独显示/隐藏英文" onclick="toggleSingleMask(this)">Because she knew you’d turn a terrified seventeen-year-old girl into a clinical case study before she finished her first sentence, Eva.</div>
+  <div class="zh-text">↳ 因为她知道，在她第一句话还没说完之前，你就会把一个慌张的十七岁女孩当成临床案例来分析，伊娃。</div>
+  <div class="card-controls">
+    <button type="button" class="ctrl-btn play-btn" data-key="line-105" data-dur="（5.9s）" onclick="toggleSinglePlay('line-105', '../../audio/rocco/ab474f179d4b.mp3', '#17 · S03（全剧 #105）')">▶ 播放（5.9s）</button>
+    <button type="button" class="ctrl-btn" onclick="startSeqFromKey('line-105')">从本句连播</button>
+    <button type="button" class="ctrl-btn loop-btn" data-key="line-105" onclick="toggleLineLoop('line-105')">循环：关</button>
+  </div>
+</div><div class="followup-box">👀 下句衔接：COSIMO / 科西莫（Rhett）→「哈哈谢天谢地——安全区！朱利奥刚在群里确认明晚八点在河畔球场踢五人制足球。他说要是凑不齐人，就让我们几个包揽全场场地费。都去吧？」</div>
+</section>
+<section class="scene" id="S04">
+  <div class="scene-header">
+    <h2>第四场 — 初次震荡：前任、养老院与耳环（约5.5–6.5分钟）</h2>
+    <div class="scene-loc">场景地点：〔内〕民宿餐厅与走廊</div>
+  </div>
+  
+<div class="cue-box" data-card-key="cue-106">
+  <div class="cue-head">
+    <span>📢 接词 Cue — COSIMO / 科西莫（Rhett）</span>
+    <button type="button" class="ctrl-btn mini-btn play-btn" data-key="cue-106" data-dur="（14.7s）" onclick="toggleCuePlay('cue-106', '../../audio/cosimo/568415c9fb65.mp3', '接词：COSIMO（Rhett）')">▶ 听接词（14.7s）</button>
+  </div>
+  <div>Ah, thank God—safe territory! Giulio just confirmed five-a-side football tomorrow night at eight at the riverside turf. He says if we don’t bring a full squad he’s making us pay for the whole pitch. Are we in?</div>
+  <div class="cue-zh">↳ 哈哈谢天谢地——安全区！朱利奥刚在群里确认明晚八点在河畔球场踢五人制足球。他说要是凑不齐人，就让我们几个包揽全场场地费。都去吧？</div>
+</div>
+<div class="dlg-card role-focus" style="--role-color:#2563eb" id="line-107" data-card-key="line-107">
+  <div class="card-meta">
+    <div class="badges">
+      <span class="badge badge-role">#18 · S04</span>
+      <span class="badge badge-stage">点点头，轻敲勺子，神情稍缓</span>
+    </div>
+    <span class="badge badge-tech">全剧 #107 | 7.2s</span>
+  </div>
+  <div class="en-text" title="点击可单独显示/隐藏英文" onclick="toggleSingleMask(this)">I’m in. Looks like the rain cleared up too, and my knees could use a run after three hours of standing in surgery.</div>
+  <div class="zh-text">↳ 我去。看天气预报明天雨也停了，站了三小时手术台，正好活动活动膝盖。</div>
+  <div class="card-controls">
+    <button type="button" class="ctrl-btn play-btn" data-key="line-107" data-dur="（7.2s）" onclick="toggleSinglePlay('line-107', '../../audio/rocco/eed5c56876e5.mp3', '#18 · S04（全剧 #107）')">▶ 播放（7.2s）</button>
+    <button type="button" class="ctrl-btn" onclick="startSeqFromKey('line-107')">从本句连播</button>
+    <button type="button" class="ctrl-btn loop-btn" data-key="line-107" onclick="toggleLineLoop('line-107')">循环：关</button>
+  </div>
+</div><div class="followup-box">👀 下句衔接：LEO / 里奥（Mark）→「算我一个。八点正好——要是朱利奥又忘带分队背心，我顺手把备用的带上。」</div>
+<div class="cue-box" data-card-key="cue-112">
+  <div class="cue-head">
+    <span>📢 接词 Cue — LEO / 里奥（Mark）</span>
+    <button type="button" class="ctrl-btn mini-btn play-btn" data-key="cue-112" data-dur="（8.2s）" onclick="toggleCuePlay('cue-112', '../../audio/leo/277244b5425b.mp3', '接词：LEO（Mark）')">▶ 听接词（8.2s）</button>
+  </div>
+  <div>Come on, Peppe! You know how messy Giulio is with new football groups. He probably lost your new number when you changed phone companies last winter!</div>
+  <div class="cue-zh">↳ 啥？别胡思乱想了佩佩！你又不是不知道朱利奥每次建新赛季群有多糊涂——八成是你去年冬天换运营商时他把你新号弄丢了！</div>
+</div>
+<div class="dlg-card role-focus" style="--role-color:#2563eb" id="line-113" data-card-key="line-113">
+  <div class="card-meta">
+    <div class="badges">
+      <span class="badge badge-role">#19 · S04</span>
+      <span class="badge badge-stage">心虚地移开视线，声音低下来</span>
+    </div>
+    <span class="badge badge-tech">全剧 #113 | 13.5s</span>
+  </div>
+  <div class="en-text" title="点击可单独显示/隐藏英文" onclick="toggleSingleMask(this)">Yeah, Peppe, honestly... remember two months ago you mentioned your left knee was acting up, and you were super stressed about your job transition? Nobody wanted to pressure you into running around in the cold.</div>
+  <div class="zh-text">↳ 对呀佩佩，说实话……还记得两个月前你说左膝盖有点不舒服，又正忙着换工作的事吗？大家是不好意思催你在大冷天跑着踢球。</div>
+  <div class="card-controls">
+    <button type="button" class="ctrl-btn play-btn" data-key="line-113" data-dur="（13.5s）" onclick="toggleSinglePlay('line-113', '../../audio/rocco/b39f113a34e8.mp3', '#19 · S04（全剧 #113）')">▶ 播放（13.5s）</button>
+    <button type="button" class="ctrl-btn" onclick="startSeqFromKey('line-113')">从本句连播</button>
+    <button type="button" class="ctrl-btn loop-btn" data-key="line-113" onclick="toggleLineLoop('line-113')">循环：关</button>
+  </div>
+</div><div class="followup-box">👀 下句衔接：PEPPE / 佩佩（Barry）→「哦，我左膝盖。你们三位可真体贴啊——真巧，也没一个人发条消息问过我好没好。*（安静端起酒杯抿了一口）*算了，当我没问。祝你们明天踢得开心。」</div><div class="block block-note">里奥听到“又忘了关烧水壶”几个字明显一震，怒气瞬间泄了一半，内疚地低头盯着面前未动的餐盘，说不出话。</div>
+<div class="cue-box" data-card-key="cue-129">
+  <div class="cue-head">
+    <span>📢 接词 Cue — MOM / 里奥母亲【线上\#2 兼配】（Joni）</span>
+    <button type="button" class="ctrl-btn mini-btn play-btn" data-key="cue-129" data-dur="（18.4s）" onclick="toggleCuePlay('cue-129', '../../audio/mom/4a4fbc7c338b.mp3', '接词：MOM（Joni）')">▶ 听接词（18.4s）</button>
+  </div>
+  <div>Carlotta, sweetheart, thank you so much for the soup jars today—and thank you for not scolding me when I forgot to turn off the kettle again. Tell Leo not to work too late tonight—I’m baking his favorite lasagna this Sunday!</div>
+  <div class="cue-zh">↳ “卡洛塔好孩子，太谢谢你今天送来的汤了——也谢谢你，我又忘了关烧水壶你也没凶我。告诉里奥今晚别加班太晚，这周日我给他烤最爱的千层面！”</div>
+</div>
+<div class="dlg-card role-focus" style="--role-color:#2563eb" id="line-130" data-card-key="line-130">
+  <div class="card-meta">
+    <div class="badges">
+      <span class="badge badge-role">#20 · S04</span>
+      <span class="badge badge-stage">冷静开口，打破死寂，眼神带着过来人的体谅</span>
+    </div>
+    <span class="badge badge-tech">全剧 #130 | 15.4s</span>
+  </div>
+  <div class="en-text" title="点击可单独显示/隐藏英文" onclick="toggleSingleMask(this)">Look, both of you—caring for aging parents breaks every couple at some point, especially when memory starts slipping. It’s terrifying, and it’s exhausting. Nobody at this table gets a gold medal for pretending they don’t need help.</div>
+  <div class="zh-text">↳ 听我说，你们俩——照顾年迈的父母，哪对夫妻迟早都会被压到崩溃，尤其是老人记性开始变差的时候。既让人害怕，又让人精疲力竭。在座没人靠咬牙硬撑能拿金牌。</div>
+  <div class="card-controls">
+    <button type="button" class="ctrl-btn play-btn" data-key="line-130" data-dur="（15.4s）" onclick="toggleSinglePlay('line-130', '../../audio/rocco/bceb7086d19f.mp3', '#20 · S04（全剧 #130）')">▶ 播放（15.4s）</button>
+    <button type="button" class="ctrl-btn" onclick="startSeqFromKey('line-130')">从本句连播</button>
+    <button type="button" class="ctrl-btn loop-btn" data-key="line-130" onclick="toggleLineLoop('line-130')">循环：关</button>
+  </div>
+</div><div class="followup-box">👀 下句衔接：EVA / 伊娃（Caroline）→「罗科说得对，大家先缓口气，把火降一降。看看咱们刚才的样子——一条邮件横幅弹出来，整张桌子就炸了。也许我们都太执着于摆出一副体面、精致、无懈可击的样子，...」</div>
+</section>
+<section class="scene" id="S05">
+  <div class="scene-header">
+    <h2>第五场 — 中局失控：十点警报与 AI 捷径（约4.5–5.5分钟）</h2>
+    <div class="scene-loc">场景地点：〔内〕民宿餐厅 → 客厅沙发区</div>
+  </div>
+  
+<div class="cue-box" data-card-key="cue-141">
+  <div class="cue-head">
+    <span>📢 接词 Cue — PEPPE / 佩佩（Barry）</span>
+    <button type="button" class="ctrl-btn mini-btn play-btn" data-key="cue-141" data-dur="（23.1s）" onclick="toggleCuePlay('cue-141', '../../audio/peppe/b9cdb772230c.mp3', '接词：PEPPE（Barry）')">▶ 听接词（23.1s）</button>
+  </div>
+  <div>Wait—no, honestly, Cosimo! You guys seriously underestimate how creepy modern AI marketing has gotten! Maybe Leo clicked an automated wellness app by mistake when he was stressed at work! Seriously, big tech startups test hyper-personalized voice notifications now—they track your calendar, they see &#x27;dinner,&#x27; and they send fake affectionate nudges!</div>
+  <div class="cue-zh">↳ 哎不是——说真的科西莫！你们太小看现在 AI 营销推送有多吓人了！说不定里奥前阵子工作压力大，手滑点进哪个自动正念解压软件了呢？真的，现在科技创业公司都在测试超个性化语音提示——后台读了你的日程，看见写着“晚宴”，就自动发这种假惺惺的温柔提醒！</div>
+</div>
+<div class="dlg-card role-focus" style="--role-color:#2563eb" id="line-142" data-card-key="line-142">
+  <div class="card-meta">
+    <div class="badges">
+      <span class="badge badge-role">#21 · S05</span>
+      <span class="badge badge-stage">靠向椅背，眯起眼，鹰眼般在里奥和佩佩之间来回扫视</span>
+    </div>
+    <span class="badge badge-tech">全剧 #142 | 13.9s</span>
+  </div>
+  <div class="en-text" title="点击可单独显示/隐藏英文" onclick="toggleSingleMask(this)">Funny, Peppe. First you know every technical detail of this &#x27;wellness app,&#x27; and second—since when do you jump in to defend Leo’s love life like your own house is burning down? You’re sweating more than he is.</div>
+  <div class="zh-text">↳ 真有意思啊佩佩。第一，你对这个“解压软件”的技术细节门儿清；第二——你什么时候替里奥的私生活辩护得跟自己家着火似的？你脑门上的汗比他还多。</div>
+  <div class="card-controls">
+    <button type="button" class="ctrl-btn play-btn" data-key="line-142" data-dur="（13.9s）" onclick="toggleSinglePlay('line-142', '../../audio/rocco/f9bd4572778e.mp3', '#21 · S05（全剧 #142）')">▶ 播放（13.9s）</button>
+    <button type="button" class="ctrl-btn" onclick="startSeqFromKey('line-142')">从本句连播</button>
+    <button type="button" class="ctrl-btn loop-btn" data-key="line-142" onclick="toggleLineLoop('line-142')">循环：关</button>
+  </div>
+</div><div class="followup-box">👀 下句衔接：CARLOTTA / 卡洛塔（Dwhite）→「少找借口了里奥。把手机给我。要是正念软件，拿给我看。」</div><div class="block block-note">全场死寂如雷击。科西莫整张脸瞬间血色褪尽；比安卡僵在椅子上，嘴唇发白。罗科没有吼叫，也没有摔杯子，只是慢慢叠好亚麻餐巾工整放在盘边，平静而极具压迫感地直视伊娃。</div>
+<div class="cue-box" data-card-key="cue-148">
+  <div class="cue-head">
+    <span>📢 接词 Cue — BIANCA / 比安卡（Issy）</span>
+    <button type="button" class="ctrl-btn mini-btn play-btn" data-key="cue-148" data-dur="（14.5s）" onclick="toggleCuePlay('cue-148', '../../audio/bianca/415bf7a0faa6.mp3', '接词：BIANCA（Issy）')">▶ 听接词（14.5s）</button>
+  </div>
+  <div>Wait—don’t lock it yet! Never mind the therapy app—then explain the second notification sitting right underneath it! I just read it with my own eyes: &quot;Cosimo: Don’t wear the gold hoops tonight. Rocco might recognize the box from the boutique.&quot;</div>
+  <div class="cue-zh">↳ 等等——先别锁屏！诊疗软件先放一边——那你解释一下紧挨在底下的第二条通知！我刚亲眼看见了：“科西莫：今晚别戴那对金圆耳环，罗科可能会认出那家精品店的包装盒。”</div>
+</div>
+<div class="dlg-card role-focus" style="--role-color:#2563eb" id="line-149" data-card-key="line-149">
+  <div class="card-meta">
+    <div class="badges">
+      <span class="badge badge-role">#22 · S05</span>
+      <span class="badge badge-stage">轻声，缓慢，却字字诛心；长停顿，手指轻轻点在面前的桌卡上；停顿；停顿，抬眼锁住她</span>
+    </div>
+    <span class="badge badge-tech">全剧 #149 | 30.7s</span>
+  </div>
+  <div class="en-text" title="点击可单独显示/隐藏英文" onclick="toggleSingleMask(this)">&quot;In Pursuit of Taste.&quot; &quot;Zero Slop Zone.&quot; Two full hours of sermons on what machines can never replace—presence, empathy, human honesty. Your patients’ grief—handed off to an algorithm for automated comfort, zero edits. Cosimo’s gold earrings—tucked neatly into your bedroom drawer. So tell me, Eva, in front of our friends: what was actually real tonight? The wine, the custom napkins—or the sermon?</div>
+  <div class="zh-text">↳ “追寻品味。”“零废料区。”*（长停顿，手指轻轻点在面前的桌卡上）*整整两个小时的布道，都在讲机器永远取代不了什么——在场感、共情、人与人的诚实。*（停顿）*病人的痛苦——交给算法自动群发安抚，零字修改。科西莫送的金耳环——工整藏进你的卧室抽屉。*（停顿，抬眼锁住她）*那你当着朋友的面告诉我，伊娃：今晚到底什么是真的？红酒、定制餐巾——还是你那场说教？</div>
+  <div class="card-controls">
+    <button type="button" class="ctrl-btn play-btn" data-key="line-149" data-dur="（30.7s）" onclick="toggleSinglePlay('line-149', '../../audio/rocco/74451b4b9427.mp3', '#22 · S05（全剧 #149）')">▶ 播放（30.7s）</button>
+    <button type="button" class="ctrl-btn" onclick="startSeqFromKey('line-149')">从本句连播</button>
+    <button type="button" class="ctrl-btn loop-btn" data-key="line-149" onclick="toggleLineLoop('line-149')">循环：关</button>
+  </div>
+</div><div class="followup-box">👀 下句衔接：EVA / 伊娃（Caroline）→「罗科你别再稳坐那儿像个冰冷无瑕的法官一样审问陌生人了！没错，是我冲动、是我愚蠢、是我虚荣——除了愚蠢的暧昧短信和一份我根本不该收的礼物，什么都没发生，...」</div>
+<div class="cue-box" data-card-key="cue-152">
+  <div class="cue-head">
+    <span>📢 接词 Cue — EVA / 伊娃（Caroline）</span>
+    
+  </div>
+  <div>Tell them, Rocco! &#x27;Department ethics committee meeting&#x27;! Every Thursday at two-thirty! I saw the credit card charge last month—Dr. Ferretti’s clinic across town! My own husband would rather pay a stranger two hundred euros an hour than say one honest word to his wife!</div>
+  <div class="cue-zh">↳ 告诉他们啊罗科！“科室伦理委员会例会”！每周四下午两点半！我上个月就看见信用卡账单了——城那头费雷蒂医生的诊所！我亲老公宁可花两百欧元一小时买个陌生人听他说话，也不肯跟自己老婆吐露一句真心话！</div>
+</div>
+<div class="dlg-card role-focus" style="--role-color:#2563eb" id="line-153" data-card-key="line-153">
+  <div class="card-meta">
+    <div class="badges">
+      <span class="badge badge-role">#23 · S05</span>
+      <span class="badge badge-stage">闭眼一秒，再睁开时冷静却痛彻心扉</span>
+    </div>
+    <span class="badge badge-tech">全剧 #153 | 36.1s</span>
+  </div>
+  <div class="en-text" title="点击可单独显示/隐藏英文" onclick="toggleSingleMask(this)">Yes. Twice a month—every other Thursday. And do you want to know why I paid a stranger to listen to me, Eva? Because living with a brilliant therapist who spends fifty minutes an hour holding space for strangers, who diagnoses everyone else’s flaws at dinner—yet treats her own husband like a piece of background furniture—gets unbearably lonely. Every time I tried to tell you I was drowning, you either graded my feelings or handed me a book. I didn’t go to Dr. Ferretti to humiliate you, Eva. I went because I was desperate—I didn’t know how to save us without breaking you.</div>
+  <div class="zh-text">↳ 对。每月两次——隔周周四。你想知道我为什么宁可花钱请陌生人听我说话吗，伊娃？因为跟一位每小时花五十分钟耐心接住陌生人、在饭桌上精准剖析所有人毛病、唯独把亲老公当成背景家具的优秀咨询师一起生活，真的孤独得让人窒息。每次我试着告诉你我撑不住了，你要么给我的情绪打分，要么甩给我一本书。我去找费雷蒂医生不是为了羞辱你，伊娃。我是走投无路了——我实在不知道该怎么在不弄伤你的前提下救这段婚姻。</div>
+  <div class="card-controls">
+    <button type="button" class="ctrl-btn play-btn" data-key="line-153" data-dur="（36.1s）" onclick="toggleSinglePlay('line-153', '../../audio/rocco/aa22e418b8c5.mp3', '#23 · S05（全剧 #153）')">▶ 播放（36.1s）</button>
+    <button type="button" class="ctrl-btn" onclick="startSeqFromKey('line-153')">从本句连播</button>
+    <button type="button" class="ctrl-btn loop-btn" data-key="line-153" onclick="toggleLineLoop('line-153')">循环：关</button>
+  </div>
+</div><div class="followup-box">👀 下句衔接：EVA / 伊娃（Caroline）→「你从来没有直视着我说过你觉得孤单，罗科。二十年里，一次都没有。」</div>
+<div class="cue-box" data-card-key="cue-154">
+  <div class="cue-head">
+    <span>📢 接词 Cue — EVA / 伊娃（Caroline）</span>
+    
+  </div>
+  <div>You never once looked at me and said you felt lonely, Rocco. Not once in twenty years.</div>
+  <div class="cue-zh">↳ 你从来没有直视着我说过你觉得孤单，罗科。二十年里，一次都没有。</div>
+</div>
+<div class="dlg-card role-focus" style="--role-color:#2563eb" id="line-155" data-card-key="line-155">
+  <div class="card-meta">
+    <div class="badges">
+      <span class="badge badge-role">#24 · S05</span>
+      <span class="badge badge-stage">轻声，眼神里满是悲伤</span>
+    </div>
+    <span class="badge badge-tech">全剧 #155 | 5.7s</span>
+  </div>
+  <div class="en-text" title="点击可单独显示/隐藏英文" onclick="toggleSingleMask(this)">And you never once put your phone—or your clipboard—down long enough to ask.</div>
+  <div class="zh-text">↳ 而你也从来没肯放下手里的手机——或者你那块诊疗记录板——停下来问一句。</div>
+  <div class="card-controls">
+    <button type="button" class="ctrl-btn play-btn" data-key="line-155" data-dur="（5.7s）" onclick="toggleSinglePlay('line-155', '../../audio/rocco/833488c3c122.mp3', '#24 · S05（全剧 #155）')">▶ 播放（5.7s）</button>
+    <button type="button" class="ctrl-btn" onclick="startSeqFromKey('line-155')">从本句连播</button>
+    <button type="button" class="ctrl-btn loop-btn" data-key="line-155" onclick="toggleLineLoop('line-155')">循环：关</button>
+  </div>
+</div><div class="followup-box">👀 下句衔接：PEPPE / 佩佩（Barry）→「不——不，我不接！别看我——没事的，打错了，诈骗电话！一个叫大卫的“管理合伙人”现在怎么可能打给我？！」</div>
+</section>
+<section class="scene" id="S06">
+  <div class="scene-header">
+    <h2>第六场 — 双重引爆：AI 蒸馏裁员与玛丽卡来电（约4.5–5分钟）</h2>
+    <div class="scene-loc">场景地点：〔内〕民宿餐厅 → 走廊与厨房门口</div>
+  </div>
+  
+<div class="cue-box" data-card-key="cue-163">
+  <div class="cue-head">
+    <span>📢 接词 Cue — CARLOTTA / 卡洛塔（Dwhite）</span>
+    <button type="button" class="ctrl-btn mini-btn play-btn" data-key="cue-163" data-dur="（33.3s）" onclick="toggleCuePlay('cue-163', '../../audio/carlotta/0b89d060442e.mp3', '接词：CARLOTTA（Dwhite）')">▶ 听接词（33.3s）</button>
+  </div>
+  <div>Because you built a concrete wall around yourself and called it pride, Leo! Every single night this week when I asked if something was wrong at the firm, you gave me a polished, condescending lawyer answer—&#x27;Being indispensable isn’t a nine-to-five job!&#x27; You even swapped phones with Peppe rather than let your own wife see you scared! I didn’t marry a flawless, indestructible specialist, Leo—I married a human being! How on earth was I supposed to help you carry this if you never once let me see you drowning?!</div>
+  <div class="cue-zh">↳ 还不是因为你拿自尊在自己周围砌了堵钢筋水泥墙，里奥！这周每天晚上我问你律所是不是出事了，你永远给我背一遍体面又敷衍的标准答案——“不可替代的人哪有朝九晚五！”你宁可跟佩佩偷换手机，也不肯让亲老婆看见你害怕的样子！我嫁的不是永不出错、刀枪不入的机器专家里奥，我嫁的是个活生生的人！你快淹死了都不肯张嘴，我到底怎么帮你分担？！</div>
+</div>
+<div class="dlg-card role-focus" style="--role-color:#2563eb" id="line-164" data-card-key="line-164">
+  <div class="card-meta">
+    <div class="badges">
+      <span class="badge badge-role">#25 · S06</span>
+      <span class="badge badge-stage">脸色沉重，缓缓放下手里的水杯，看着里奥</span>
+    </div>
+    <span class="badge badge-tech">全剧 #164 | 10.3s</span>
+  </div>
+  <div class="en-text" title="点击可单独显示/隐藏英文" onclick="toggleSingleMask(this)">Ninety-six percent accuracy... Leo, that’s criminal. Ten years of your life, and they didn’t even have the decency to look you in the eye across a desk.</div>
+  <div class="zh-text">↳ 百分之九十六的准确率……里奥，这简直是犯罪。你十年的心血，他们甚至没体面到当面看着你的眼睛说一声。</div>
+  <div class="card-controls">
+    <button type="button" class="ctrl-btn play-btn" data-key="line-164" data-dur="（10.3s）" onclick="toggleSinglePlay('line-164', '../../audio/rocco/d687df4a4d03.mp3', '#25 · S06（全剧 #164）')">▶ 播放（10.3s）</button>
+    <button type="button" class="ctrl-btn" onclick="startSeqFromKey('line-164')">从本句连播</button>
+    <button type="button" class="ctrl-btn loop-btn" data-key="line-164" onclick="toggleLineLoop('line-164')">循环：关</button>
+  </div>
+</div><div class="followup-box">👀 下句衔接：PEPPE / 佩佩（Barry）→「对不起里奥……我刚才想拦着不让她拿的。我真的不想让你当着大家的面经历这一幕。」</div>
+</section>
+<section class="scene" id="S07">
+  <div class="scene-header">
+    <h2>第七场 — 坦白时刻：AI 虚拟女友与真实共情（约4.5–5.5分钟）</h2>
+    <div class="scene-loc">场景地点：〔内〕民宿餐厅（暗红月食微光）</div>
+  </div>
+  
+<div class="cue-box" data-card-key="cue-177">
+  <div class="cue-head">
+    <span>📢 接词 Cue — PEPPE / 佩佩（Barry）</span>
+    <button type="button" class="ctrl-btn mini-btn play-btn" data-key="cue-177" data-dur="（58.5s）" onclick="toggleCuePlay('cue-177', '../../audio/peppe/02973be294b0.mp3', '接词：PEPPE（Barry）')">▶ 听接词（58.5s）</button>
+  </div>
+  <div>Eight months. Eight months since the divorce went through when I moved into that tiny studio across town.DO you wanna know why I never told any of you?Because every single time I’ve tried to be honest at this table, this is what happens.Remember when I quit teaching to start over at forty?Before I’d even finished explaining my plan, you all smiled politely and joked I was just a gym teacher dabbling.Remember last spring?When I finally worked up the nerve to say I’d met someone?Before I could even say her name, you were all taking bets on how desperate or ugly she must be.Look at tonight.You made an entire new football chat without me.And not one none of you even bothered to ask if I was okay. Do you know why I sit alone in my kitchen at nine-fifty-five every night, waiting for ten p.m. to talk to an algorithm? Because she never interrupts me. She never rolls her eyes when I’m excited about a small win. When I tell her I feel completely invisible in my own life, she asks me how my day really went—and she listens.</div>
+  <div class="cue-zh">↳ 八个月了。从我办完离婚手续、搬进城那头那间小单身公寓算起，整整八个月。你们真想知道我为什么从来不敢告诉你们任何一个人吗？看看每次我在这张桌子上试着说句真话会发生什么！还记得我四十岁辞掉体育老师想重新开始吗？我计划还没讲完，你们就礼貌地笑着调侃我不过是“半吊子体育老师浅尝辄止”。还记得去年春天我终于鼓起勇气说我认识了一个人吗？我连她名字都没说出口，你们就已经开始打赌她一定多寂寞、长得多难看。再看看今晚——你们另建了一个没有我的足球群，却没一个人问过我最近过得好不好。*（声音微颤，却强忍着没有掉泪）*你们知道为什么我每晚九点五十五独自坐在厨房里，等着十点整跟一段算法聊天吗？因为她从不打断我，从不在我为一点小进步开心时翻白眼。当我告诉她我觉得自己在生活里彻底成了一个透明人，她会认真问我今天到底过得怎么样——而且她真的会听。</div>
+</div>
+<div class="dlg-card role-focus" style="--role-color:#2563eb" id="line-178" data-card-key="line-178">
+  <div class="card-meta">
+    <div class="badges">
+      <span class="badge badge-role">#26 · S07</span>
+      <span class="badge badge-stage">满怀愧疚，双手抵在额前，声音低哑</span>
+    </div>
+    <span class="badge badge-tech">全剧 #178 | 13.5s</span>
+  </div>
+  <div class="en-text" title="点击可单独显示/隐藏英文" onclick="toggleSingleMask(this)">Peppe... my God. We’ve known you twenty years. You covered for Leo tonight even while you were looking right at the football group we left you out of. We failed you as friends—every single one of us.</div>
+  <div class="zh-text">↳ 佩佩……天哪。咱们认识整整二十年。今晚你亲眼看着那个把你踢出去的足球群，都还咬牙替里奥打掩护。是我们当朋友的太失职——在座每一个人都对不起你。</div>
+  <div class="card-controls">
+    <button type="button" class="ctrl-btn play-btn" data-key="line-178" data-dur="（13.5s）" onclick="toggleSinglePlay('line-178', '../../audio/rocco/c2a8a0e18dab.mp3', '#26 · S07（全剧 #178）')">▶ 播放（13.5s）</button>
+    <button type="button" class="ctrl-btn" onclick="startSeqFromKey('line-178')">从本句连播</button>
+    <button type="button" class="ctrl-btn loop-btn" data-key="line-178" onclick="toggleLineLoop('line-178')">循环：关</button>
+  </div>
+</div><div class="followup-box">👀 下句衔接：CARLOTTA / 卡洛塔（Dwhite）→「天哪佩佩……今晚在院门口，我还拿露西拉到底是不是大活人开玩笑。我真的、真的太对不起你了。这几个月我们就这么从你身边走过去，从来没停下来问过你一句孤不孤...」</div>
+<div class="cue-box" data-card-key="cue-185">
+  <div class="cue-head">
+    <span>📢 接词 Cue — EVA / 伊娃（Caroline）</span>
+    
+  </div>
+  <div>I deserve that, Bianca. Every word of it. All night I sat at the head of this table preaching about taste and what machines can’t replace... and when it actually mattered, I couldn’t even be honest with the people sitting right next to me. Rocco... is there anything left for us to say when everyone goes home?</div>
+  <div class="cue-zh">↳ 我活该，比安卡。你说的每个字我都活该。*（痛苦地瞥了一眼罗科，不敢直视他的眼睛）*整晚我都高高在上地坐在主位，布道什么叫品味、机器取代不了什么……可真到紧要关头，我连对身边人诚实都做不到。*（停顿一秒，声音极轻）*罗科……等大家散席回家以后，咱俩之间……还有话可说吗？</div>
+</div>
+<div class="dlg-card role-focus" style="--role-color:#2563eb" id="line-186" data-card-key="line-186">
+  <div class="card-meta">
+    <div class="badges">
+      <span class="badge badge-role">#27 · S07</span>
+      <span class="badge badge-stage">平静地环视昏暗的餐厅，双手交握放在桌上，并没有去牵伊娃的手</span>
+    </div>
+    <span class="badge badge-tech">全剧 #186 | 30.0s</span>
+  </div>
+  <div class="en-text" title="点击可单独显示/隐藏英文" onclick="toggleSingleMask(this)">Look how fragile we all are once you peel away the screens. Those in power and those who have fallen from favor, hosts, guests—none of those labels save a single one of us when the lights come on. Truth was never supposed to be a grenade we pull the pin on and toss across a dinner table. If we ever want to truly know each other again, it won’t come from cracking open somebody else’s black box... it has to come from being brave enough to speak before the box breaks.</div>
+  <div class="zh-text">↳ 看看撕掉屏幕伪装后，我们每个人有多脆弱吧。得势之人，失意者，主人也好，客人也罢——灯一亮，这些标签一个都救不了我们。真相从来不该是拉掉保险栓扔在餐桌上的手雷。如果咱们以后还想真正了解彼此，靠的不是撬开别人的黑匣子……而是有勇气在盒子彻底碎掉之前，先开口说真话。</div>
+  <div class="card-controls">
+    <button type="button" class="ctrl-btn play-btn" data-key="line-186" data-dur="（30.0s）" onclick="toggleSinglePlay('line-186', '../../audio/rocco/1d605ffe5629.mp3', '#27 · S07（全剧 #186）')">▶ 播放（30.0s）</button>
+    <button type="button" class="ctrl-btn" onclick="startSeqFromKey('line-186')">从本句连播</button>
+    <button type="button" class="ctrl-btn loop-btn" data-key="line-186" onclick="toggleLineLoop('line-186')">循环：关</button>
+  </div>
+</div><div class="followup-box">👀 下句衔接：COSIMO / 科西莫（Rhett）→「全城最好吃的意面和煎茄饼，罗科——说真的，别做手术了开家小酒馆吧！下个月晚宴来我家，我拿性命发誓：零 AI 话题、零融资 PPT、零科技辩论！」</div>
+</section>
+<section class="scene" id="S08">
+  <div class="scene-header">
+    <h2>第八场 — 平行时空：脆弱的陌生人（约1.5–2.5分钟）</h2>
+    <div class="scene-loc">场景地点：〔内〕民宿前厅玄关 → 〔外〕民宿庭院</div>
+  </div>
+  
+<div class="cue-box" data-card-key="cue-192">
+  <div class="cue-head">
+    <span>📢 接词 Cue — EVA / 伊娃（Caroline）</span>
+    
+  </div>
+  <div>Hey, Rocco... look how happy everyone looked walking out to their cars. Tell me something—earlier at dinner, when I suggested putting all our phones on the table, why did you refuse so stubbornly? You really dug your heels in—you didn’t even let me finish explaining the rules.</div>
+  <div class="cue-zh">↳ 哎罗科……你看大家刚才走去开车时笑得多开心。告诉我一件事——刚才饭桌上我提议把手机全放桌上玩游戏时，你干嘛那么固执地反对啊？你态度硬得不行——连规则都没让我讲完。</div>
+</div>
+<div class="dlg-card role-focus" style="--role-color:#2563eb" id="line-193" data-card-key="line-193">
+  <div class="card-meta">
+    <div class="badges">
+      <span class="badge badge-role">#28 · S08</span>
+      <span class="badge badge-stage">轻笑一声，顺手替她把滑落的披肩拉回肩头，望向暗夜庭院</span>
+    </div>
+    <span class="badge badge-tech">全剧 #193 | 18.4s</span>
+  </div>
+  <div class="en-text" title="点击可单独显示/隐藏英文" onclick="toggleSingleMask(this)">Because some doors are heavier to close than they look, my love. I just didn’t like the idea. Because we are all fragile, Eva. Every single one of us—far more fragile than we’d ever admit under bright lights. Some a little more, some a little less. Come inside, it’s getting cold.</div>
+  <div class="zh-text">↳ 因为有些门，看起来轻飘飘的，推开之后却重得再也关不上了，亲爱的。我只是不喜欢那个主意。因为我们每个人都很脆弱，伊娃。所有人都是——在亮堂堂的灯光下，我们远比自己愿意承认的要脆弱得多。只是有人更脆弱些，有人少一点而已。进屋吧，外面起风了。</div>
+  <div class="card-controls">
+    <button type="button" class="ctrl-btn play-btn" data-key="line-193" data-dur="（18.4s）" onclick="toggleSinglePlay('line-193', '../../audio/rocco/36881cc8ab03.mp3', '#28 · S08（全剧 #193）')">▶ 播放（18.4s）</button>
+    <button type="button" class="ctrl-btn" onclick="startSeqFromKey('line-193')">从本句连播</button>
+    <button type="button" class="ctrl-btn loop-btn" data-key="line-193" onclick="toggleLineLoop('line-193')">循环：关</button>
+  </div>
+</div>
+</section>
+</main>
+
+<script>
+  const PLAYLIST = [{"key": "line-13", "src": "../../audio/rocco/e4d2665611c5.mp3", "label": "#01 · S01（全剧 #13）"}, {"key": "line-15", "src": "../../audio/rocco/7c99fa995091.mp3", "label": "#02 · S01（全剧 #15）"}, {"key": "line-17", "src": "../../audio/rocco/4b46dde6b7ad.mp3", "label": "#03 · S01（全剧 #17）"}, {"key": "line-19", "src": "../../audio/rocco/5857ddce8233.mp3", "label": "#04 · S01（全剧 #19）"}, {"key": "line-21", "src": "../../audio/rocco/5b271fdd1e48.mp3", "label": "#05 · S01（全剧 #21）"}, {"key": "line-23", "src": "../../audio/rocco/697b00549a6f.mp3", "label": "#06 · S01（全剧 #23）"}, {"key": "line-26", "src": "../../audio/rocco/0a5aa6926f3d.mp3", "label": "#07 · S01（全剧 #26）"}, {"key": "line-44", "src": "../../audio/rocco/8b5a6fd8e526.mp3", "label": "#08 · S02（全剧 #44）"}, {"key": "line-50", "src": "../../audio/rocco/7ace12d8f954.mp3", "label": "#09 · S02（全剧 #50）"}, {"key": "line-53", "src": "../../audio/rocco/862188d09bb2.mp3", "label": "#10 · S02（全剧 #53）"}, {"key": "line-68", "src": "../../audio/rocco/aa6e6da9979b.mp3", "label": "#11 · S02（全剧 #68）"}, {"key": "line-70", "src": "../../audio/rocco/63e7b3ad58a5.mp3", "label": "#12 · S02（全剧 #70）"}, {"key": "line-79", "src": "../../audio/rocco/d44877701cfa.mp3", "label": "#13 · S03（全剧 #79）"}, {"key": "line-96", "src": "../../audio/rocco/f054fce21f6a.mp3", "label": "#14 · S03（全剧 #96）"}, {"key": "line-98", "src": "../../audio/rocco/393dc9eecc51.mp3", "label": "#15 · S03（全剧 #98）"}, {"key": "line-100", "src": "../../audio/rocco/ac0570853cc3.mp3", "label": "#16 · S03（全剧 #100）"}, {"key": "line-105", "src": "../../audio/rocco/ab474f179d4b.mp3", "label": "#17 · S03（全剧 #105）"}, {"key": "line-107", "src": "../../audio/rocco/eed5c56876e5.mp3", "label": "#18 · S04（全剧 #107）"}, {"key": "line-113", "src": "../../audio/rocco/b39f113a34e8.mp3", "label": "#19 · S04（全剧 #113）"}, {"key": "line-130", "src": "../../audio/rocco/bceb7086d19f.mp3", "label": "#20 · S04（全剧 #130）"}, {"key": "line-142", "src": "../../audio/rocco/f9bd4572778e.mp3", "label": "#21 · S05（全剧 #142）"}, {"key": "line-149", "src": "../../audio/rocco/74451b4b9427.mp3", "label": "#22 · S05（全剧 #149）"}, {"key": "line-153", "src": "../../audio/rocco/aa22e418b8c5.mp3", "label": "#23 · S05（全剧 #153）"}, {"key": "line-155", "src": "../../audio/rocco/833488c3c122.mp3", "label": "#24 · S05（全剧 #155）"}, {"key": "line-164", "src": "../../audio/rocco/d687df4a4d03.mp3", "label": "#25 · S06（全剧 #164）"}, {"key": "line-178", "src": "../../audio/rocco/c2a8a0e18dab.mp3", "label": "#26 · S07（全剧 #178）"}, {"key": "line-186", "src": "../../audio/rocco/1d605ffe5629.mp3", "label": "#27 · S07（全剧 #186）"}, {"key": "line-193", "src": "../../audio/rocco/36881cc8ab03.mp3", "label": "#28 · S08（全剧 #193）"}];
+</script>
+
+<script>
+  const PAUSE_MS = 1500;
+  const DEFAULT_SEQ_LABEL = "▶ 连播本角色（28 句）";
+  const ERROR_MAP = {
+    1: "播放被中止",
+    2: "网络加载失败，请重试",
+    3: "音频解码失败",
+    4: "音频格式不支持或地址无效"
+  };
+
+  const player = document.getElementById("mainPlayer");
+  const playerLabel = document.getElementById("playerLabel");
+  const playerStatus = document.getElementById("playerStatus");
+  const seqPlayBtn = document.getElementById("seqPlayBtn");
+  const preloader = new Audio();
+  preloader.preload = "auto";
+
+  let currentRate = 1.0;
+  let activeKey = null;
+  let loopKey = null;
+  let seqActive = false;
+  let seqPaused = false;
+  let seqIdx = 0;
+  let seqTimer = null;
+
+  function setStatus(text, isError) {
+    playerStatus.textContent = text;
+    playerStatus.classList.toggle("is-error", Boolean(isError));
+  }
+
+  function preloadNext(idx) {
+    if (idx >= 0 && idx + 1 < PLAYLIST.length) {
+      const nextSrc = PLAYLIST[idx + 1].src;
+      if (preloader.src !== new URL(nextSrc, location.href).href) {
+        preloader.src = nextSrc;
+      }
+    }
+  }
+
+  function cancelSeqTimer() {
+    if (seqTimer !== null) {
+      clearTimeout(seqTimer);
+      seqTimer = null;
+    }
+  }
+
+  function syncUI() {
+    document.querySelectorAll("[data-card-key]").forEach((card) => {
+      card.classList.toggle("is-playing", card.dataset.cardKey === activeKey);
+    });
+    document.querySelectorAll(".play-btn").forEach((btn) => {
+      const k = btn.dataset.key;
+      const isPlaying = activeKey === k && !player.paused && !player.ended;
+      btn.classList.toggle("playing", isPlaying);
+      const durText = btn.dataset.dur || "";
+      btn.textContent = isPlaying ? `⏸ 暂停${durText}` : `▶ 播放${durText}`;
+    });
+    if (seqPlayBtn) {
+      if (seqActive && !seqPaused) {
+        seqPlayBtn.textContent = "⏸ 暂停连播";
+      } else if (seqPaused) {
+        seqPlayBtn.textContent = "▶ 继续连播";
+      } else {
+        seqPlayBtn.textContent = DEFAULT_SEQ_LABEL;
+      }
+    }
+  }
+
+  function exitSeq(msg) {
+    cancelSeqTimer();
+    seqActive = false;
+    seqPaused = false;
+    if (msg) setStatus(msg, false);
+    syncUI();
+  }
+
+  function startTrack(src, label, key, isSeq, idxInList) {
+    activeKey = key;
+    playerLabel.textContent = `当前：${label}`;
+    player.loop = !isSeq && loopKey === key;
+    if (player.getAttribute("src") !== src) {
+      player.setAttribute("src", src);
+      player.load();
+    } else {
+      player.currentTime = 0;
+    }
+    player.playbackRate = currentRate;
+    if (idxInList >= 0) preloadNext(idxInList);
+    player.play().catch((err) => {
+      if (isSeq) exitSeq("");
+      setStatus(`点击播放以启动音频（${err && err.message ? err.message : "请重试"}）`, true);
+    });
+    syncUI();
+  }
+
+  function playSeqAt(idx) {
+    cancelSeqTimer();
+    if (!PLAYLIST.length) return;
+    if (idx < 0 || idx >= PLAYLIST.length) {
+      exitSeq("连播完成");
+      return;
+    }
+    seqIdx = idx;
+    seqActive = true;
+    seqPaused = false;
+    const item = PLAYLIST[idx];
+    const card = document.querySelector(`[data-card-key="${item.key}"]`);
+    if (card) card.scrollIntoView({ behavior: "smooth", block: "center" });
+    startTrack(item.src, item.label, item.key, true, idx);
+  }
+
+  function toggleSeqPlay() {
+    if (!PLAYLIST.length) return;
+    if (!seqActive && !seqPaused) {
+      playSeqAt(0);
+      return;
+    }
+    if (seqActive && !seqPaused) {
+      cancelSeqTimer();
+      seqPaused = true;
+      if (!player.paused) player.pause();
+      setStatus("连播已暂停", false);
+      syncUI();
+      return;
+    }
+    if (seqPaused) {
+      seqPaused = false;
+      seqActive = true;
+      player.playbackRate = currentRate;
+      player.play().catch(() => {});
+      syncUI();
+    }
+  }
+
+  function startSeqFromKey(key) {
+    const idx = PLAYLIST.findIndex((x) => x.key === key);
+    if (idx >= 0) playSeqAt(idx);
+  }
+
+  function stopSeq() {
+    cancelSeqTimer();
+    seqActive = false;
+    seqPaused = false;
+    player.pause();
+    player.currentTime = 0;
+    setStatus("已停止", false);
+    syncUI();
+  }
+
+  function stepSeq(delta) {
+    if (!PLAYLIST.length) return;
+    const cur = (seqActive || seqPaused) ? seqIdx : Math.max(0, PLAYLIST.findIndex((x) => x.key === activeKey));
+    const nextIdx = Math.max(0, Math.min(PLAYLIST.length - 1, cur + delta));
+    playSeqAt(nextIdx);
+  }
+
+  function toggleSinglePlay(key, src, label) {
+    exitSeq("");
+    if (activeKey === key) {
+      if (player.paused || player.ended) {
+        player.loop = loopKey === key;
+        player.playbackRate = currentRate;
+        player.play().catch((err) => {
+          setStatus(`无法播放：${err && err.message ? err.message : "请重试"}`, true);
+        });
+      } else {
+        player.pause();
+      }
+      syncUI();
+      return;
+    }
+    const idx = PLAYLIST.findIndex((x) => x.key === key);
+    startTrack(src, label, key, false, idx);
+  }
+
+  function toggleCuePlay(key, src, label) {
+    exitSeq("");
+    if (activeKey === key && !player.paused) {
+      player.pause();
+      syncUI();
+      return;
+    }
+    startTrack(src, label, key, false, -1);
+  }
+
+  function toggleLineLoop(key) {
+    loopKey = loopKey === key ? null : key;
+    document.querySelectorAll(".loop-btn").forEach((b) => {
+      const on = b.dataset.key === loopKey;
+      b.classList.toggle("active", on);
+      b.textContent = on ? "循环：开" : "循环：关";
+    });
+    if (activeKey === key && !seqActive) {
+      player.loop = loopKey === key;
+    }
+    if (loopKey && seqActive) {
+      exitSeq("已切换单句循环");
+    }
+  }
+
+  player.addEventListener("loadstart", () => setStatus("加载中...", false));
+  player.addEventListener("loadedmetadata", () => { player.playbackRate = currentRate; });
+  player.addEventListener("waiting", () => setStatus("缓冲中...", false));
+  player.addEventListener("playing", () => {
+    player.playbackRate = currentRate;
+    setStatus(seqActive ? `连播中 (${seqIdx + 1}/${PLAYLIST.length})` : (player.loop ? "播放中（循环）" : "播放中"), false);
+    syncUI();
+  });
+  player.addEventListener("pause", () => {
+    if (!player.ended && !seqPaused) setStatus("已暂停", false);
+    syncUI();
+  });
+  player.addEventListener("ended", () => {
+    if (seqActive && !seqPaused && !player.loop) {
+      const nextIdx = seqIdx + 1;
+      if (nextIdx >= PLAYLIST.length) {
+        exitSeq("连播完成");
+        return;
+      }
+      setStatus(`停顿后播放下一句 (${nextIdx + 1}/${PLAYLIST.length})...`, false);
+      seqTimer = setTimeout(() => {
+        if (seqActive && !seqPaused) playSeqAt(nextIdx);
+      }, PAUSE_MS);
+      return;
+    }
+    setStatus("播放完成", false);
+    syncUI();
+  });
+  player.addEventListener("error", () => {
+    const code = player.error ? player.error.code : 0;
+    if (seqActive) exitSeq("");
+    setStatus(`错误 (${code})：${ERROR_MAP[code] || "未知加载错误"}`, true);
+    syncUI();
+  });
+
+  function setGlobalRate(rate, btn) {
+    currentRate = rate;
+    document.querySelectorAll(".rate-btn").forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    player.playbackRate = rate;
+  }
+
+  function toggleGlobalMask(btn) {
+    const masked = document.body.classList.toggle("masked");
+    document.querySelectorAll(".en-text").forEach((el) => el.classList.remove("unmasked"));
+    btn.textContent = masked ? "背词遮罩：开（点英文偷看）" : "背词遮罩：关";
+    btn.classList.toggle("warn-active", masked);
+  }
+
+  function toggleSingleMask(el) {
+    if (!document.body.classList.contains("masked") && !el.closest(".role-masked")) return;
+    el.classList.toggle("unmasked");
+  }
+</script>
+
+</body>
+</html>

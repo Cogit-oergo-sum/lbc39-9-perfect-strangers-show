@@ -4,20 +4,22 @@
     "character": "COSIMO / 科西莫",
     "actor": "Rhett",
     "tier": "线下 · 中级档 #3",
+    "voice_id": "English_Explanatory_Man",
     "status": "ready",
     "path": "roles/cosimo/",
     "lines": 25,
-    "engine": "MiniMax speech-2.8-hd (English_Explanatory_Man)",
-    "duration_sec": 409.79
+    "duration_sec": 362.63
   },
   {
     "id": "rocco",
     "character": "ROCCO / 罗科",
     "actor": "Vapor",
     "tier": "线下 · 流利档 #1",
-    "status": "pending",
-    "path": null,
-    "lines": null
+    "voice_id": "English_Insightful_Speaker",
+    "status": "ready",
+    "path": "roles/rocco/",
+    "lines": 28,
+    "duration_sec": 439.88
   },
   {
     "id": "eva",
@@ -26,43 +28,51 @@
     "tier": "线下 · 流利档 #2",
     "status": "pending",
     "path": null,
-    "lines": null
+    "lines": 28
   },
   {
     "id": "leo",
     "character": "LEO / 里奥",
     "actor": "Mark",
     "tier": "线下 · 流利档 #3",
-    "status": "pending",
-    "path": null,
-    "lines": null
+    "voice_id": "moss_audio_4f4172f4-737b-11f0-9540-7ef9b4b62566",
+    "status": "ready",
+    "path": "roles/leo/",
+    "lines": 26,
+    "duration_sec": 299.27
   },
   {
     "id": "peppe",
     "character": "PEPPE / 佩佩",
     "actor": "Barry",
     "tier": "线下 · 中级档 #1",
-    "status": "pending",
-    "path": null,
-    "lines": null
+    "voice_id": "English_magnetic_voiced_man",
+    "status": "ready",
+    "path": "roles/peppe/",
+    "lines": 23,
+    "duration_sec": 369.18
   },
   {
     "id": "bianca",
     "character": "BIANCA / 比安卡",
     "actor": "Issy",
     "tier": "线下 · 中级档 #2",
-    "status": "pending",
-    "path": null,
-    "lines": null
+    "voice_id": "moss_audio_7c7e7ae2-7356-11f0-9540-7ef9b4b62566",
+    "status": "ready",
+    "path": "roles/bianca/",
+    "lines": 27,
+    "duration_sec": 285.48
   },
   {
     "id": "carlotta",
     "character": "CARLOTTA / 卡洛塔",
     "actor": "Dwhite",
     "tier": "线下 · 中级档 #4",
-    "status": "pending",
-    "path": null,
-    "lines": null
+    "voice_id": "socialmedia_female_2_v1",
+    "status": "ready",
+    "path": "roles/carlotta/",
+    "lines": 24,
+    "duration_sec": 342.65
   },
   {
     "id": "sofia-marika",
@@ -71,6 +81,61 @@
     "tier": "线下",
     "status": "pending",
     "path": null,
-    "lines": null
+    "lines": 5
+  },
+  {
+    "id": "david",
+    "character": "DAVID / 大卫",
+    "actor": "Joni",
+    "tier": "线上/线下待定",
+    "voice_id": "English_ManWithDeepVoice",
+    "status": "ready",
+    "path": "roles/david/",
+    "lines": 2,
+    "duration_sec": 50.72
+  },
+  {
+    "id": "ivano",
+    "character": "IVANO / 伊万诺",
+    "actor": "待定",
+    "tier": "线上兼配",
+    "voice_id": "English_Trustworth_Man",
+    "status": "ready",
+    "path": "roles/ivano/",
+    "lines": 1,
+    "duration_sec": 27.5
+  },
+  {
+    "id": "mom",
+    "character": "MOM / 里奥母亲",
+    "actor": "Joni",
+    "tier": "线上/线下待定",
+    "voice_id": "English_Wiselady",
+    "status": "ready",
+    "path": "roles/mom/",
+    "lines": 1,
+    "duration_sec": 18.4
+  },
+  {
+    "id": "ai-assistant",
+    "character": "AI ASSISTANT / AI助手",
+    "actor": "Demi",
+    "tier": "线上（合成语音）",
+    "voice_id": "English_SereneWoman",
+    "status": "ready",
+    "path": "roles/ai-assistant/",
+    "lines": 2,
+    "duration_sec": 21.53
+  },
+  {
+    "id": "lucilla-ai",
+    "character": "LUCILLA-AI / 露西拉AI",
+    "actor": "Demi",
+    "tier": "线上（合成语音）",
+    "voice_id": "English_Whispering_girl",
+    "status": "ready",
+    "path": "roles/lucilla-ai/",
+    "lines": 1,
+    "duration_sec": 16.49
   }
 ]
