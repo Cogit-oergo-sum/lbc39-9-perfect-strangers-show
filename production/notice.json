@@ -1,0 +1,11 @@
+{
+  "enabled": true,
+  "title": "📢 全组实时公告栏",
+  "badge": "Google Doc 实时同步",
+  "privacy_warning": "公开页面提醒：此公告栏公网可见，仅填道具、分工、时间等无敏事项，严禁写入具体门牌号、门锁密码或手机号（具体集合地址请查微信群）。",
+  "doc_id": "1OBlb1MLoFfvHN2tecSWCi05rxRTYWZ87LFOVHkmihqE",
+  "edit_url": "https://docs.google.com/document/d/1OBlb1MLoFfvHN2tecSWCi05rxRTYWZ87LFOVHkmihqE/edit",
+  "embed_url": "https://docs.google.com/document/d/1OBlb1MLoFfvHN2tecSWCi05rxRTYWZ87LFOVHkmihqE/preview",
+  "embed_height": 260,
+  "fallback_hint": "若下方空白或提示无权限：① 请确认管理员已开启「知道链接的任何人可查看（仅查看）」或已用受邀 Google 账号登录；② 国内网络加载 Google Docs 需代理，也可直接点击右上角「✏️ 编辑公告」打开原文档。"
+}

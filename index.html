@@ -118,6 +118,105 @@
     font-weight: 600;
     color: var(--role-color, var(--accent));
   }
+  .notice-board {
+    background: var(--card);
+    border: 1px solid #cbd5e1;
+    border-left: 5px solid #d97706;
+    border-radius: 14px;
+    padding: 16px 18px;
+    margin-bottom: 18px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+  }
+  .notice-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .notice-title-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .notice-title-row h2 {
+    margin: 0;
+    font-size: 16px;
+    color: #111827;
+  }
+  .notice-badge {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #fef3c7;
+    color: #92400e;
+  }
+  .notice-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .notice-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 11px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: #f9fafb;
+    color: #374151;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    line-height: 1.4;
+  }
+  .notice-btn:hover {
+    background: #f3f4f6;
+  }
+  .notice-btn-primary {
+    background: #1d4ed8;
+    border-color: #1d4ed8;
+    color: #ffffff;
+  }
+  .notice-btn-primary:hover {
+    background: #1e40af;
+  }
+  .notice-warning {
+    background: #fffbeb;
+    border: 1px solid #fcd34d;
+    color: #92400e;
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+  .notice-frame-wrap {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    background: #f9fafb;
+  }
+  .notice-frame {
+    display: block;
+    width: 100%;
+    border: 0;
+    background: #ffffff;
+  }
+  .notice-foot {
+    margin: 8px 0 0;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .notice-board.collapsed .notice-frame-wrap,
+  .notice-board.collapsed .notice-foot {
+    display: none;
+  }
 </style>
 </head>
 <body>
@@ -129,6 +228,8 @@
 </header>
 
 <main class="container">
+  <section id="noticeBoard" class="notice-board" style="display:none" aria-label="全组实时公告栏"></section>
+
   <a class="full-banner" href="full-script/">
     <div>
       <h2>📖 全剧总台词本（v3.2｜8 场 · 193 句）</h2>
@@ -292,6 +393,102 @@
   </div>
 </main>
 <script>
+  fetch("production/notice.json?t=" + Math.floor(Date.now() / 60000))
+    .then((r) => (r.ok ? r.json() : null))
+    .then((data) => {
+      if (!data || data.enabled !== true) return;
+      const board = document.getElementById("noticeBoard");
+      if (!board) return;
+      board.textContent = "";
+
+      const head = document.createElement("div");
+      head.className = "notice-head";
+
+      const titleRow = document.createElement("div");
+      titleRow.className = "notice-title-row";
+      const h2 = document.createElement("h2");
+      h2.textContent = data.title || "📢 全组实时公告栏";
+      titleRow.appendChild(h2);
+      if (data.badge) {
+        const badge = document.createElement("span");
+        badge.className = "notice-badge";
+        badge.textContent = data.badge;
+        titleRow.appendChild(badge);
+      }
+      head.appendChild(titleRow);
+
+      const actions = document.createElement("div");
+      actions.className = "notice-actions";
+
+      let iframe = null;
+      const baseEmbedUrl = data.embed_url || "";
+
+      const refreshBtn = document.createElement("button");
+      refreshBtn.type = "button";
+      refreshBtn.className = "notice-btn";
+      refreshBtn.textContent = "🔄 刷新";
+      refreshBtn.addEventListener("click", () => {
+        if (!iframe || !baseEmbedUrl) return;
+        const sep = baseEmbedUrl.includes("?") ? "&" : "?";
+        iframe.src = baseEmbedUrl + sep + "t=" + Date.now();
+      });
+      actions.appendChild(refreshBtn);
+
+      const toggleBtn = document.createElement("button");
+      toggleBtn.type = "button";
+      toggleBtn.className = "notice-btn";
+      toggleBtn.textContent = "收起";
+      toggleBtn.addEventListener("click", () => {
+        const isCollapsed = board.classList.toggle("collapsed");
+        toggleBtn.textContent = isCollapsed ? "展开" : "收起";
+      });
+      actions.appendChild(toggleBtn);
+
+      if (data.edit_url) {
+        const editLink = document.createElement("a");
+        editLink.className = "notice-btn notice-btn-primary";
+        editLink.href = data.edit_url;
+        editLink.target = "_blank";
+        editLink.rel = "noopener noreferrer";
+        editLink.textContent = "✏️ 编辑公告 ↗";
+        actions.appendChild(editLink);
+      }
+
+      head.appendChild(actions);
+      board.appendChild(head);
+
+      if (data.privacy_warning) {
+        const warn = document.createElement("div");
+        warn.className = "notice-warning";
+        warn.textContent = data.privacy_warning;
+        board.appendChild(warn);
+      }
+
+      if (baseEmbedUrl) {
+        const wrap = document.createElement("div");
+        wrap.className = "notice-frame-wrap";
+        iframe = document.createElement("iframe");
+        iframe.className = "notice-frame";
+        iframe.src = baseEmbedUrl;
+        iframe.title = data.title || "全组实时公告栏";
+        iframe.loading = "lazy";
+        iframe.referrerPolicy = "no-referrer";
+        iframe.style.height = (Number(data.embed_height) || 260) + "px";
+        wrap.appendChild(iframe);
+        board.appendChild(wrap);
+      }
+
+      if (data.fallback_hint) {
+        const foot = document.createElement("p");
+        foot.className = "notice-foot";
+        foot.textContent = data.fallback_hint;
+        board.appendChild(foot);
+      }
+
+      board.style.display = "block";
+    })
+    .catch(() => {});
+
   fetch("modules.json?t=" + Math.floor(Date.now() / 60000))
     .then((r) => (r.ok ? r.json() : null))
     .then((data) => {

@@ -15,6 +15,7 @@
   - `分角色个人台词本（v3.2）` 文件夹：`1jOKI4USQQUMi431KGQFjpx4gB21xK1jv`
   - `《完美陌生人》英文表演秀｜项目立项书与核心任务书`：`1L5Zl-hv3TPzbEXNobjaPnfqj5BTUTRmvfvIMZDYYRNY`
   - `剪辑视频测试验证` 文件夹（存放视频原片与粗剪成片）：`1OdOFqUa7gCwDFcmM4bNwigVpqhkHp6xa`
+  - `00_全组实时公告与拍片事务板`（首页内嵌公告栏数据源）：`1OBlb1MLoFfvHN2tecSWCi05rxRTYWZ87LFOVHkmihqE`
 
 ---
 
@@ -31,8 +32,13 @@
 > **[双 AI 协作约定 · 2026-12-04 更新] 全剧台词页 26 Beat 注入钩子**
 > - 上游 `build_multi_role_site.py` 已在 `full-script/index.html` 中内置 `fetch("../production/staging/beats.json")` 钩子，按每句对白 `id="seq-<N>"` 自动插入 26 Beat 分拍横幅（含排期时段、场记表跳转与拍摄详情弹窗）。
 > - **上游 AI 重建 `full-script/` 或更新台词前，请务必检查并保留 `id="seq-<N>"` 卡片编号与 `beats.json` 动态加载钩子**；拍摄排期、机位与道具明细由制片侧统一在 `production/staging/beats.json` 维护，互不覆盖。
+>
+> **[双 AI 协作约定 · 2026-12-04 新增] 首页实时公告栏注入钩子**
+> - 上游 `build_multi_role_site.py` 的 `render_home_html()` 已在首页 `index.html` 顶部内置 `id="noticeBoard"` 容器及 `fetch("production/notice.json")` 钩子（含内嵌 `iframe`、刷新/收起控制与编辑直达按钮）。
+> - **上游 AI 更新或重建 `index.html` 前，请务必检查并保留 `id="noticeBoard"` 容器及 `fetch("production/notice.json")` 动态加载钩子**；公告标题、Google Doc 链接、内嵌参数与隐私红线提示由制片侧统一在 `production/notice.json` 维护，互不覆盖。
 
 ### 2. 制片与全流程扩展区（专供另一个 AI 自由写入，TTS 脚本永不覆盖）
+- `production/notice.json`：首页全局实时公告栏配置文件（Google Doc 预览/编辑链接、高度与隐私红线提示）。
 - `production/staging/`：现场调度、民宿布景图、机位平面图、道具清单页（建议各自建 `index.html` 与 `assets/`）。
 - `production/progress/`：整个事项的进展、里程碑追踪与任务看板页。
 - `production/editing/`：剪辑中间结果的版本记录、修改说明、时间码审片反馈表及指向 Google Drive 的视频直达链接。
