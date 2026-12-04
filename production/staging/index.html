@@ -164,6 +164,56 @@
   a.script-jump:hover { background: #ccfbf1; }
   details.cam-detail { margin-top: 4px; font-size: 12px; color: #4b5563; }
   details.cam-detail summary { cursor: pointer; font-weight: 600; color: #1d4ed8; }
+  .sop-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 12px;
+  }
+  .sop-box {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    background: #fafafa;
+    font-size: 13px;
+  }
+  .sop-box h3 { margin: 0 0 8px; font-size: 14px; color: #111827; }
+  .sop-cmd {
+    display: inline-block;
+    background: #fef3c7;
+    color: #92400e;
+    border: 1px solid #fde68a;
+    border-radius: 6px;
+    padding: 1px 6px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .sheet-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: #f0fdfa;
+    border: 1px solid #99f6e4;
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-bottom: 12px;
+    font-size: 12.5px;
+    color: #115e59;
+  }
+  .sheet-cta {
+    display: inline-block;
+    background: #0f766e;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 7px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .sheet-cta:hover { background: #115e59; }
   @media (max-width: 640px) {
     .hero h1 { font-size: 18px; }
     .card { padding: 14px; }
@@ -189,7 +239,37 @@
   </div>
 
   <section class="card">
-    <h2>一、四机位与桌面隐藏录音（参数速查）</h2>
+    <h2>一、每个 Beat 标准拍摄与打板流程（全组必看）</h2>
+    <div class="sop-grid">
+      <div class="sop-box">
+        <h3>1. 开拍打板（4 步）</h3>
+        <ul class="clean">
+          <li><strong>查红灯：</strong>Owen / Leon 确认 <code>Cam1–Cam4</code> 与桌心 <code>Audio-Master</code> 均已开始录制。</li>
+          <li><strong>英文报板：</strong>Leon 对桌心录音清晰口播 <span class="sop-cmd">"Scene XX, Beat YY, Take ZZ"</span>（例：<code>"Scene 01, Beat 02, Take 01"</code>）。</li>
+          <li><strong>单人拍板：</strong><strong>仅 Leon 单人</strong>在镜头可见处<strong>干脆单次拍掌 1 下</strong>（<strong>严禁集体拍手</strong>、严禁连拍两下）。</li>
+          <li><strong>静场起演：</strong>全员保持<strong>安静 2 秒</strong> → 导演/场记手势示意正式开演（勿喊大声盖过首句）。</li>
+        </ul>
+      </div>
+      <div class="sop-box">
+        <h3>2. 中途卡壳 / 重录（分情况）</h3>
+        <ul class="clean">
+          <li><strong>轻微忘词（不断机，推荐）：</strong>喊 <span class="sop-cmd">"Cut — 回到上一句 [关键词]"</span> → 全员静止 <strong>2 秒</strong> → <strong>Leon 单人再拍掌 1 下</strong> → 手势示意从上一句接演。</li>
+          <li><strong>严重穿帮 / 整条作废（停机重来）：</strong>停录前必须对麦补喊 <span class="sop-cmd">"NG — Discard Take"</span> 再停机；重开新一条时 Take 号顺延（如 <code>Take 02</code>）。</li>
+        </ul>
+      </div>
+      <div class="sop-box">
+        <h3>3. 演完收尾 &amp; 归档铁律</h3>
+        <ul class="clean">
+          <li><strong>结尾留白：</strong>最后一句落地后全员<strong>保持状态静止 2 秒</strong>（勿立刻笑场或低头看手机；<code>S07_B02</code> 静 4 秒、<code>S01_B04</code> 拥抱留 5 秒）。</li>
+          <li><strong>收尾口令：</strong>喊 <span class="sop-cmd">"Cut — Good Take"</span> 后统一停机，在 Google Sheets 登记最佳条。</li>
+          <li><strong>目录隔离：</strong><code>SXX_BYY/</code> 内仅放最终采用的 <strong>Best Take</strong> 原文件（若保留备选条须建 <code>SXX_BYY_T01/</code>、<code>_T02/</code> 子目录，严禁混放）。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>二、四机位与桌面隐藏录音（参数速查）</h2>
     <div class="table-wrap">
       <table>
         <thead>
@@ -243,7 +323,7 @@
   </section>
 
   <section class="card">
-    <h2>二、餐厅主桌座次与 4 机位平面示意图（第 2–7 场）</h2>
+    <h2>三、餐厅主桌座次与 4 机位平面示意图（第 2–7 场）</h2>
     <div class="svg-wrap">
       <svg viewBox="0 0 760 400" width="100%" style="max-width:720px;height:auto;" aria-label="餐桌座次与4机位平面示意图">
         <rect x="0" y="0" width="760" height="400" rx="12" fill="#f9fafb"/>
@@ -308,7 +388,7 @@
   </section>
 
   <section class="card">
-    <h2>三、压缩排期时间表（Day 1 14:00 起至深夜 ＋ Day 2 13:00 硬撤场） & 强制道具</h2>
+    <h2>四、压缩排期时间表（Day 1 14:00 起至深夜 ＋ Day 2 13:00 硬撤场） & 强制道具</h2>
     <div class="grid-2">
       <div class="subbox">
         <h3>精确时段规划（按空间与天光排序）</h3>
@@ -335,7 +415,11 @@
   </section>
 
   <section class="card">
-    <h2>四、26 Beat 现场打板与场记清单（与台词本页双向联动）</h2>
+    <h2>五、26 Beat 现场打板与场记清单（与台词本页双向联动）</h2>
+    <div class="sheet-bar">
+      <div><strong>全组实时同步记录：</strong>各 Beat 进度勾选、Take 记录、最佳条（Best）及换机位备注统一在 Google Sheets 登记；下方表格最左侧「本地自查」仅保存在当前设备浏览器。</div>
+      <a class="sheet-cta" href="https://docs.google.com/spreadsheets/d/17fklkT0zqIzFq2XhUGQCa1mrkUei710Ybxg-fuAt9jo/edit" target="_blank" rel="noopener noreferrer">📊 打开实时场记记录表（Google Sheets）↗</a>
+    </div>
     <div class="filter-bar" id="sceneFilter">
       <button class="btn active" data-sort="shoot">按拍摄顺位 (#1–#26)</button>
       <button class="btn" data-sort="script">按剧本顺序 (S01–S08)</button>
@@ -349,13 +433,13 @@
       <button class="btn" data-scene="S06">第6场</button>
       <button class="btn" data-scene="S07">第7场</button>
       <button class="btn" data-scene="S08">第8场</button>
-      <span class="progress-pill" id="beatProgress">已完成 0 / 26</span>
+      <span class="progress-pill" id="beatProgress">本地自查 0 / 26</span>
     </div>
     <div class="table-wrap">
       <table>
         <thead>
           <tr>
-            <th style="width:48px;">完成</th>
+            <th style="width:68px;">本地自查</th>
             <th style="width:118px;">拍次 / Beat</th>
             <th style="width:155px;">排期时段 &amp; 句数</th>
             <th style="width:190px;">参与演员（叫人清单）</th>
@@ -384,7 +468,7 @@ function render() {
   body.innerHTML = "";
   let doneCount = 0;
   BEATS_DATA.forEach((b) => { if (saved[b.beat]) doneCount++; });
-  document.getElementById("beatProgress").textContent = "已完成 " + doneCount + " / " + BEATS_DATA.length;
+  document.getElementById("beatProgress").textContent = "本地自查 " + doneCount + " / " + BEATS_DATA.length;
 
   let list = BEATS_DATA.filter((b) => curScene === "ALL" || b.scene === curScene);
   if (curSort === "shoot") {

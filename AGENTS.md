@@ -16,6 +16,7 @@
   - `《完美陌生人》英文表演秀｜项目立项书与核心任务书`：`1L5Zl-hv3TPzbEXNobjaPnfqj5BTUTRmvfvIMZDYYRNY`
   - `剪辑视频测试验证` 文件夹（存放视频原片与粗剪成片）：`1OdOFqUa7gCwDFcmM4bNwigVpqhkHp6xa`
   - `00_全组实时公告与拍片事务板`（首页内嵌公告栏数据源）：`1OBlb1MLoFfvHN2tecSWCi05rxRTYWZ87LFOVHkmihqE`
+  - `01_现场26Beat场记打板记录表`（Google Sheets 实时场记）：`17fklkT0zqIzFq2XhUGQCa1mrkUei710Ybxg-fuAt9jo`
 
 ---
 

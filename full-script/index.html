@@ -438,6 +438,26 @@
     font-size: 12px;
     font-weight: 600;
   }
+  .beat-sheet-btn {
+    display: inline-block;
+    background: #1d4ed8;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 7px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .beat-slate-box {
+    background: #fffbeb;
+    border: 1px solid #fcd34d;
+    border-radius: 8px;
+    padding: 8px 10px;
+    margin-top: 8px;
+    font-size: 12.5px;
+    color: #92400e;
+    line-height: 1.5;
+  }
 
 </style>
 </head>
@@ -3183,6 +3203,7 @@
   const modalMeta = document.getElementById("beatModalMeta");
   const modalTitle = document.getElementById("beatModalTitle");
   const modalBody = document.getElementById("beatModalBody");
+  let SLATE_SHEET_URL = "";
 
   function pad3(n) { return String(n).padStart(3, "0"); }
   function closeModal() { backdrop.classList.remove("open"); }
@@ -3217,6 +3238,12 @@
     const d0 = document.createElement("div");
     d0.innerHTML = "<strong>" + (b.cast || []).join("、") + "</strong>" + (b.cast_note ? "<div style='color:#4b5563;font-size:12px;margin-top:2px;'>" + b.cast_note + "</div>" : "");
 
+    const m = /^S(\d+)_B(\d+)$/.exec(b.beat || "");
+    const slateCode = m ? ("Scene " + m[1] + ", Beat " + m[2] + ", Take 01") : (b.beat + ", Take 01");
+    const slateBox = document.createElement("div");
+    slateBox.className = "beat-slate-box";
+    slateBox.textContent = '🎬 报板口令："' + slateCode + '" → Leon 单拍 1 下 → 静 2 秒开演；演完静 2 秒喊 "Cut — Good Take"（废条喊 "NG — Discard Take"）';
+
     const t1 = document.createElement("div");
     t1.className = "beat-sec-title";
     t1.textContent = "一、核心场景与核心动作";
@@ -3242,20 +3269,35 @@
 
     const foot = document.createElement("div");
     foot.className = "beat-modal-foot";
+    const footLinks = document.createElement("div");
+    footLinks.style.display = "flex";
+    footLinks.style.gap = "8px";
+    footLinks.style.flexWrap = "wrap";
     const jump = document.createElement("a");
     jump.className = "beat-jump-btn";
     jump.href = "../production/staging/#" + b.beat;
     jump.textContent = "前往现场调度与场记表打卡 ↗";
+    footLinks.appendChild(jump);
+    if (SLATE_SHEET_URL) {
+      const sheetLink = document.createElement("a");
+      sheetLink.className = "beat-sheet-btn";
+      sheetLink.href = SLATE_SHEET_URL;
+      sheetLink.target = "_blank";
+      sheetLink.rel = "noopener noreferrer";
+      sheetLink.textContent = "📊 填在线场记表 ↗";
+      footLinks.appendChild(sheetLink);
+    }
     const c2 = document.createElement("button");
     c2.type = "button";
     c2.className = "beat-close";
     c2.textContent = "关闭";
     c2.addEventListener("click", closeModal);
-    foot.appendChild(jump);
+    foot.appendChild(footLinks);
     foot.appendChild(c2);
 
     modalBody.appendChild(t0);
     modalBody.appendChild(d0);
+    modalBody.appendChild(slateBox);
     modalBody.appendChild(t1);
     modalBody.appendChild(d1);
     modalBody.appendChild(t2);
@@ -3270,6 +3312,7 @@
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (data) {
       if (!data || !Array.isArray(data.beats)) return;
+      SLATE_SHEET_URL = data.slate_sheet_url || "";
       data.beats.forEach(function (b) {
         const anchor = document.getElementById("seq-" + b.start);
         if (!anchor || !anchor.parentNode) return;
