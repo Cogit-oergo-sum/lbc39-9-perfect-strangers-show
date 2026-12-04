@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>事项进展与分工看板｜LBC39-9《完美陌生人》表演秀</title>
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --card: #ffffff;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --border: #e5e7eb;
+    --accent: #1d4ed8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Roboto", "Noto Sans CJK SC", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  .hero { background: #ffffff; border-bottom: 1px solid var(--border); padding: 18px 16px; }
+  .hero-inner { max-width: 1020px; margin: 0 auto; }
+  .back-link { display: inline-block; font-size: 13px; font-weight: 600; color: var(--accent); text-decoration: none; margin-bottom: 6px; }
+  .hero h1 { margin: 0; font-size: 20px; }
+  .hero p { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+  .container { max-width: 1020px; margin: 18px auto 56px; padding: 0 16px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+  }
+  .card h2 { margin: 0 0 12px; font-size: 16px; color: #111827; }
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 600px; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { background: #f9fafb; font-weight: 700; color: #374151; }
+  .pill { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+  .pill-done { background: #dcfce7; color: #166534; }
+  .pill-now { background: #dbeafe; color: #1e40af; }
+  .pill-wait { background: #fef3c7; color: #92400e; }
+  .pill-todo { background: #f3f4f6; color: #4b5563; }
+  a.inline-link { color: var(--accent); font-weight: 600; text-decoration: none; }
+  a.inline-link:hover { text-decoration: underline; }
+  @media (max-width: 640px) {
+    .hero h1 { font-size: 18px; }
+    .card { padding: 14px; }
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <a class="back-link" href="../../">← 返回排练与制片中心首页</a>
+    <h1>项目里程碑、全组分工与线上配音/UI 看板</h1>
+    <p>同步《项目立项书与核心任务书》7 大节点 ｜ 全员昵称索引 ｜ 12/5–12/6 集中拍摄前最终准备</p>
+  </div>
+</header>
+
+<main class="container">
+  <section class="card">
+    <h2>一、项目 7 大里程碑进度追踪</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>时间节点</th><th>阶段事项</th><th>当前状态</th><th>关键交付与备注</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>11/20</strong></td><td>立项变更确认 &amp; 选角定岗</td><td><span class="pill pill-done">已完成</span></td><td>确定 7 线下 + 3 线上架构与两篇核心课文主题</td></tr>
+          <tr><td><strong>11/24</strong></td><td>分场大纲 &amp; 原片对照定稿</td><td><span class="pill pill-done">已完成</span></td><td>8 场结构与 AI 新秘密定稿</td></tr>
+          <tr><td><strong>11/28</strong></td><td>v3.2 全英文台词本与音频站上线</td><td><span class="pill pill-done">已完成</span></td><td>193 句双语台词本 + 角色语音跟读页上线（12/4 微调同步）</td></tr>
+          <tr><td><strong>12/1–12/4</strong></td><td>围读纠音 &amp; 拍摄/AI 剪辑准备</td><td><span class="pill pill-now">收尾冲刺</span></td><td>三机 1080p 30fps 真机对齐验证通过（误差 1.9ms）；待补齐线上配音定稿与 UI 素材</td></tr>
+          <tr><td><strong>12/5–12/6</strong></td><td><strong>民宿现场集中拍摄</strong></td><td><span class="pill pill-todo">即将开机</span></td><td><strong>Day 1 14:00–深夜 + Day 2 09:30–13:00 硬撤场</strong>；14:30 先拍 EVA &amp; ROCCO 并在 15:30 用现场 Mac 实时 AI 粗剪验片</td></tr>
+          <tr><td><strong>12/20</strong></td><td>粗剪 + 双语字幕全组审片</td><td><span class="pill pill-todo">待执行</span></td><td>AI 粗装配出 V1–V5 工程后人工精剪反应镜头与调色</td></tr>
+          <tr><td><strong>12/27 → 1/2</strong></td><td>终版冻结 &amp; 课堂线上首映</td><td><span class="pill pill-todo">待执行</span></td><td>12/27 冻结播放链路，1/2 正式展演</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>二、剧组全员角色与幕后分工（昵称版）</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>分工组别</th><th>成员昵称</th><th>对应角色 / 职责</th><th>状态</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>线下主演 #1</td><td><strong>Vapor</strong></td><td>ROCCO / 罗科（男主人、外科医生）</td><td><span class="pill pill-done">已定岗</span></td></tr>
+          <tr><td>线下主演 #2</td><td><strong>Caroline</strong></td><td>EVA / 伊娃（女主人、心理咨询师）</td><td><span class="pill pill-done">已定岗</span></td></tr>
+          <tr><td>线下主演 #3</td><td><strong>Mark</strong></td><td>LEO / 里奥（资深合规律师）</td><td><span class="pill pill-done">已定岗</span></td></tr>
+          <tr><td>线下主演 #4</td><td><strong>Barry</strong></td><td>PEPPE / 佩佩（转型通才、前体育老师）</td><td><span class="pill pill-done">已定岗</span></td></tr>
+          <tr><td>线下主演 #5</td><td><strong>Issy</strong></td><td>BIANCA / 比安卡（兽医、新婚妻子）</td><td><span class="pill pill-done">已定岗</span></td></tr>
+          <tr><td>线下主演 #6</td><td><strong>Rhett</strong></td><td>COSIMO / 科西莫（新婚投机者）</td><td><span class="pill pill-done">已定岗</span></td></tr>
+          <tr><td>线下主演 #7</td><td><strong>Dwhite</strong></td><td>CARLOTTA / 卡洛塔（书籍设计师）</td><td><span class="pill pill-done">已定岗</span></td></tr>
+          <tr><td>线下 / 线上声源</td><td><strong>Yellow</strong></td><td>SOFIA / 索菲亚 &amp; MARIKA / 玛丽卡</td><td><span class="pill pill-wait">需区分少女/成年声线</span></td></tr>
+          <tr><td>线上声源</td><td><strong>Joni</strong></td><td>MOM / 里奥母亲 &amp; DAVID / 大卫</td><td><span class="pill pill-wait">跨性别待拆分/确认</span></td></tr>
+          <tr><td>线上声源</td><td><strong>【待定】</strong></td><td>IVANO / 伊万诺（比安卡前任）</td><td><span class="pill pill-wait">待认领</span></td></tr>
+          <tr><td>合成语音</td><td><strong>Demi</strong></td><td>AI ASSISTANT / AI 助手 &amp; LUCILLA-AI</td><td><span class="pill pill-done">已定岗</span></td></tr>
+          <tr><td>现场拍摄协助</td><td><strong>Owen</strong></td><td>机位架设、灯光对齐、频闪校验与原片归档</td><td><span class="pill pill-done">已确认</span></td></tr>
+          <tr><td>现场拍摄协助</td><td><strong>Leon</strong></td><td>桌心录音监控、拍板场记、道具连戏与对戏提示</td><td><span class="pill pill-done">已确认</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>三、线上干声（12 句）与 8 处手机弹窗 UI 准备索引</h2>
+    <p style="font-size:13px;color:var(--muted);margin-top:0;">干声要求：在安静小房间近距无损录制，<strong>严禁配音员自行加电话变声或混响滤镜</strong>；若开拍前真人干声未齐，现场先借用参考音频对戏，后期统一替换干声。</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>声源 / 角色</th><th>演员</th><th>台词句号与场次</th><th>试听参考入口</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>SOFIA（索菲亚）</strong></td><td>Yellow</td><td><code>L024</code>(S01) · <code>L097, L099, L101</code>(S03)</td><td><a class="inline-link" href="../../full-script/">全剧台词本页查词 →</a></td></tr>
+          <tr><td><strong>AI ASSISTANT</strong></td><td>Demi</td><td><code>L077, L080</code>(S03)</td><td><a class="inline-link" href="../../roles/ai-assistant/">进入试听页 →</a></td></tr>
+          <tr><td><strong>IVANO（伊万诺）</strong></td><td>待定</td><td><code>L121</code>(S04)</td><td><a class="inline-link" href="../../roles/ivano/">进入试听页 →</a></td></tr>
+          <tr><td><strong>MOM（里奥母亲）</strong></td><td>Joni</td><td><code>L129</code>(S04)</td><td><a class="inline-link" href="../../roles/mom/">进入试听页 →</a></td></tr>
+          <tr><td><strong>LUCILLA-AI</strong></td><td>Demi</td><td><code>L137</code>(S05)</td><td><a class="inline-link" href="../../roles/lucilla-ai/">进入试听页 →</a></td></tr>
+          <tr><td><strong>DAVID（大卫）</strong></td><td>Joni</td><td><code>L159, L160</code>(S06)</td><td><a class="inline-link" href="../../roles/david/">进入试听页 →</a></td></tr>
+          <tr><td><strong>MARIKA（玛丽卡）</strong></td><td>Yellow</td><td><code>L169</code>(S06)</td><td><a class="inline-link" href="../../full-script/">全剧台词本页查词 →</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3 style="margin:16px 0 8px;font-size:14px;">8 处手机画中画 UI 弹窗清单（方案 A，后期叠角）</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>编号</th><th>触发节点</th><th>关键英文画面文案</th></tr></thead>
+        <tbody>
+          <tr><td><strong>UI#1</strong></td><td><code>S01_B03 / L024</code></td><td>语音条：<code>Sofia</code>（0:14 波形）</td></tr>
+          <tr><td><strong>UI#2</strong></td><td><code>S03_B02 / L077, L080</code></td><td><code>AI Assistant</code> 环形声波动画</td></tr>
+          <tr><td><strong>UI#3</strong></td><td><code>S03_B03 / L083</code></td><td>推送：<code>FitPro Store — Urgent Flash Sale: 30% off adjustable dumbbells...</code></td></tr>
+          <tr><td><strong>UI#4</strong></td><td><code>S03_B05 / L095–L101</code></td><td>免提来电：<code>Sofia (Speaker On)</code></td></tr>
+          <tr><td><strong>UI#5</strong></td><td><code>S04_B01–B03</code></td><td>① 佩佩面前手机群聊：<code>Giulio: Leo, bring spare bibs!</code>；② 来电 <code>Ivano</code>；③ 邮件 <code>Greenwood Senior Residence — Private room price and admission forms.</code>；④ 语音 <code>Mom</code></td></tr>
+          <tr><td><strong>UI#6</strong></td><td><code>S05_B01–B02</code></td><td>① 粉色爱心 <code>Lucilla (10:00 PM)</code>；② <code>EmpathyFlow AI: Automated empathetic follow-up emails sent to four distressed patients. Zero manual edits made.</code>；③ <code>Cosimo: Don’t wear the gold hoops tonight...</code></td></tr>
+          <tr><td><strong>UI#7</strong></td><td><code>S06_B01–B02</code></td><td>① 佩佩面前手机来电 <code>David (Managing Partner)</code>；② 科西莫手机来电 <code>Marika (Work)</code></td></tr>
+          <tr><td><strong>UI#8</strong></td><td><code>S07_B01 &amp; S08_B02</code></td><td><code>Lucilla AI — Virtual Companion</code> 对话界面 ＋ 第 8 场庭院三屏暗涌</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+</body>
+</html>

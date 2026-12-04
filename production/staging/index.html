@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>现场调度与机位打板｜LBC39-9《完美陌生人》表演秀</title>
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --card: #ffffff;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --border: #e5e7eb;
+    --accent: #1d4ed8;
+    --warn-bg: #fffbeb;
+    --warn-border: #f59e0b;
+    --ok-bg: #ecfdf5;
+    --ok-text: #065f46;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Roboto", "Noto Sans CJK SC", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  .hero {
+    background: #ffffff;
+    border-bottom: 1px solid var(--border);
+    padding: 18px 16px;
+  }
+  .hero-inner { max-width: 1020px; margin: 0 auto; }
+  .top-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 6px;
+  }
+  .back-link {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .hero h1 { margin: 0; font-size: 20px; }
+  .hero p { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+  .container { max-width: 1020px; margin: 18px auto 56px; padding: 0 16px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+  }
+  .card h2 { margin: 0 0 12px; font-size: 16px; color: #111827; }
+  .alert {
+    background: var(--warn-bg);
+    border: 1px solid #fde68a;
+    border-left: 4px solid var(--warn-border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 13px;
+    margin-bottom: 14px;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 12px;
+  }
+  .subbox {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    background: #fafafa;
+    font-size: 13px;
+  }
+  .subbox h3 { margin: 0 0 6px; font-size: 14px; color: #111827; }
+  ul.clean { margin: 6px 0 0; padding-left: 18px; font-size: 13px; }
+  ul.clean li { margin-bottom: 4px; }
+  .table-wrap { overflow-x: auto; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    min-width: 660px;
+  }
+  th, td {
+    text-align: left;
+    padding: 9px 10px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  th { background: #f9fafb; font-weight: 700; color: #374151; }
+  tr[id] { scroll-margin-top: 24px; }
+  tr.highlight-target { outline: 2px solid #0f766e; background: #f0fdfa; }
+  .tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #eff6ff;
+    color: #1e40af;
+    white-space: nowrap;
+  }
+  .tag-warn { background: #fef3c7; color: #92400e; }
+  .tag-teal { background: #ccfbf1; color: #115e59; }
+  .svg-wrap {
+    width: 100%;
+    overflow-x: auto;
+    text-align: center;
+    background: #f9fafb;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px;
+  }
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+    align-items: center;
+  }
+  .btn {
+    border: 1px solid var(--border);
+    background: #ffffff;
+    color: #374151;
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn.active {
+    background: var(--accent);
+    color: #ffffff;
+    border-color: var(--accent);
+  }
+  .beat-done { background: var(--ok-bg); }
+  .progress-pill {
+    margin-left: auto;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ok-text);
+    background: var(--ok-bg);
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+  a.script-jump {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    color: #0f766e;
+    text-decoration: none;
+    background: #f0fdfa;
+    border: 1px solid #99f6e4;
+    padding: 2px 8px;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+  a.script-jump:hover { background: #ccfbf1; }
+  details.cam-detail { margin-top: 4px; font-size: 12px; color: #4b5563; }
+  details.cam-detail summary { cursor: pointer; font-weight: 600; color: #1d4ed8; }
+  @media (max-width: 640px) {
+    .hero h1 { font-size: 18px; }
+    .card { padding: 14px; }
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <div class="top-nav">
+      <a class="back-link" href="../../">← 返回排练与制片中心首页</a>
+      <a class="back-link" href="../../full-script/">📖 打开带 26 Beat 弹窗的全剧台词本</a>
+    </div>
+    <h1>现场调度、压缩排期与 26 Beat 打板清单</h1>
+    <p>拍摄窗口：<strong>Day 1 (12/5 14:00–深夜) ＋ Day 2 (12/6 09:30–13:00 硬撤场)</strong> ｜ 幕后协助：Owen（机位/灯光/存储）、Leon（场记/收音/打板/道具）</p>
+  </div>
+</header>
+
+<main class="container">
+  <div class="alert">
+    <strong>全组开拍铁律：</strong>统一锁死 <strong>1920×1080 · 30fps（29.97p）· 快门 1/50s 或 1/100s</strong>（防 50Hz 频闪）· 手动同色温 K 值 · <strong>严禁微信传片</strong>。<br />
+    <strong>15:30 实时验片：</strong>14:30 先拍厨房 <code>S01_B02</code>（EVA &amp; ROCCO），拍完立刻拷盘进现场 Mac 直跑 AI 粗剪验证；同时不停机拍卧室/厨房换机。<strong>19:00 进主桌前仍需对主桌吊灯补录 10 秒查频闪！</strong>
+  </div>
+
+  <section class="card">
+    <h2>一、四机位与桌面隐藏录音（参数速查）</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>机位</th>
+            <th>设备</th>
+            <th>拍摄分工（AI 自动切镜基准）</th>
+            <th>参数锁死设置</th>
+            <th>禁用项</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="tag">Cam1</span></td>
+            <td>Nikon Z5 II（脚架）</td>
+            <td>ROCCO (Vapor) / EVA (Caroline)<br><em>第 7 场转重点盯 PEPPE (Barry)</em></td>
+            <td>1080p 30p · 快门 1/50s(或 1/100s) · 标准 SDR · 手动色温 K</td>
+            <td>禁 N-Log/HLG、禁 AWB、禁 1/60s</td>
+          </tr>
+          <tr>
+            <td><span class="tag">Cam2</span></td>
+            <td>Samsung S23 Ultra（脚架）</td>
+            <td>LEO (Mark) / CARLOTTA (Dwhite) / PEPPE (Barry)</td>
+            <td>专业视频 FHD 1080p 30fps · 快门 1/50s(或 1/100s) · 手动同 K 值</td>
+            <td>禁选 HD 720p、关 HDR10+、关自动 FPS</td>
+          </tr>
+          <tr>
+            <td><span class="tag">Cam3</span></td>
+            <td>备用 iPhone / Android</td>
+            <td>BIANCA (Issy) / COSIMO (Rhett) ＋ 桌面特写 / 第 6 场走廊跟拍</td>
+            <td>1080p 30fps · iPhone 锁 AE/AF · Android 锁手动 WB</td>
+            <td>关 HDR 视频、关自动 FPS、关美颜</td>
+          </tr>
+          <tr>
+            <td><span class="tag">Cam4</span></td>
+            <td>DJI Action 4（高位固定）</td>
+            <td>7 人圆桌安全全景兜底 ＋ 起身进出厨房动线</td>
+            <td>1080p 30fps · Normal(10-bit) · 标准去畸变 FOV · 1/50s(或 1/100s)</td>
+            <td>禁 D-Log M、禁超广角、禁拍人脸特写</td>
+          </tr>
+          <tr>
+            <td><span class="tag tag-warn">Audio-Master</span></td>
+            <td>1–2 台闲置手机（藏桌心）</td>
+            <td><strong>成片唯一主对白干声来源</strong>（垫软布隔绝木桌敲击）</td>
+            <td>飞行模式 · 三星录音机“标准”最高音质 / iPhone“无损”语音备忘录</td>
+            <td>严禁使用桌上 7 台道具手机录音</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>二、餐厅主桌座次与 4 机位平面示意图（第 2–7 场）</h2>
+    <div class="svg-wrap">
+      <svg viewBox="0 0 760 400" width="100%" style="max-width:720px;height:auto;" aria-label="餐桌座次与4机位平面示意图">
+        <rect x="0" y="0" width="760" height="400" rx="12" fill="#f9fafb"/>
+        <rect x="20" y="18" width="170" height="42" rx="8" fill="#e5e7eb"/>
+        <text x="105" y="44" text-anchor="middle" font-size="13" fill="#374151" font-weight="700">通往厨房 / 阳台门</text>
+        <rect x="570" y="18" width="170" height="42" rx="8" fill="#e5e7eb"/>
+        <text x="655" y="44" text-anchor="middle" font-size="13" fill="#374151" font-weight="700">通往走廊 / 玄关门</text>
+        <line x1="230" y1="22" x2="530" y2="22" stroke="#4b5563" stroke-width="6" stroke-dasharray="10,4"/>
+        <text x="380" y="40" text-anchor="middle" font-size="12" fill="#6b7280">窗户全片拉严遮光窗帘</text>
+
+        <rect x="210" y="110" width="340" height="170" rx="22" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+        <text x="380" y="148" text-anchor="middle" font-size="13" fill="#92400e" font-weight="700">餐桌中心：7 台道具手机（全静音/飞行模式）</text>
+        <rect x="295" y="166" width="170" height="48" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+        <text x="380" y="187" text-anchor="middle" font-size="12" fill="#065f46" font-weight="700">Audio-Master 隐藏录音</text>
+        <text x="380" y="204" text-anchor="middle" font-size="11" fill="#047857">花瓶后 · 垫软餐巾防震</text>
+
+        <circle cx="380" cy="86" r="22" fill="#ef4444"/>
+        <text x="380" y="90" text-anchor="middle" font-size="11" fill="#fff" font-weight="700">EVA</text>
+        <text x="380" y="60" text-anchor="middle" font-size="11" fill="#4b5563">Caroline</text>
+
+        <circle cx="176" cy="145" r="22" fill="#10b981"/>
+        <text x="176" y="149" text-anchor="middle" font-size="11" fill="#fff" font-weight="700">LEO</text>
+        <text x="132" y="149" text-anchor="middle" font-size="11" fill="#4b5563">Mark</text>
+
+        <circle cx="176" cy="200" r="22" fill="#06b6d4"/>
+        <text x="176" y="204" text-anchor="middle" font-size="10" fill="#fff" font-weight="700">CARL</text>
+        <text x="128" y="204" text-anchor="middle" font-size="11" fill="#4b5563">Dwhite</text>
+
+        <circle cx="176" cy="255" r="22" fill="#f97316"/>
+        <text x="176" y="259" text-anchor="middle" font-size="11" fill="#fff" font-weight="700">PEPPE</text>
+        <text x="130" y="259" text-anchor="middle" font-size="11" fill="#4b5563">Barry</text>
+
+        <circle cx="584" cy="145" r="22" fill="#8b5cf6"/>
+        <text x="584" y="149" text-anchor="middle" font-size="10" fill="#fff" font-weight="700">BIANC</text>
+        <text x="628" y="149" text-anchor="middle" font-size="11" fill="#4b5563">Issy</text>
+
+        <circle cx="584" cy="200" r="22" fill="#b45309"/>
+        <text x="584" y="204" text-anchor="middle" font-size="10" fill="#fff" font-weight="700">COSIM</text>
+        <text x="630" y="204" text-anchor="middle" font-size="11" fill="#4b5563">Rhett</text>
+
+        <circle cx="584" cy="255" r="22" fill="#2563eb"/>
+        <text x="584" y="259" text-anchor="middle" font-size="11" fill="#fff" font-weight="700">ROCCO</text>
+        <text x="630" y="259" text-anchor="middle" font-size="11" fill="#4b5563">Vapor</text>
+
+        <rect x="44" y="318" width="160" height="58" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+        <text x="124" y="340" text-anchor="middle" font-size="12" fill="#1e3a8a" font-weight="700">Cam1 · Nikon Z5 II</text>
+        <text x="124" y="358" text-anchor="middle" font-size="11" fill="#1e40af">盯 EVA / ROCCO (S07 盯 PEPPE)</text>
+
+        <rect x="556" y="318" width="160" height="58" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+        <text x="636" y="340" text-anchor="middle" font-size="12" fill="#1e3a8a" font-weight="700">Cam2 · S23 Ultra</text>
+        <text x="636" y="358" text-anchor="middle" font-size="11" fill="#1e40af">盯 LEO / CARLOTTA / PEPPE</text>
+
+        <rect x="226" y="318" width="144" height="58" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+        <text x="298" y="340" text-anchor="middle" font-size="12" fill="#4c1d95" font-weight="700">Cam3 · 副手机游机</text>
+        <text x="298" y="358" text-anchor="middle" font-size="11" fill="#5b21b6">盯 BIANCA / COSIMO + 特写</text>
+
+        <rect x="390" y="318" width="144" height="58" rx="10" fill="#f3f4f6" stroke="#374151" stroke-width="2"/>
+        <text x="462" y="340" text-anchor="middle" font-size="12" fill="#111827" font-weight="700">Cam4 · Action 4</text>
+        <text x="462" y="358" text-anchor="middle" font-size="11" fill="#374151">高位全景安全机位（常开）</text>
+      </svg>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>三、压缩排期时间表（Day 1 14:00 起至深夜 ＋ Day 2 13:00 硬撤场） & 强制道具</h2>
+    <div class="grid-2">
+      <div class="subbox">
+        <h3>精确时段规划（按空间与天光排序）</h3>
+        <ul class="clean">
+          <li><strong>Day 1 14:00–14:30</strong>：全员正面定妆照（Z5 II 16:9 纯色墙胸上景）＋ Owen 10 秒频闪实测 ＋ Leon 测录音</li>
+          <li><strong>Day 1 14:30–15:25</strong>：<strong>先拍 #1 <code>S01_B02</code> + #2 <code>S01_B03</code></strong>（厨房 EVA &amp; ROCCO）→ 拍完 B02 立刻拷进现场 Mac 跑 AI 验片</li>
+          <li><strong>Day 1 15:30–16:40</strong>（等验片期间不停工）：#3 <code>S01_B01</code>（卧室角）→ #4 <code>S03_B04</code>（厨房换手机）</li>
+          <li><strong>Day 1 16:45–18:55</strong>（抢天光）：<code>16:45</code> #5 <code>S01_B04</code>（傍晚院门）→ 简餐/主桌架机 → <code>18:00</code> #6 <code>S08_B02</code>（夜院）→ #7 <code>S08_B01</code>（玄关）</li>
+          <li><strong>Day 1 19:00–深夜</strong>：补测 10s 主桌吊灯频闪后，连拍 <code>S02</code>(#8–11) → <code>S03</code>(#12–15) → <code>S04</code>(#16–19) → 视精力推进 <code>S05</code>(#20–22)</li>
+          <li><strong>Day 2 09:30–13:00（硬截止）</strong>：补完 <code>S05</code> → <code>10:25–11:10</code> <code>S06</code>(#23–24 爆发与耳光) → <code>11:15–12:25</code> <strong>关顶灯留烛光拍 <code>S07</code>(#25–26)</strong> → <code>12:25–12:50</code> 集中补 B-Roll → <strong>13:00 退房撤场</strong></li>
+        </ul>
+      </div>
+      <div class="subbox">
+        <h3>开机前清点：强制连戏道具</h3>
+        <ul class="clean">
+          <li><strong>两部外观完全一致黑手机</strong>（同磨砂黑壳 + 同位置小划痕，分给里奥 Mark 与佩佩 Barry）</li>
+          <li><strong>伊娃（Caroline）全程不可戴任何耳环</strong>（耳垂必须为空）</li>
+          <li>7 张桌卡：<code>In Pursuit of Taste — Zero Slop Zone</code></li>
+          <li>带 <code>€15</code> 价签红酒瓶（可撕下粘进瓶塞底）+ 提拉米苏盒 + 煎茄饼/意面 + 真蜡烛（备 2 套）</li>
+          <li>避孕套小袋（<code>S01_B02</code> 伊娃捏着出场）+ 亚麻餐巾</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>四、26 Beat 现场打板与场记清单（与台词本页双向联动）</h2>
+    <div class="filter-bar" id="sceneFilter">
+      <button class="btn active" data-sort="shoot">按拍摄顺位 (#1–#26)</button>
+      <button class="btn" data-sort="script">按剧本顺序 (S01–S08)</button>
+      <span style="color:#d1d5db;">|</span>
+      <button class="btn active" data-scene="ALL">全部 (26)</button>
+      <button class="btn" data-scene="S01">第1场</button>
+      <button class="btn" data-scene="S02">第2场</button>
+      <button class="btn" data-scene="S03">第3场</button>
+      <button class="btn" data-scene="S04">第4场</button>
+      <button class="btn" data-scene="S05">第5场</button>
+      <button class="btn" data-scene="S06">第6场</button>
+      <button class="btn" data-scene="S07">第7场</button>
+      <button class="btn" data-scene="S08">第8场</button>
+      <span class="progress-pill" id="beatProgress">已完成 0 / 26</span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:48px;">完成</th>
+            <th style="width:128px;">拍次 / Beat</th>
+            <th style="width:165px;">排期时段 &amp; 句数</th>
+            <th>核心场景、道具与 4 机位拍摄细节</th>
+            <th style="width:94px;">台词跳转</th>
+          </tr>
+        </thead>
+        <tbody id="beatBody"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<script>
+const KEY = "lbc39_beat_checks_v1";
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch(e) {}
+let curScene = "ALL";
+let curSort = "shoot";
+let BEATS_DATA = [];
+
+function pad3(n) { return String(n).padStart(3, "0"); }
+
+function render() {
+  const body = document.getElementById("beatBody");
+  body.innerHTML = "";
+  let doneCount = 0;
+  BEATS_DATA.forEach((b) => { if (saved[b.beat]) doneCount++; });
+  document.getElementById("beatProgress").textContent = "已完成 " + doneCount + " / " + BEATS_DATA.length;
+
+  let list = BEATS_DATA.filter((b) => curScene === "ALL" || b.scene === curScene);
+  if (curSort === "shoot") {
+    list.sort((a, b) => a.shoot_order - b.shoot_order);
+  } else {
+    list.sort((a, b) => a.start - b.start);
+  }
+
+  list.forEach((b) => {
+    const tr = document.createElement("tr");
+    tr.id = b.beat;
+    if (saved[b.beat]) tr.className = "beat-done";
+    if (window.location.hash === "#" + b.beat) tr.classList.add("highlight-target");
+
+    const tdChk = document.createElement("td");
+    const chk = document.createElement("input");
+    chk.type = "checkbox";
+    chk.checked = !!saved[b.beat];
+    chk.addEventListener("change", () => {
+      saved[b.beat] = chk.checked;
+      try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch(e) {}
+      render();
+    });
+    tdChk.appendChild(chk);
+
+    const tdId = document.createElement("td");
+    tdId.innerHTML = '<span class="tag tag-teal">拍次 #' + b.shoot_order + '</span><br><strong>' + b.beat + '</strong>';
+
+    const tdSlot = document.createElement("td");
+    const cnt = b.end - b.start + 1;
+    tdSlot.innerHTML = '<div>' + b.schedule_slot + '</div><code>L' + pad3(b.start) + '–L' + pad3(b.end) + '</code> (' + cnt + '句)';
+
+    const tdDesc = document.createElement("td");
+    const titleEl = document.createElement("div");
+    titleEl.innerHTML = "<strong>" + b.title + "</strong> — " + b.location_action;
+    const propEl = document.createElement("div");
+    propEl.style.fontSize = "12px";
+    propEl.style.color = "#92400e";
+    propEl.style.marginTop = "3px";
+    propEl.textContent = "道具/提示：" + b.props_audio_ui;
+    const det = document.createElement("details");
+    det.className = "cam-detail";
+    const sum = document.createElement("summary");
+    sum.textContent = "展开多机位拍摄方案 (" + b.cameras.length + " 路)";
+    const ul = document.createElement("ul");
+    ul.style.margin = "4px 0 0";
+    ul.style.paddingLeft = "16px";
+    b.cameras.forEach((c) => {
+      const li = document.createElement("li");
+      li.textContent = c;
+      ul.appendChild(li);
+    });
+    det.appendChild(sum);
+    det.appendChild(ul);
+    tdDesc.appendChild(titleEl);
+    tdDesc.appendChild(propEl);
+    tdDesc.appendChild(det);
+
+    const tdJump = document.createElement("td");
+    const link = document.createElement("a");
+    link.className = "script-jump";
+    link.href = "../../full-script/#beat-" + b.beat;
+    link.textContent = "📖 看台词 ↗";
+    tdJump.appendChild(link);
+
+    tr.appendChild(tdChk);
+    tr.appendChild(tdId);
+    tr.appendChild(tdSlot);
+    tr.appendChild(tdDesc);
+    tr.appendChild(tdJump);
+    body.appendChild(tr);
+  });
+}
+
+document.getElementById("sceneFilter").addEventListener("click", (e) => {
+  if (e.target.dataset.sort) {
+    curSort = e.target.dataset.sort;
+    document.querySelectorAll("#sceneFilter [data-sort]").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.sort === curSort);
+    });
+    render();
+  } else if (e.target.dataset.scene) {
+    curScene = e.target.dataset.scene;
+    document.querySelectorAll("#sceneFilter [data-scene]").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.scene === curScene);
+    });
+    render();
+  }
+});
+
+fetch("beats.json?t=" + Math.floor(Date.now() / 60000))
+  .then((r) => r.json())
+  .then((data) => {
+    BEATS_DATA = data.beats || [];
+    render();
+    if (window.location.hash) {
+      const el = document.getElementById(window.location.hash.slice(1));
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  });
+</script>
+</body>
+</html>

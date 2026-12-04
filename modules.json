@@ -1,4 +1,32 @@
 {
   "description": "外部协作模块注册表：另一个 AI 将现场调度/事项进展/剪辑索引页面放入 production/staging/、production/progress/ 或 production/editing/ 后，在 modules 数组追加条目并将 enabled 设为 true，首页会自动读取并展示入口卡片。",
-  "modules": []
+  "modules": [
+    {
+      "id": "staging",
+      "title": "现场调度与 26 Beat 打板表",
+      "subtitle": "1080p 30fps 参数、餐桌 4 机位示意图、两天排期、道具清单与可勾选场记表",
+      "path": "production/staging/",
+      "badge": "12/5 开拍必看",
+      "color": "#0f766e",
+      "enabled": true
+    },
+    {
+      "id": "progress",
+      "title": "项目进展与全组分工看板",
+      "subtitle": "7 大里程碑、全员昵称分工、线上 12 句配音干声索引与 8 处手机弹窗 UI 规范",
+      "path": "production/progress/",
+      "badge": "全组同步",
+      "color": "#b45309",
+      "enabled": true
+    },
+    {
+      "id": "editing",
+      "title": "后期剪辑与审片版本索引",
+      "subtitle": "12/5 首日晚抽检 SOP、AI 粗装配流水线、素材归档树与 Google Drive 视频入口",
+      "path": "production/editing/",
+      "badge": "已验闭环",
+      "color": "#4338ca",
+      "enabled": true
+    }
+  ]
 }

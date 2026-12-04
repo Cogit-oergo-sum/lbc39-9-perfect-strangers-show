@@ -295,6 +295,150 @@
     background: #fff;
   }
 
+
+  .beat-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 12px;
+    background: linear-gradient(90deg, #ecfdf5, #f0f9ff);
+    border: 1px solid #99f6e4;
+    border-left: 5px solid #0f766e;
+    border-radius: 10px;
+    padding: 9px 12px;
+    margin: 18px 0 10px;
+    scroll-margin-top: 235px;
+  }
+  .beat-banner-main {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 8px;
+    cursor: pointer;
+  }
+  .beat-pill {
+    background: #0f766e;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .beat-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #134e4a;
+  }
+  .beat-slot {
+    font-size: 11px;
+    font-weight: 600;
+    color: #0369a1;
+    background: #e0f2fe;
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .beat-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .beat-btn {
+    border: 1px solid #0f766e;
+    background: #ffffff;
+    color: #0f766e;
+    border-radius: 7px;
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .beat-btn:hover { background: #ccfbf1; }
+  .beat-link {
+    font-size: 12px;
+    font-weight: 600;
+    color: #1d4ed8;
+    text-decoration: none;
+    padding: 4px 6px;
+  }
+  .beat-link:hover { text-decoration: underline; }
+  .beat-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    background: rgba(15, 23, 42, 0.56);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .beat-modal-backdrop.open { display: flex; }
+  .beat-modal {
+    background: #ffffff;
+    border-radius: 14px;
+    max-width: 640px;
+    width: 100%;
+    max-height: 86vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+    border: 1px solid #e2e8f0;
+  }
+  .beat-modal-head {
+    position: sticky;
+    top: 0;
+    background: #ffffff;
+    border-bottom: 1px solid #e5e7eb;
+    padding: 14px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .beat-modal-head h3 { margin: 4px 0 0; font-size: 16px; color: #111827; }
+  .beat-close {
+    border: 1px solid #d1d5db;
+    background: #f9fafb;
+    color: #374151;
+    border-radius: 8px;
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .beat-modal-body { padding: 14px 16px 18px; font-size: 13px; color: #1f2937; }
+  .beat-sec-title {
+    margin: 12px 0 6px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #0f766e;
+  }
+  .beat-sec-title:first-child { margin-top: 0; }
+  .beat-cam-list { margin: 4px 0 0; padding-left: 18px; }
+  .beat-cam-list li { margin-bottom: 4px; }
+  .beat-modal-foot {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid #e5e7eb;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .beat-jump-btn {
+    display: inline-block;
+    background: #0f766e;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 7px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
 </style>
 </head>
 <body>
@@ -304,6 +448,7 @@
       <div class="title-wrap">
         <div class="top-links">
           <a href="../index.html">← 返回角色首页</a>
+          <a href="../production/staging/">🎬 现场调度与 26 Beat 排期</a>
         </div>
         <h1>全剧总台词本（v3.2｜8 场 · 193 句）</h1>
         <p>含 160 句语音（总语音约 37 分 14 秒）；未合成角色连播时自动跳过</p>
@@ -3018,5 +3163,162 @@
     applyRoleFocus();
   }
 </script>
+
+<div class="beat-modal-backdrop" id="beatModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="beatModalTitle">
+  <div class="beat-modal">
+    <div class="beat-modal-head">
+      <div>
+        <div id="beatModalMeta"></div>
+        <h3 id="beatModalTitle"></h3>
+      </div>
+      <button type="button" class="beat-close" id="beatModalClose">关闭 ✕</button>
+    </div>
+    <div class="beat-modal-body" id="beatModalBody"></div>
+  </div>
+</div>
+<script>
+(function () {
+  const backdrop = document.getElementById("beatModalBackdrop");
+  const closeBtn = document.getElementById("beatModalClose");
+  const modalMeta = document.getElementById("beatModalMeta");
+  const modalTitle = document.getElementById("beatModalTitle");
+  const modalBody = document.getElementById("beatModalBody");
+
+  function pad3(n) { return String(n).padStart(3, "0"); }
+  function closeModal() { backdrop.classList.remove("open"); }
+
+  closeBtn.addEventListener("click", closeModal);
+  backdrop.addEventListener("click", function (e) {
+    if (e.target === backdrop) closeModal();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") closeModal();
+  });
+
+  function openBeatModal(b) {
+    const cnt = b.end - b.start + 1;
+    modalMeta.innerHTML = "";
+    const p1 = document.createElement("span");
+    p1.className = "beat-pill";
+    p1.textContent = "拍次 #" + b.shoot_order + " · " + b.beat + "（L" + pad3(b.start) + "–L" + pad3(b.end) + " / " + cnt + " 句）";
+    const p2 = document.createElement("span");
+    p2.className = "beat-slot";
+    p2.style.marginLeft = "6px";
+    p2.textContent = "🕒 " + b.schedule_slot;
+    modalMeta.appendChild(p1);
+    modalMeta.appendChild(p2);
+
+    modalTitle.textContent = b.title;
+    modalBody.innerHTML = "";
+
+    const t1 = document.createElement("div");
+    t1.className = "beat-sec-title";
+    t1.textContent = "一、核心场景与核心动作";
+    const d1 = document.createElement("div");
+    d1.textContent = b.location_action;
+
+    const t2 = document.createElement("div");
+    t2.className = "beat-sec-title";
+    t2.textContent = "二、多机位拍摄与收音方案";
+    const ul = document.createElement("ul");
+    ul.className = "beat-cam-list";
+    (b.cameras || []).forEach(function (c) {
+      const li = document.createElement("li");
+      li.textContent = c;
+      ul.appendChild(li);
+    });
+
+    const t3 = document.createElement("div");
+    t3.className = "beat-sec-title";
+    t3.textContent = "三、关键道具 / 声音骤停 / 手机 UI 提示";
+    const d3 = document.createElement("div");
+    d3.textContent = b.props_audio_ui;
+
+    const foot = document.createElement("div");
+    foot.className = "beat-modal-foot";
+    const jump = document.createElement("a");
+    jump.className = "beat-jump-btn";
+    jump.href = "../production/staging/#" + b.beat;
+    jump.textContent = "前往现场调度与场记表打卡 ↗";
+    const c2 = document.createElement("button");
+    c2.type = "button";
+    c2.className = "beat-close";
+    c2.textContent = "关闭";
+    c2.addEventListener("click", closeModal);
+    foot.appendChild(jump);
+    foot.appendChild(c2);
+
+    modalBody.appendChild(t1);
+    modalBody.appendChild(d1);
+    modalBody.appendChild(t2);
+    modalBody.appendChild(ul);
+    modalBody.appendChild(t3);
+    modalBody.appendChild(d3);
+    modalBody.appendChild(foot);
+    backdrop.classList.add("open");
+  }
+
+  fetch("../production/staging/beats.json?t=" + Math.floor(Date.now() / 60000))
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (data) {
+      if (!data || !Array.isArray(data.beats)) return;
+      data.beats.forEach(function (b) {
+        const anchor = document.getElementById("seq-" + b.start);
+        if (!anchor || !anchor.parentNode) return;
+        const cnt = b.end - b.start + 1;
+        const banner = document.createElement("div");
+        banner.className = "beat-banner";
+        banner.id = "beat-" + b.beat;
+
+        const main = document.createElement("div");
+        main.className = "beat-banner-main";
+        main.addEventListener("click", function () { openBeatModal(b); });
+
+        const pill = document.createElement("span");
+        pill.className = "beat-pill";
+        pill.textContent = "拍次 #" + b.shoot_order + " · " + b.beat;
+
+        const title = document.createElement("span");
+        title.className = "beat-title";
+        title.textContent = b.title + "（L" + pad3(b.start) + "–L" + pad3(b.end) + " · " + cnt + " 句）";
+
+        const slot = document.createElement("span");
+        slot.className = "beat-slot";
+        slot.textContent = "🕒 " + b.schedule_slot;
+
+        main.appendChild(pill);
+        main.appendChild(title);
+        main.appendChild(slot);
+
+        const actions = document.createElement("div");
+        actions.className = "beat-actions";
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "beat-btn";
+        btn.textContent = "📋 拍摄详情";
+        btn.addEventListener("click", function () { openBeatModal(b); });
+
+        const link = document.createElement("a");
+        link.className = "beat-link";
+        link.href = "../production/staging/#" + b.beat;
+        link.textContent = "场记表 ↗";
+
+        actions.appendChild(btn);
+        actions.appendChild(link);
+
+        banner.appendChild(main);
+        banner.appendChild(actions);
+        anchor.parentNode.insertBefore(banner, anchor);
+      });
+
+      if (window.location.hash && window.location.hash.indexOf("#beat-") === 0) {
+        const target = document.getElementById(window.location.hash.slice(1));
+        if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    })
+    .catch(function () {});
+})();
+</script>
+
 </body>
 </html>

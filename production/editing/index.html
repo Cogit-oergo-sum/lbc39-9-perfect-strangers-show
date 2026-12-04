@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>后期剪辑、素材归档与审片索引｜LBC39-9《完美陌生人》表演秀</title>
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --card: #ffffff;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --border: #e5e7eb;
+    --accent: #1d4ed8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Roboto", "Noto Sans CJK SC", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  .hero { background: #ffffff; border-bottom: 1px solid var(--border); padding: 18px 16px; }
+  .hero-inner { max-width: 1020px; margin: 0 auto; }
+  .back-link { display: inline-block; font-size: 13px; font-weight: 600; color: var(--accent); text-decoration: none; margin-bottom: 6px; }
+  .hero h1 { margin: 0; font-size: 20px; }
+  .hero p { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+  .container { max-width: 1020px; margin: 18px auto 56px; padding: 0 16px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+  }
+  .card h2 { margin: 0 0 12px; font-size: 16px; color: #111827; }
+  pre {
+    background: #111827;
+    color: #f3f4f6;
+    padding: 12px 14px;
+    border-radius: 10px;
+    font-size: 12px;
+    overflow-x: auto;
+    margin: 8px 0 0;
+  }
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 600px; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { background: #f9fafb; font-weight: 700; color: #374151; }
+  .pill { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+  .pill-ok { background: #dcfce7; color: #166534; }
+  .pill-wait { background: #f3f4f6; color: #4b5563; }
+  a.btn-link {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    text-decoration: none;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-right: 8px;
+    margin-top: 6px;
+  }
+  @media (max-width: 640px) {
+    .hero h1 { font-size: 18px; }
+    .card { padding: 14px; }
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <a class="back-link" href="../../">← 返回排练与制片中心首页</a>
+    <h1>后期剪辑流水线、素材归档与审片版本记录</h1>
+    <p>AI 辅助多机位粗装配 ＋ Adobe Premiere Pro 2025 精剪 ｜ 大文件统一外链 Google Drive</p>
+  </div>
+</header>
+
+<main class="container">
+  <section class="card">
+    <h2>一、共享云盘入口（原片与审片视频统一存此，禁止入 Git）</h2>
+    <p style="font-size:13px;color:var(--muted);margin-top:0;">所有原片、粗剪成片与终版视频均保存在 Google Drive，<strong>严禁通过微信转发压缩</strong>；12/5 15:30 的实时验片直接由现场 Mac 本地读取拷贝素材运行。</p>
+    <a class="btn-link" href="https://drive.google.com/drive/folders/1OdOFqUa7gCwDFcmM4bNwigVpqhkHp6xa" target="_blank" rel="noopener">打开视频素材与审片目录 ↗</a>
+    <a class="btn-link" style="background:#374151;" href="https://drive.google.com/drive/folders/1RhntIXN9gWnObi19HuMsC3vNQlPk_9P5" target="_blank" rel="noopener">打开剧组总资料文件夹 ↗</a>
+  </section>
+
+  <section class="card">
+    <h2>二、AI 自动粗装配流水线与分工边界</h2>
+    <ul style="font-size:13px;margin:0;padding-left:18px;">
+      <li><strong>12/1 真机闭环已验证</strong>：<code>Z5 II + DJI Action 4 + 三星手机</code> 三机混拍经 <code>ffmpeg 7.1</code> 统一转为严格 <code>30000/1001</code> (29.97fps) <code>yuv420p</code> 8-bit CFR 后，12kHz 语音频段互相关实现 <strong>1.9 ms 三角闭环误差</strong>，<code>Adobe Premiere Pro 2025</code> 零报错导入对齐。</li>
+      <li><strong>AI 自动完成部分（粗剪）</strong>：VFR 转 CFR 与 8-bit 统一、基于参考帧的轻量曝光/色温粗对齐、多机位声波对齐、<code>faster-whisper</code> 匹配 <code>L001–L193</code> 台词，生成包含 <strong><code>V1–V4</code> 同步底片 + <code>V5</code> 按说话人自动正反打初剪轨 + <code>A1</code> 主音轨 + 中英双语 SRT</strong> 的 PR 工程文件。</li>
+      <li><strong>人工精剪保留部分</strong>：无声反应镜头（如罗科电话时伊娃流泪、耳环三连反应）、音乐骤停 ①②③ 精确卡点、第 7 场暗调月食红光 Lumetri 调色、8 处手机 UI 弹窗与定妆照片头片尾合成。</li>
+      <li><strong>12/5 15:30 现场 Mac 实时 AI 验片</strong>：14:30 先拍厨房 <code>S01_B02</code>（EVA &amp; ROCCO），拍完即直拷进现场随身 Mac 运行 <code>batch_rough_cut.py --beat S01_B02 --auto-color-match</code>（约 2 分钟出 PR XML），立即在 Premiere Pro 2025 核验 1080p、CFR 同步与语音识别；<strong>19:00 进主桌开拍前仍须对主桌吊灯补测 10 秒防频闪</strong>。</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>三、原片归档目录规范（12/5–12/6 每日收工直拷）</h2>
+    <pre>01_Raw_Footage/
+├── S01_B01/ ... S08_B02/          # 26 个 Beat 独立建目录（每目录只放当场确认可用原片）
+│   ├── cam1_z5ii.mov              # 以 cam1/cam2/cam3/cam4 命名开头
+│   ├── cam2_s23u.mp4
+│   ├── cam3_phone.mp4
+│   ├── cam4_action4.mp4
+│   └── audio_master.m4a           # 桌心隐藏录音手机直拷原件
+02_PreRecorded_Voice/              # L024_S01_SOFIA.wav 等线上纯净干声
+03_Cast_Photos/                    # 全员正面定妆照（Z5 II 16:9 横屏）
+04_BRoll/                          # 外观、墙钟 10:00、烛台、俯拍手机、夜景空镜
+05_Phone_UI/                       # 8 处方案 A 手机弹窗透明素材</pre>
+  </section>
+
+  <section class="card">
+    <h2>四、剪辑版本与审片记录表</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>版本</th><th>日期节点</th><th>状态</th><th>目标内容与审片重点</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>v0.1 现场验片</strong></td>
+            <td>12/5 15:30</td>
+            <td><span class="pill pill-wait">待拍摄验证</span></td>
+            <td>现场 Mac 本地直跑 <code>S01_B02</code>（EVA &amp; ROCCO）：实时核验 1080p、无频闪、桌面软布收音 SNR 与 <code>V5</code> 自动切镜；进主桌前二次复测主桌灯光频闪</td>
+          </tr>
+          <tr>
+            <td><strong>v1.0 粗剪</strong></td>
+            <td>12/20</td>
+            <td><span class="pill pill-wait">待剪辑</span></td>
+            <td>全剧 8 场 AI 粗装配＋反应镜头初剪＋双语字幕：全组线上看片定节奏与补改清单</td>
+          </tr>
+          <tr>
+            <td><strong>v2.0 终版</strong></td>
+            <td>12/27 → 1/2</td>
+            <td><span class="pill pill-wait">待冻结</span></td>
+            <td>完成月食调色、音乐骤停、片头片尾定妆照及 -16 LUFS 响度标准化，供 1/2 课堂线上展演</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+</body>
+</html>
